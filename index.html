@@ -1285,12 +1285,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const draw = still => {
       h1.querySelectorAll('svg.ul').forEach(x => x.remove());
       const spans = [...el.querySelectorAll('span')]; if (!spans.length) return;
+      // 線的高度跟著字的底部走（基準線＋0.14 個字高），不跟行高走：行高改了線也不會跑到下一行的字頭上。
+      // 每個字用 getClientRects 一段一段量：數字、英文那種會折到下一行的字，才不會把兩行算成一行（12/11 修）
+      const hb = h1.getBoundingClientRect();
+      const mk = document.createElement('i'); mk.style.cssText = 'display:inline-block;width:0;height:0';
+      spans[0].before(mk); const base = mk.getBoundingClientRect().top - spans[0].getClientRects()[0].top; mk.remove();
+      const under = base + parseFloat(getComputedStyle(h1).fontSize) * .14;
       const lines = [];
-      for (const sp of spans) {
-        const top = sp.offsetTop, L = lines.find(l => Math.abs(l.top - top) < 8);
-        const r = {x1: sp.offsetLeft, x2: sp.offsetLeft + sp.offsetWidth, y: top + sp.offsetHeight};
+      for (const sp of spans) for (const rc of sp.getClientRects()) {
+        if (!rc.width) continue;
+        const top = rc.top - hb.top, L = lines.find(l => Math.abs(l.top - top) < 8);
+        const r = {x1: rc.left - hb.left, x2: rc.right - hb.left, y: top + under};
         if (L) { L.x1 = Math.min(L.x1, r.x1); L.x2 = Math.max(L.x2, r.x2); L.y = Math.max(L.y, r.y); } else lines.push({top, ...r});
       }
+      lines.sort((a, b) => a.top - b.top);
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'ul'); svg.setAttribute('aria-hidden', 'true');
       let at = anim ? Math.max(0, writeEnd - (performance.now() - t0)) : 300, paths = '';
       const ani = (dur, delay, ease) => still ? '' : ` style="animation:bb-ul ${dur}ms ${ease} ${Math.round(delay)}ms both"`;
@@ -1431,5 +1439,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-0916</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-1159</div></body>
 </html>

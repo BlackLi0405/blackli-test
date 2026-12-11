@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : k === 'note' ? xs.sort((a, b) => b.at - a.at) : xs.sort((a, b) => a.at - b.at);
     };
     document.getElementById('board').innerHTML = COLS.map(([k, l]) => { const xs = sorted(k);
-      return `<section class="col${k === tab ? ' on' : ''}" data-col="${k}"><h2>${l}<small>${xs.length}</small></h2><div class="notes">${xs.map(card).join('') || '<p class="empty">還沒有便條</p>'}</div></section>`; }).join('');
+      return `<section class="col${k === tab ? ' on' : ''}" data-col="${k}"><h2>${l}<small>${xs.length}</small></h2><div class="notes">${xs.map(card).join('') || '<p class="empty">還沒有便條。</p>'}</div></section>`; }).join('');
     document.getElementById('tabs').innerHTML = COLS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${l} ${list.filter(n => n.col === k).length}</button>`).join('');
     fresh = null;
   };
@@ -216,5 +216,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-1439</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-1518</div></body>
 </html>

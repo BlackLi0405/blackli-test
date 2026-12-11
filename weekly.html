@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專欄｜BlackLi Board</title>
+<meta name="description" content="週一到週五早上輪流更新的生活、科技、社會、身心專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Outfit:wght@800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 專欄：一屏一到兩個主題，往下捲換下一組 ===== */
+.ch{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--hair)}
+.ch:first-of-type{border-top:0}
+.ch>.w{width:100%}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,4vw,56px)}
+.duo>.tp+.tp{border-left:1px solid var(--hair);padding-left:clamp(28px,4vw,56px)}
+.tp-h{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.tp-h i{width:10px;height:24px;border-radius:3px;background:var(--c);flex:none}
+.tp-h h2{font-size:clamp(24px,2.6vw,28px);font-weight:700;margin:0}
+.tp-d{color:var(--mute);font-size:15px;margin:0 0 22px;line-height:1.7;max-width:560px}
+.lead{display:block;text-decoration:none;color:var(--ink);border-top:4px solid var(--c);padding:16px 0 6px}
+.lead .m{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px;letter-spacing:.02em}
+.lead .m b{color:var(--c);font-weight:800;margin-right:8px}
+:root[data-theme="light"] #deep .lead .m b{color:var(--hl-ink)} /* 淺色版：深度拆解的淡黃分類字看不到，改深綠（12/9） */
+.lead h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.4;margin:0 0 14px;letter-spacing:-.005em}
+.lead .ex{font-size:17px;line-height:1.85;color:var(--ink);border-left:2px solid var(--c);padding-left:14px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.lead .go{display:inline-block;margin-top:12px;font-weight:800;font-size:15px;color:var(--accent)}
+.lead:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:5px;text-decoration-thickness:2px}
+.past{list-style:none;margin:14px 0 0;padding:0}
+.past li{border-top:1px solid var(--hair)}
+.past a{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:11px 0;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.55}
+.past a span{font-size:13px;color:var(--mute);padding-top:2px}
+.past a:hover b{text-decoration:underline;text-underline-offset:4px}
+.past b{font-weight:700}
+.past li.x{display:none}.past.open li.x{display:block}
+.more-b{background:none;border:0;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px 20px;color:var(--mute);font-size:15px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+/* 原始清單（排程寫在這裡）：程式讀完會藏起來，程式沒跑就照原樣顯示 */
+.src-feed a.card{display:block}
+/* 右側的主題導覽：標出現在在哪一屏 */
+.rail{display:none}
+@media (min-width:1024px){
+  .rail{display:flex;flex-direction:column;gap:10px;position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;list-style:none;margin:0;padding:0}
+  .rail{transition:opacity .25s}.rail.off{opacity:0;pointer-events:none}
+  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;font-size:13px;font-weight:700;color:var(--mute);opacity:.55;transition:opacity .2s,color .2s}
+  .rail a i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .2s}
+  .rail a:hover,.rail a.on{opacity:1;color:var(--ink)}
+  .rail a.on i{transform:scale(1.6);background:var(--hl)}
+}
+/* 每一區照內容高度排，不再硬撐成一整個螢幕（之前上下留太多空白） */
+@media (min-width:1024px){.duo .tp-d{min-height:3.4em}}
+@media (max-width:1023px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo>.tp+.tp{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:40px;padding-top:40px}
+}
+.fq{list-style:none;margin:0;padding:0;max-width:900px;counter-reset:none}
+.fq li{border-top:1px solid var(--hair)}
+.fq a{display:block;padding:16px 0;color:var(--ink);text-decoration:none}
+.fq a span{font-family:Inter,sans-serif;font-weight:900;font-size:21px;color:var(--hl-ink)}
+.fq a b{font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5}
+.fq a em{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
+.fq a:hover b{text-decoration:underline;text-decoration-color:var(--hl);text-underline-offset:5px}
+.fq li.go a{display:inline-block;font-weight:800;color:var(--accent);padding:16px 0 0;font-size:15px}
+.fq li.go{border-top:1px solid var(--hair)}
+/* ===== 上方：左邊說明＋分類按鈕，右邊一塊可以玩的小黑板 ===== */
+.wk-top{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.wk-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.wk-pills a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,239,230,.22);color:var(--chalk);text-decoration:none;font-weight:700;font-size:15px}
+.wk-pills a small{font-size:12px;font-weight:700;color:rgba(242,239,230,.6)}
+.wk-pills a:hover{border-color:var(--hl);color:var(--hl)}
+.wk-found{margin-top:14px;max-width:560px}
+.wk-found p{margin:0 0 6px;font-size:15px;color:rgba(242,239,230,.7)}
+.wk-found ul{list-style:none;margin:0;padding:0}
+.wk-found li a{display:block;padding:10px 0;border-bottom:1px solid rgba(242,239,230,.15);color:var(--chalk);text-decoration:none;font-size:16px;line-height:1.5}
+.wk-found li a:hover b{color:var(--hl)}
+.wk-found li small{display:block;font-size:14px;color:rgba(242,239,230,.6)}
+.bd{display:none}
+@media (min-width:1024px){
+  .wk-top{grid-template-columns:minmax(min-content,1fr) minmax(0,520px);gap:48px;align-items:center}
+  .wk-pills{flex-wrap:nowrap;gap:6px}
+  .wk-pills a{padding:0 11px;white-space:nowrap}
+  .bd{display:block}
+}
+.bd-frame{position:static}
+.bd-board{position:relative;min-height:250px;padding:6px 0 0 28px;border-left:1px dashed rgba(242,239,230,.18);color:var(--chalk)}
+.bd-h{font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(242,239,230,.6);margin:0 0 12px}
+.bd-ink{transition:opacity .35s,filter .35s}
+.bd-ink.gone{opacity:0;filter:blur(3px)}
+.bd-list{list-style:none;margin:0;padding:0}
+.bd-list li{transform:rotate(var(--r,0deg))}
+.bd-list a{display:flex;gap:12px;align-items:baseline;min-height:36px;padding:3px 0;color:var(--chalk);text-decoration:none;font-size:17px;font-weight:700;letter-spacing:.02em;text-shadow:0 0 1px rgba(242,239,230,.6),0 0 6px rgba(242,239,230,.12)}
+.bd-list a b{flex:none;font-size:13px;font-weight:700;color:var(--c,var(--chalk-y));min-width:4.4em}
+.bd-list a span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bd-list a:hover span{text-decoration:underline wavy rgba(244,211,94,.7) 1px;text-underline-offset:5px}
+.bd-q{font-size:21px;font-weight:700;line-height:1.5;margin:4px 0 16px;text-shadow:0 0 1px rgba(242,239,230,.6)}
+.bd-a{position:relative;font-size:16px;line-height:1.75;color:var(--chalk-y);min-height:84px;touch-action:none}
+.bd-dust{position:absolute;inset:-6px -8px;border-radius:6px;cursor:grab;transition:opacity .3s;
+  background:repeating-linear-gradient(-12deg,rgba(242,239,230,.5) 0 3px,rgba(242,239,230,.16) 3px 7px),#1d3027;display:flex;align-items:center;justify-content:center}
+.bd-dust span{background:var(--on-hl);color:var(--chalk);font-size:14px;font-weight:700;padding:6px 12px;border-radius:6px}
+.bd-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--chalk-y)}
+.chalkboard.wk-hero{position:relative;padding-bottom:0!important}
+/* 手機：專欄說明不放（下面的按鈕已寫出哪天更新），黑板一進來就看到各專欄 */
+@media (max-width:1023px){
+  .bd-desc{display:none}
+  /* 手機跟新聞頁一樣：一行「下一篇預計」＋一排文字分頁，放不下就左右滑 */
+  .wk-pills{flex-wrap:nowrap;overflow-x:auto;gap:4px 22px;margin-top:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wk-pills::-webkit-scrollbar{display:none}
+  .wk-pills a{border:0;border-radius:0;min-height:0;padding:8px 0;white-space:nowrap;flex:none;font-size:14px;color:rgba(242,239,230,.72)}
+  .wk-pills a:hover{color:var(--chalk)}
+  .wk-pills a small{display:none}
+}
+@media (min-width:1024px){.wk-nx{display:none}}
+.wk-nx{font-size:14px!important;color:rgba(242,239,230,.7);margin:14px 0 0!important}
+.wk-nx b{color:var(--hl);font-weight:800;margin:0 4px}
+/* 手機：只留一條咖啡色木條（右邊的黑板和板擦只在電腦版，說明和按鈕也就不用） */
+.bd-ledge{display:block;margin-top:0;height:12px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
+.bd-ledge .w{display:none!important}
+@media (min-width:1024px){.bd-ledge{margin-top:0;height:auto}.bd-ledge .w{display:flex!important}}
+.bd-tray{display:flex;align-items:center;gap:14px;min-height:46px}
+.bd-tray button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--chalk);border-radius:8px}
+.bd-tray button:hover{background:rgba(255,255,255,.08)}
+.bd-tray button:hover svg{transform:translateY(-3px) rotate(-4deg)}
+.bd-tray svg{transition:transform .2s}
+.bd-tray .sp{flex:1}
+.bd-eraser{position:absolute;z-index:3;width:110px;height:44px;left:-130px;top:30px;pointer-events:none;opacity:0}
+.bd-eraser.go{animation:bd-wipe .9s ease-in-out}
+@keyframes bd-wipe{0%{opacity:1;transform:translate(0,0) rotate(-6deg)}20%{transform:translate(260px,30px) rotate(4deg)}40%{transform:translate(80px,90px) rotate(-5deg)}60%{transform:translate(420px,120px) rotate(5deg)}80%{transform:translate(200px,200px) rotate(-3deg)}99%{opacity:1;transform:translate(640px,170px)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bd-eraser.go{animation:none}.bd-ink{transition:none}}
+/* 冷知識：左邊 5 題，右邊「想一想」 */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:1024px){.fq-wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}}
+.think{border:1px dashed rgba(242,239,230,.28);border-radius:16px;padding:22px 24px;background:var(--s1,rgba(255,255,255,.03))}
+.think small{display:block;font-size:13px;font-weight:800;color:var(--hl-ink);letter-spacing:.06em;margin-bottom:8px}
+.think p{font-size:19px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.think a{font-weight:800;color:var(--accent);font-size:15px}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="專欄｜BlackLi Board">
+<meta property="og:description" content="週一到週五早上輪流更新的生活、科技、社會、身心專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="assets/site.js" defer></script>
+
+<!-- SITE-HEAD:END -->
+</head>
+<body class="hub">
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html" aria-current="page">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html" aria-current="page">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<section class="chalkboard cb wk-hero" role="region" aria-label="專欄"><div class="w ph wk-top">
+  <div>
+    <h1>專欄</h1>
+    <p class="nx wk-nx" id="wk-nx" hidden></p>
+    <p class="bd-desc">每週替你整理最值得弄懂的事，省下自己翻找、比對的時間。<br>幾分鐘讀完，就知道發生什麼、對你有什麼影響。</p>
+    <input class="g-search" id="wk-q" type="search" placeholder="搜尋專欄標題，例如：核電、新制" aria-label="搜尋專欄文章標題" autocomplete="off">
+    <div class="wk-found" id="wk-found" aria-live="polite" hidden></div>
+    <nav class="wk-pills" aria-label="專欄"><a href="#deep">深度拆解<small>週四</small></a><a href="#life">生活<small>週一</small></a><a href="#mind">身心<small>週五</small></a><a href="#tech">科技<small>週二</small></a><a href="#society">社會<small>週三</small></a><a href="#facts">冷知識<small>週六</small></a></nav>
+  </div>
+  <div class="bd" aria-label="這週的黑板">
+    <div class="bd-frame">
+      <div class="bd-board" id="bd">
+        <div class="bd-ink" id="bd-ink"><p class="bd-h">這週黑板上寫了</p><ul class="bd-list" id="bd-list"></ul></div>
+        <svg class="bd-eraser" id="bd-er" viewBox="0 0 110 44" aria-hidden="true"><rect x="2" y="4" width="106" height="26" rx="5" fill="#c9a77c"/><rect x="2" y="26" width="106" height="14" rx="3" fill="#3b3b3b"/><rect x="2" y="36" width="106" height="4" rx="2" fill="#d8d3c8"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bd-ledge"><div class="w bd-tray" id="bd-tray">
+  <span class="sp"></span>
+  <button type="button" data-bd="erase" title="擦掉，出一題冷知識"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true"><rect x="1" y="1" width="44" height="11" rx="3" fill="#c9a77c"/><rect x="1" y="10" width="44" height="8" rx="2" fill="#3b3b3b"/></svg><span id="bd-er-t">擦掉，考你一題</span></button>
+  <button type="button" data-bd="next" title="換一題"><svg width="40" height="12" viewBox="0 0 40 12" aria-hidden="true"><rect x="1" y="2" width="38" height="8" rx="4" fill="#F4D35E"/></svg>換一題</button>
+  <button type="button" data-bd="list" title="寫回這週目錄"><svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><rect x="1" y="2" width="32" height="8" rx="4" fill="#F2EFE6"/></svg>寫回目錄</button>
+</div></div>
+</section>
+<main>
+<ul class="rail" aria-label="專欄導覽"><li><a href="#deep"><span>深度拆解</span><i></i></a></li><li><a href="#life"><span>生活・身心</span><i></i></a></li><li><a href="#tech"><span>科技・社會</span><i></i></a></li><li><a href="#facts"><span>冷知識</span><i></i></a></li></ul>
+<section class="ch"><div class="w">
+  <div class="tp" id="deep" style="--c:var(--hl)">
+    <div class="tp-h"><i></i><h2>深度拆解</h2></div>
+    <p class="tp-d">事情沒那麼簡單，別只看標題。</p>
+    <div class="view"></div>
+    <div class="feed src-feed" data-feed="deep"><div class="empty"><b>第一篇準備中</b>可以先看看<a href="method.html">我怎麼拆解資訊</a>。</div></div>
+  </div>
+</div></section>
+<section class="ch"><div class="w duo">
+  <div class="tp" id="life" style="--c:var(--cat-green)">
+      <div class="tp-h"><i></i><h2>生活週報</h2></div>
+      <p class="tp-d">新制、漲價、補助，跟你有關的改變。</p>
+      <div class="view"></div>
+      <div class="feed src-feed" data-feed="life">
+<!-- LIFE:START -->
+  <a class="card" href="reports/life-2026-12-07.html">
+    <div class="d">2026.12.07・生活週報</div>
+    <ol><li><span>物價</span>雞蛋批發價漲到每台斤 52 元，離 2023 年蛋荒高點只差 3 元</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/life-2026-11-30.html">
+    <div class="d">2026.11.30・生活週報</div>
+    <ol><li><span>新制</span>12 月新制：搭機禁用加熱菸、75 歲肇事駕駛要先回訓才能換照</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/life-2026-11-23.html">
+    <div class="d">2026.11.23・生活週報</div>
+    <ol><li><span>物價</span>電費油價凍漲到 2028 年初：錢從哪來？你的帳單會不會變？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/life-2026-11-15.html">
+    <div class="d">2026.11.15・生活週報</div>
+    <ol><li><span>健康</span>健康幣 12 月開放兌換：怎麼賺、能換什麼、為什麼有人質疑？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+<!-- LIFE:END -->
+        <div class="empty"><b>第一篇準備中</b>每週一早上更新。</div>
+      </div>
+    </div>
+  <div class="tp" id="mind" style="--c:var(--cat-purple)">
+      <div class="tp-h"><i></i><h2>身心週報</h2></div>
+      <p class="tp-d">累了、卡住了，看看研究怎麼說。</p>
+      <div class="view"></div>
+      <div class="feed src-feed" data-feed="mind">
+
+        <div class="empty"><b>第一篇準備中</b>每週五早上更新。</div>
+      </div>
+    </div>
+</div></section>
+<section class="ch"><div class="w duo">
+  <div class="tp" id="tech" style="--c:var(--cat-blue)">
+      <div class="tp-h"><i></i><h2>科技週報</h2></div>
+      <p class="tp-d">新科技出來了，跟你有什麼關係。</p>
+      <div class="view"></div>
+      <div class="feed src-feed" data-feed="tech">
+<!-- TECH:START -->
+  <a class="card" href="reports/tech-2026-12-08.html">
+    <div class="d">2026.12.08・科技週報</div>
+    <ol><li><span>資安</span>AI 找到加密弱點一週後：Chrome 訂下換憑證期限，美國國安局據報要管 AI 密碼研究</li></ol>
+    <div class="more">閱讀完整內容 →</div>
+  </a>
+  <a class="card" href="reports/tech-2026-11-30.html">
+    <div class="d">2026.11.30・科技週報</div>
+    <ol><li><span>太空</span>FCC 核准 SpaceX 最多 100 萬顆衛星，要把 AI 機房搬上太空</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/tech-2026-11-23.html">
+    <div class="d">2026.11.23・科技週報</div>
+    <ol><li><span>晶片</span>美國連「租算力」都管：AI 晶片新規在擋什麼？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/tech-2026-11-15.html">
+    <div class="d">2026.11.15・科技週報</div>
+    <ol><li><span>雲端</span>微軟 365 全球大當機：為什麼一次出錯，全世界的信箱都卡住？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+<!-- TECH:END -->
+        <div class="empty"><b>第一篇準備中</b>每週二早上更新。</div>
+      </div>
+    </div>
+  <div class="tp" id="society" style="--c:var(--cat-orange)">
+      <div class="tp-h"><i></i><h2>社會週報</h2></div>
+      <p class="tp-d">法案、公投、制度，改了什麼、影響誰。</p>
+      <div class="view"></div>
+      <div class="feed src-feed" data-feed="society">
+<!-- SOCIETY:START -->
+  <a class="card" href="reports/society-2026-12-09.html">
+    <div class="d">2026.12.09・社會週報</div>
+    <ol><li><span>憲政</span>行政院第 11 度不副署：普發 2 萬元條例停在公布前，1 萬元看總預算</li></ol>
+    <div class="more">閱讀完整內容 →</div>
+  </a>
+  <a class="card" href="reports/society-2026-11-30.html">
+    <div class="d">2026.11.30・社會週報</div>
+    <ol><li><span>公投</span>廢除非核家園公投通過：743 萬票之後，核電不會馬上回來</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/society-2026-11-23.html">
+    <div class="d">2026.11.23・社會週報</div>
+    <ol><li><span>公投</span>11/28 核電公投第 22 案：這張票到底在投什麼？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/society-2026-11-15.html">
+    <div class="d">2026.11.15・社會週報</div>
+    <ol><li><span>勞動</span>產假變 14 週、育兒留停延到孩子 9 歲：明年起有哪些改變？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+<!-- SOCIETY:END -->
+        <div class="empty"><b>第一篇準備中</b>每週三早上更新。</div>
+      </div>
+    </div>
+</div></section>
+<section class="ch"><div class="w">
+  <div class="tp" id="facts" style="--c:var(--hl)">
+    <div class="tp-h"><i></i><h2>冷知識</h2></div>
+    <p class="tp-d">多懂一點，沒有不好。</p>
+    <div class="fq-wrap"><ol class="fq" id="fq"><li class="empty"><b>這週的冷知識準備中</b>每週六更新。</li></ol><div id="think"></div></div>
+  </div>
+</div></section>
+<script>
+fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  const w = d.weeks && d.weeks[0]; if (!w) return;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  // 一行一題就看得出是清單：不加編號、不加分類（這一區已經叫冷知識）
+  document.getElementById('fq').innerHTML = w.items.map((it, i) => `<li><a href="facts.html#f${i + 1}"><b>${esc(it.q)}</b></a></li>`).join('')
+    + `<li class="go"><a href="facts.html">一題一題看，附圖解 →</a></li>`;
+  if (w.think) document.getElementById('think').innerHTML = `<div class="think"><small>想一想</small><p>${esc(w.think)}</p></div>`;
+  window.BB_FACTS = w.items; document.dispatchEvent(new Event('bb-facts'));
+}).catch(() => {});
+</script>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const parse = a => { const li = a.querySelector('li'), sp = li && li.querySelector('span');
+    return {href: a.getAttribute('href'), date: (a.querySelector('.d')?.textContent || '').split('・')[0].trim(), k: sp ? sp.textContent.trim() : '',
+      title: li ? li.textContent.replace(sp ? sp.textContent : '', '').trim() : ''}; };
+  const md = d => d.replace(/^\d{4}\./, '').replace(/^0/, '').replace('.0', '.').replace('.', '/');
+  // 從文章抓「一句話看懂」或導言當摘要
+  const excerpt = (href, el) => fetch(href, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
+    const d = new DOMParser().parseFromString(t, 'text/html'), tl = d.querySelector('.tldr'), le = d.querySelector('.lede');
+    let x = ''; if (tl) { const b = tl.querySelector('b'); if (b) b.remove(); x = tl.textContent; } else if (le) x = le.textContent;
+    if (x.trim()) el.textContent = x.trim(); else el.remove(); }).catch(() => el.remove());
+  const lead = c => `<a class="lead" href="${c.href}"><p class="m"><b>${esc(c.k)}</b>${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="ex"></p></a>`;
+  const past = (cs, show) => cs.length ? `<ul class="past">${cs.map((c, i) => `<li${i >= show ? ' class="x"' : ''}><a href="${c.href}"><span>${md(c.date)}</span><b>${esc(c.title)}</b></a></li>`).join('')}</ul>${cs.length > show ? '<button class="more-b" type="button">看更早的文章</button>' : ''}` : '';
+  const latest = {}, found = [];
+  const render = (tp, cards) => {
+    if (!cards.length) return; latest[tp.id] = parse(cards[0]); const cs = cards.map(parse), view = tp.querySelector('.view');
+    const name = tp.querySelector('h2')?.textContent || ''; cs.forEach(c => found.push({...c, name}));
+    view.innerHTML = lead(cs[0]); excerpt(cs[0].href, view.querySelector('.ex'));
+    // 每一區同一種排法（深度拆解也一樣）：最新一篇＋前兩篇標題，更早的收進「看更早的文章」
+    view.insertAdjacentHTML('beforeend', past(cs.slice(1), 2));
+    tp.querySelector('.src-feed').hidden = true;
+  };
+  document.querySelectorAll('.tp').forEach(tp => render(tp, [...tp.querySelectorAll('.src-feed a.card')]));
+  document.addEventListener('click', e => { const b = e.target.closest('.more-b'); if (!b) return; const ul = b.previousElementSibling; ul.classList.toggle('open'); b.textContent = ul.classList.contains('open') ? '收起' : '看更早的文章'; });
+  // 身心週報的文章列在 mind.html，深度拆解在 deep.html，從那裡拿過來
+  const pull = (url, sel, id) => fetch(url, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
+    const cards = [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll(sel)]; render(document.getElementById(id), cards); }).catch(() => {});
+  Promise.all([pull('mind.html', '.feed[data-feed="mind"] a.card', 'mind'), pull('deep.html', '.feed a.card', 'deep')]).then(board);
+  // 搜尋：打字就列出標題有提到的文章（各欄一起找，新的在前）
+  const q = document.getElementById('wk-q'), out = document.getElementById('wk-found');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { out.hidden = true; out.innerHTML = ''; return; }
+    const hit = found.filter(c => words.every(w => (c.title + ' ' + c.k + ' ' + c.name).toLowerCase().includes(w))).sort((a, b) => b.date.localeCompare(a.date));
+    out.hidden = false;
+    out.innerHTML = hit.length ? `<p>找到 ${hit.length} 篇</p><ul>${hit.map(c => `<li><a href="${c.href}"><b>${esc(c.title)}</b><small>${esc(c.name)}・${md(c.date)}</small></a></li>`).join('')}</ul>`
+      : `<p>沒有標題提到「${esc(q.value.trim())}」，可以換個說法。</p>`;
+  });
+  // ===== 小黑板：這週目錄 → 板擦擦掉出一題冷知識 → 擦開答案 =====
+  function board() {
+    const bd = document.getElementById('bd'); if (!bd || !getComputedStyle(bd.closest('.bd')).display || getComputedStyle(bd.closest('.bd')).display === 'none') return;
+    const ink = document.getElementById('bd-ink'), er = document.getElementById('bd-er'), erT = document.getElementById('bd-er-t');
+    const rows = [['deep', '深度拆解', 'var(--hl)'], ['life', '生活', '#7EC8B8'], ['mind', '身心', '#C9A7F0'], ['tech', '科技', '#8FB7EA'], ['society', '社會', '#F2B97A']];
+    const listHTML = () => `<p class="bd-h">這週黑板上寫了</p><ul class="bd-list">${rows.filter(([id]) => latest[id]).map(([id, n, c], i) =>
+        `<li style="--r:${[-.6, .4, -.3, .5, -.2, .3][i]}deg"><a href="${latest[id].href}" style="--c:${c}"><b>${n}</b><span>${esc(latest[id].title)}</span></a></li>`).join('')}
+      ${(window.BB_FACTS || []).length ? `<li style="--r:.2deg"><a href="facts.html" style="--c:var(--hl)"><b>冷知識</b><span>${window.BB_FACTS.length} 則「原來是這樣」</span></a></li>` : ''}</ul>`;
+    let mode = 'list', qi = -1;
+    const facts = () => window.BB_FACTS || [];
+    const write = html => { ink.classList.add('gone'); setTimeout(() => { ink.innerHTML = html; ink.classList.remove('gone'); }, 380); };
+    const wipe = then => { er.classList.remove('go'); void er.getBoundingClientRect(); er.classList.add('go'); setTimeout(then, 250); };
+    const quizHTML = () => { const f = facts()[qi];
+      return `<p class="bd-h">冷知識・${qi + 1} / ${facts().length}</p><p class="bd-q">${esc(f.q)}</p>
+        <div class="bd-a"><span>${esc(f.a)}</span><div class="bd-dust" id="bd-dust"><span>用滑鼠來回擦，或按下面的板擦</span></div></div>
+        <a class="bd-more" href="facts.html#f${qi + 1}">看圖解</a>`; };
+    const bindDust = () => setTimeout(() => { const d = document.getElementById('bd-dust'); if (!d) return; let o = 1;
+      // 滑鼠在上面來回移動就慢慢擦掉（手機用手指滑）
+      d.addEventListener('pointermove', () => { o -= .035; d.style.opacity = o; if (o < .25) reveal(); });
+      d.addEventListener('click', reveal); }, 420);
+    const reveal = () => { const d = document.getElementById('bd-dust'); if (!d) return; d.style.opacity = 0; setTimeout(() => d.remove(), 300); mode = 'answer'; erT.textContent = '擦掉，再考一題'; };
+    const ask = () => { if (!facts().length) return; qi = (qi + 1) % facts().length; mode = 'quiz'; erT.textContent = '擦開答案'; wipe(() => { write(quizHTML()); bindDust(); }); };
+    ink.innerHTML = listHTML();
+    document.addEventListener('bb-facts', () => { if (mode === 'list') ink.innerHTML = listHTML(); });
+    document.querySelector('.wk-hero').addEventListener('click', e => {
+      const b = e.target.closest('[data-bd]'); if (!b) return; const t = b.dataset.bd;
+      if (t === 'list') { mode = 'list'; erT.textContent = '擦掉，考你一題'; wipe(() => write(listHTML())); }
+      else if (t === 'next') ask();
+      else if (t === 'erase') { if (mode === 'quiz') { wipe(reveal); } else ask(); }
+    });
+  }
+  // 右側導覽：哪一屏在畫面中間就亮哪一個
+  const rail = [...document.querySelectorAll('.rail a')], chs = [...document.querySelectorAll('.ch')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = chs.indexOf(e.target); rail.forEach((a, k) => a.classList.toggle('on', k === i)); } }), {rootMargin: '-45% 0px -45% 0px'});
+    chs.forEach(c => io.observe(c));
+    // 標題區（黑板）還在畫面上時，先把右側導覽藏起來，避免壓到黑板上的字
+    const railBox = document.querySelector('.rail');
+    new IntersectionObserver(es => es.forEach(e => railBox.classList.toggle('off', e.isIntersecting)), {threshold: .15}).observe(document.querySelector('.wk-hero'));
+  }
+});
+</script>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+<script>
+// 讀過某一區任何一篇，那一區標題下的說明就不再顯示
+(() => {
+  if (!window.BB) return;
+  const seen = BB.store.get('seen', []), fv = BB.store.get('factsVisit', '');
+  document.querySelectorAll('.tp[id]').forEach(t => {
+    const read = t.id === 'facts' ? !!fv : seen.some(u => u.startsWith(`reports/${t.id}-`));
+    const d = t.querySelector('.tp-d'); if (read && d) d.hidden = true;
+  });
+})();
+// 手機：下一篇預計（週一生活、週二科技、週三社會、週四深度拆解、週五身心、週六冷知識；12/5 週報拆開）
+(() => {
+  const el = document.getElementById('wk-nx'); if (!el) return;
+  const plan = {1: '生活週報', 2: '科技週報', 3: '社會週報', 4: '深度拆解', 5: '身心專欄', 6: '冷知識'};
+  const tw = new Date(Date.now() + 8 * 3600e3);
+  for (let d = 1; d <= 7; d++) {
+    const day = new Date(tw.getTime() + d * 864e5), w = day.getUTCDay();
+    if (plan[w]) { const wk = '日一二三四五六'[w]; el.innerHTML = `下一篇預計<b>${d === 1 ? '明天' : `${day.getUTCMonth() + 1}/${day.getUTCDate()}`}（週${wk}）</b>${plan[w]}`; el.hidden = false; break; }
+  }
+})();
+</script>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-0916</div></body>
+</html>

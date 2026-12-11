@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留給自己幾分鐘｜BlackLi Board</title>
+<meta name="description" content="每天留幾分鐘給自己：回答一個問題、深呼吸、動一動身體。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Outfit:wght@800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.look{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.look .k2{font-size:13px;font-weight:800;color:var(--mute);margin:0 0 4px}
+.look .k2 b{color:var(--hl-ink);font-family:Inter,sans-serif}
+.look blockquote{margin:0;border-left:3px solid var(--hl);padding:2px 0 2px 12px}
+.look blockquote small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.look blockquote p{margin:4px 0 0;font-size:16px;line-height:1.75}
+@media (max-width:1023px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:24px}
+.panel h2{font-size:21px;font-weight:900;margin:6px 0 8px}
+.qq{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.45;margin:10px 0 16px}
+textarea{width:100%;min-height:120px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:12px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.note{font-size:13px;color:var(--mute)}
+details.book{margin-top:16px}
+.qsrc{margin:-8px 0 14px}
+.srcs{margin:6px 0 0;padding-left:1.2em;font-size:14px;color:var(--ink2);line-height:1.7}
+.srcs li{margin:4px 0}
+details.book summary{cursor:pointer;font-weight:800;color:var(--accent)}
+.entry{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.entry b{display:block;font-size:13px;color:var(--mute)}
+.breathe{background:var(--board);color:var(--chalk);border-radius:16px;padding:24px;text-align:center}
+.breathe h2{font-size:21px;font-weight:900;margin:6px 0 4px}
+.circle{width:180px;height:180px;margin:22px auto;border-radius:50%;border:3px solid var(--hl);display:grid;place-items:center;transform:scale(.62);transition:transform 4s ease-in-out}
+.circle span{font-size:21px;font-weight:900;transform:scale(1.4)}
+.circle.in{transform:scale(1)}
+.circle.out{transform:scale(.62);transition-duration:6s}
+.btimer{font-family:Inter,sans-serif;font-weight:800;font-size:15px;opacity:.85;min-height:1.4em}
+.care{margin-top:26px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.feed .card{border-left:6px solid var(--cat-purple)}
+.empty{background:var(--paper);border:1.5px dashed var(--line);border-radius:16px;padding:18px 20px;color:var(--mute);font-size:15px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.feed:has(a.card) .empty{display:none}
+.body-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.bi{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.bi.done{border-color:var(--accent)}
+.bi label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.bi input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--accent)}
+.bi .t{font-weight:900;font-size:17px}
+.bi .lv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;color:var(--ink2);margin:8px 0 0 34px}
+.bi .lv b{color:var(--mute);font-weight:700}
+.bi .why{font-size:13px;color:var(--mute);margin:6px 0 0 34px}
+.bi .why a{color:inherit}
+.lab{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:0 7px;margin-left:4px}
+.lab.ok{color:var(--accent);border-color:var(--accent)}
+.bcount{font-size:clamp(22px,4vw,30px);font-weight:900}
+.keep{background:var(--paper);border:1.5px dashed var(--line);border-radius:16px;padding:14px 18px;margin-top:14px;font-size:15px;color:var(--ink2)}
+.keep b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.circle,.circle.in,.circle.out{transition:none}}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="留給自己幾分鐘｜BlackLi Board">
+<meta property="og:description" content="每天留幾分鐘給自己：回答一個問題、深呼吸、動一動身體。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="assets/site.js" defer></script>
+
+<!-- SITE-HEAD:END -->
+</head>
+<body class="hub">
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<section class="chalkboard cb" role="region" aria-label="留給自己幾分鐘"><div class="w ph">
+  <h1>留給自己幾分鐘</h1>
+  <nav class="pills" aria-label="留給自己幾分鐘"><a href="#ask">問問自己</a><a href="#breathe">深呼吸</a><a href="#body">動一動身體</a></nav>
+</div>
+<div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
+</section>
+<main><div class="w">
+
+<section class="sec two">
+  <div class="panel" id="ask">
+    <div class="qq" data-bb-question></div>
+    <textarea id="ans" placeholder="想到什麼就寫什麼，一句話也可以。只會存在你自己的手機或電腦裡。"></textarea>
+    <div class="row"><button class="btn" type="button" id="save">寫進小本本</button><span class="note" id="st"></span></div>
+    <div class="look" id="look" hidden></div>
+    <details class="book"><summary>我的小本本（<span id="n">0</span> 則）</summary><div id="book"></div></details>
+  </div>
+  <div class="breathe" id="breathe">
+    <h2>深呼吸</h2>
+    <p style="opacity:.85;margin:0">圓圈變大時吸氣 4 秒，變小時慢慢吐氣 6 秒，一共 6 次。</p>
+    <div class="circle" id="circle"><span id="cw">準備</span></div>
+    <div class="btimer" id="bt"></div>
+    <button class="btn chalk" type="button" id="bstart">開始</button>
+  </div>
+</section>
+
+<section class="sec" id="body" style="padding-top:0">
+  <div class="k">動一動身體</div>
+  <p class="bcount">今天做到 <span id="bdone">0</span>／6　<span class="note" id="bweek"></span></p>
+  <ul class="body-list">
+    <li class="bi"><label><input type="checkbox" data-b="walk"><span class="t">多走路</span></label>
+      <div class="lv"><b>入門</b><span>多走 1,000 步，例如提早一站下車。</span><b>進階</b><span>一天 7,000 步以上。</span></div></li>
+    <li class="bi"><label><input type="checkbox" data-b="lift"><span class="t">練肌力</span></label>
+      <div class="lv"><b>入門</b><span>扶牆伏地挺身、椅子深蹲，各 10 下。</span><b>進階</b><span>腿、背、胸、肩、核心都練到。</span></div></li>
+    <li class="bi"><label><input type="checkbox" data-b="sweat"><span class="t">流點汗（喘，但還能講話）</span></label>
+      <div class="lv"><b>入門</b><span>快走或騎車 10 分鐘，一週 3 次。</span><b>進階</b><span>一週累積 150～300 分鐘。</span></div></li>
+    <li class="bi"><label><input type="checkbox" data-b="sleep"><span class="t">固定時間睡、固定時間起</span></label>
+      <div class="lv"><b>入門</b><span>先固定起床時間，假日也一樣。</span><b>進階</b><span>睡和起都固定，睡滿 7 小時。</span></div></li>
+    <li class="bi"><label><input type="checkbox" data-b="protein"><span class="t">每餐有蛋白質</span></label>
+      <div class="lv"><b>入門</b><span>早餐加一顆蛋或一杯豆漿。</span><b>進階</b><span>每餐豆魚蛋肉一掌心。</span></div></li>
+    <li class="bi"><label><input type="checkbox" data-b="sun"><span class="t">出門防曬</span></label>
+      <div class="lv"><b>入門</b><span>出門擦防曬，或戴帽子、撐傘。</span><b>進階</b><span>帽子、墨鏡、防曬乳都帶，避開上午 10 點到下午 2 點。</span></div></li>
+  </ul>
+  <p class="care">這是給一般成人的大原則。有慢性病、懷孕、受傷或其他特殊狀況，開始新的運動或飲食前，先問醫生。</p>
+</section>
+
+<section class="sec" id="column" hidden>
+  <div class="k">身心專欄・每週五早上更新</div>
+  <div class="feed" data-feed="mind">
+<!-- MIND:START -->
+  <a class="card" href="reports/mind-2026-11-30.html">
+    <div class="d">2026.11.30・身心</div>
+    <ol><li><span>情緒</span>年底盤點沒做到的目標：對自己溫和一點，反而比較走得下去</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/mind-2026-11-23.html">
+    <div class="d">2026.11.23・身心</div>
+    <ol><li><span>睡眠</span>天冷了，為什麼早上特別難起床？</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+  <a class="card" href="reports/mind-2026-11-15.html">
+    <div class="d">2026.11.15・身心</div>
+    <ol><li><span>壓力</span>新聞越看越累？資訊爆量的一週，怎麼照顧自己</li></ol>
+    <div class="more">閱讀完整內容</div>
+  </a>
+<!-- MIND:END -->
+    <div class="empty"><b>第一篇準備中</b>情緒、睡眠、壓力、習慣、人際：研究怎麼說、哪些還不確定，以及你今天就能試的一件小事。</div>
+  </div>
+  <p class="care">這裡的內容是一般知識整理，不能取代專業的醫療或心理諮詢。如果你長期覺得很難受，可以撥打衛福部 1925 安心專線（24 小時，免付費），或找信任的人聊聊。</p>
+</section>
+
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const S = window.BB.store, T = window.BB.today();
+  const book = S.get('journal', {});
+  const ans = document.getElementById('ans');
+  if (book[T]) ans.value = book[T].a;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  function list() {
+    const ks = Object.keys(book).sort().reverse();
+    document.getElementById('n').textContent = ks.length;
+    document.getElementById('book').innerHTML = ks.map(k => `<div class="entry"><b>${k.replace(/-/g, '.')}・${esc(book[k].q)}</b>${esc(book[k].a)}</div>`).join('') || '<p class="note">還沒有寫過。</p>';
+    // 回顧：一個月前、一週前，或上一次寫的
+    const past = ks.filter(k => k < T), pick = [[30, '一個月前的今天'], [7, '一週前的今天']].map(([d, t]) => [window.BB.today(-d), t]).find(([k]) => book[k]) || (past[0] && [past[0], '上次']);
+    const look = document.getElementById('look');
+    if (ks.length) {
+      look.hidden = false;
+      look.innerHTML = `<p class="k2">你已經寫了 <b>${ks.length}</b> 天</p>` + (pick ? `<blockquote><small>${pick[1]}（${pick[0].slice(5).replace('-', '/')}），你回答「${esc(book[pick[0]].q)}」</small><p>${esc(book[pick[0]].a)}</p></blockquote>` : '');
+    }
+  }
+  list();
+  document.getElementById('save').onclick = () => {
+    const a = ans.value.trim(); if (!a) { document.getElementById('st').textContent = '先寫一點點吧。'; return; }
+    book[T] = {q: window.BB.question(T), a}; S.set('journal', book); list();
+    document.getElementById('st').textContent = '寫好了，明天會有新的問題。';
+  };
+  // 動一動身體
+  const bk = 'body', bs = S.get(bk, {}), bt0 = bs[T] || [];
+  const boxes = [...document.querySelectorAll('[data-b]')];
+  const week = k => { let n = 0; for (let i = 0; i < 7; i++) if ((bs[window.BB.today(-i)] || []).includes(k)) n++; return n; };
+  const paint = () => {
+    const cur = bs[T] || [];
+    boxes.forEach(x => { x.checked = cur.includes(x.dataset.b); x.closest('.bi').classList.toggle('done', x.checked); });
+    document.getElementById('bdone').textContent = cur.length;
+    document.getElementById('bweek').textContent = `近 7 天：練肌力 ${week('lift')} 次、流汗 ${week('sweat')} 次`;
+  };
+  boxes.forEach(x => x.onchange = () => {
+    bs[T] = boxes.filter(y => y.checked).map(y => y.dataset.b);
+    Object.keys(bs).filter(k => k < window.BB.today(-30)).forEach(k => delete bs[k]);
+    S.set(bk, bs); paint();
+  });
+  paint();
+  // 呼吸
+  const c = document.getElementById('circle'), w = document.getElementById('cw'), bt = document.getElementById('bt'), b = document.getElementById('bstart');
+  let timers = [];
+  const stop = () => { timers.forEach(clearTimeout); timers = []; c.className = 'circle'; w.textContent = '準備'; b.textContent = '開始'; b.dataset.on = ''; };
+  b.onclick = () => {
+    if (b.dataset.on) { stop(); bt.textContent = ''; return; }
+    b.dataset.on = '1'; b.textContent = '停止';
+    for (let i = 0; i < 6; i++) {
+      timers.push(setTimeout(() => { c.className = 'circle in'; w.textContent = '吸氣'; bt.textContent = `第 ${i + 1} / 6 次`; }, i * 10000));
+      timers.push(setTimeout(() => { c.className = 'circle out'; w.textContent = '吐氣'; }, i * 10000 + 4000));
+    }
+    timers.push(setTimeout(() => { stop(); bt.textContent = '完成了，辛苦了。'; }, 60000));
+  };
+});
+</script>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-0916</div></body>
+</html>

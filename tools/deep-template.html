@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  深度拆解文章範本
+  讀完時間：日期行寫「約 N 分鐘讀完」，不要寫「閱讀約」（讀者會看成已讀了幾分鐘）。N 不要用估的：寫完後用 python 數正文的中文字數（去掉 <script>、<style> 和 HTML 標籤，只算 \u4e00-\u9fff），除以 500，無條件進位。
+  使用方式：複製成 reports/deep-YYYY-MM-DD.html，把所有【】的地方換成實際內容。
+  原則：只寫有來源的內容；不加入個人評價；未證實的消息標明「據報導」「尚未獲官方證實」。
+  發佈時：在 deep.html 的 DEEP:START 標記後面加一張卡片（格式見檔案最下方註解）。
+  每週專欄（生活／科技／社會週報）也用這個範本：
+    檔名 reports/life-YYYY-MM-DD.html、reports/tech-YYYY-MM-DD.html、reports/society-YYYY-MM-DD.html
+    品牌列第一個連結改成 <a href="../weekly.html#life">生活週報</a>（科技 #tech 科技週報、社會 #society 社會週報），後面的「 · BlackLi Board」保留
+    <title> 改成「【標題】｜生活週報｜BlackLi Board」；頁尾連結改成「← 看其他生活週報」連到 ../weekly.html#life
+    「還不知道的事」的金色 box 改寫成「這跟你有什麼關係」，具體說明對一般讀者的影響，結尾保留「未來可能的發展」一行
+    週報可省略「這篇要回答什麼」與「結論」兩段（目錄連結一起刪），其他照用
+    卡片加在 weekly.html 的 LIFE:START／TECH:START／SOCIETY:START 標記後面，格式同下方註解，
+    但 .d 寫「YYYY.MM.DD・生活週報」、<span> 寫主題分類（2 字）
+-->
+<title>【標題】｜深度拆解｜BlackLi Board</title>
+<meta name="description" content="【一句話說明這篇在拆解什麼】">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.8;font-size:17px;}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header.hero{padding:52px 0 32px;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand a{color:inherit;text-decoration:none}
+.date{color:var(--mute);font-size:14px;margin-top:6px}
+h1{font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.25;margin:18px 0 14px}
+.tldr{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:8px}
+.tldr b{color:var(--gold);font-size:14px;letter-spacing:.08em;display:block;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.lab{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;color:var(--bg)}
+
+p{margin:0 0 14px;color:var(--ink2)}
+ul{margin:0 0 14px 1.2em;color:var(--ink2)}
+li{margin-bottom:8px}
+.timeline{list-style:none;margin:0;border-left:2px solid var(--line);padding-left:18px}
+.timeline li{position:relative;margin-bottom:16px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.timeline time{display:block;color:var(--gold);font-weight:700;font-size:14px}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+@container (max-width:560px){table{font-size:14px}td,th{padding:9px 5px}td:first-child{white-space:normal;min-width:4.5em}}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box strong{color:var(--gold)}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--ink2)}
+.src li{margin-bottom:6px}
+footer{padding:36px 0 60px;font-size:14px;color:var(--mute)}
+footer a{color:var(--gold);text-decoration:none}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="【標題】｜深度拆解｜BlackLi Board">
+<meta property="og:description" content="【一句話說明這篇在拆解什麼】">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../assets/site.js" defer></script>
+
+<!-- SITE-HEAD:END -->
+</head>
+<body>
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="../index.html" aria-label="BlackLi Board 首頁"><img src="../assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="../index.html">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html" aria-current="page">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a></nav><a class="sb-my" href="../saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="../index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="../news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="../weekly.html" aria-current="page">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="../tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="../about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<header class="hero"><div class="wrap">
+  <div class="brand"><a href="../deep.html">深度拆解</a> · <a href="../">BlackLi Board</a></div>
+  <div class="date">【YYYY.MM.DD】・約【N】分鐘讀完</div>
+  <h1>【標題：標題要符合內文：問句只在文章真的回答了這個問題時才用，文章沒有給出答案的就寫成直述句，直接說發生什麼、關鍵數字；不要為了吸引點擊而用問句，例如：黃仁勳 11 天內辭職又回任，輝達董事會的決定經過】</h1>
+  <div class="tldr"><b>一句話看懂</b>【這篇要回答的問題、答案、為什麼重要，一兩句】</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#question">問題</a><a href="#timeline">來龍去脈</a><a href="#facts">事實</a><a href="#views">各方觀點</a><a href="#stances">立場</a><a href="#interests">利益</a><a href="#unknown">其他解釋</a><a href="#conclusion">結論</a><a href="#sources">來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="question">
+  <h2>這篇要回答什麼</h2>
+  <p>【開頭用事件裡的一個細節或矛盾帶出問題，例如「油價凍漲了，為什麼中油說每天虧損？」；接著一句話寫出這篇要回答的問題】</p>
+</section>
+
+<section id="timeline">
+  <h2>來龍去脈</h2>
+  <ul class="timeline">
+    <li><time>【YYYY.MM.DD】</time>【發生了什麼】</li>
+    <li><time>【YYYY.MM.DD】</time>【發生了什麼】</li>
+  </ul>
+  <p>【學者、智庫或研究怎麼看這類事（標明是誰、背後是誰）；以前類似的事怎麼收場】</p>
+  <p class="note">怎麼拆解：【一句話：用了哪幾種資料（官方文件、各方聲明、研究報告……）、哪個思考工具】</p>
+</section>
+
+<section id="facts">
+  <h2><span class="lab fact">事實</span>確定發生了什麼</h2>
+  <p>【只寫可以被查證、各方都不爭執的部分：數字、日期、誰在何時說了什麼、文件內容】</p>
+  <ul><li>【事實 1（附來源）】</li><li>【事實 2（附來源）】</li></ul>
+</section>
+
+<section id="views">
+  <h2><span class="lab view">觀點</span>各方怎麼解讀</h2>
+  <p>【同一件事，不同的人怎麼解讀它？每個觀點都註明是誰的看法】</p>
+  <div class="tbl"><table>
+    <tr><th>誰</th><th>怎麼解讀</th><th>依據</th></tr>
+    <tr><td>【A 方】</td><td>【他們的說法】</td><td>【出處】</td></tr>
+    <tr><td>【B 方】</td><td>【他們的說法】</td><td>【出處】</td></tr>
+    <tr><td>另一種解釋</td><td>【主流說法以外的原因；查不到就寫「目前沒有查到其他說法」】</td><td>【出處】</td></tr>
+  </table></div>
+</section>
+
+<section id="stances">
+  <h2><span class="lab stance">立場</span>各方站在哪裡</h2>
+  <p>【各方的公開立場與態度：支持、反對、有條件支持……】</p>
+  <ul><li><strong>【A 方】：</strong>【立場】</li><li><strong>【B 方】：</strong>【立場】</li></ul>
+</section>
+
+<section id="interests">
+  <h2><span class="lab interest">利益</span>背後的動機</h2>
+  <p>【各方在這件事上可能得到或失去什麼。只寫有來源的分析，例如「分析師指出」「據○○報導」，不自行推測】</p>
+</section>
+
+<section id="unknown">
+  <h2>其他解釋與限制</h2>
+  <ul><li>【別的說法與它的證據；哪個解釋證據比較多（判斷證據，不判斷對錯）】</li><li>【這篇的限制：哪些資料讀不到、哪一方沒有回應】</li><li>【還不知道的事：尚未證實、仍待觀察，或各方說法矛盾的地方】</li></ul>
+</section>
+
+<section id="conclusion">
+  <h2>結論</h2>
+  <p>【回答「這篇要回答什麼」的問題，三到五句】</p>
+  <div class="box"><strong>接下來可以觀察</strong><br>【下一個關鍵時間點或指標】<br><b>未來可能的發展</b>【有不只一種可能就分開寫，各寫出要看什麼條件或時間點、出現什麼就代表這條成真，結尾標（把握：高／中／低）；也說明這是短期波動，還是會持續一段時間的變化。只根據來源與專家說法，不預測漲跌、不下價值判斷】</div>
+</section>
+
+<section id="sources">
+  <h2>資料來源</h2>
+  <ol class="src">
+    <li><a href="【網址】">【媒體名稱：標題】</a>（【來源性質：官方資料／通訊社／媒體報導／某方說法】）</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>本文整理自公開資料，只呈現各方說法，不加入個人評價，僅供參考，不構成任何投資建議。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
+  <p><a href="../deep.html">← 看其他深度拆解</a>　<a href="../method.html">我怎麼拆解資訊 →</a></p>
+</div></footer>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="navigation" aria-label="網站頁尾"><div class="sf-in sf-v2"><div class="sf-brand"><img src="../assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="../index.html">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a><a href="../saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="../about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1211-0916</div></body>
+</html>
+<!--
+  deep.html 卡片格式（加在 DEEP:START 標記後面，最新的放最上面）：
+  <a class="card" href="reports/deep-YYYY-MM-DD.html">
+    <div class="d">YYYY.MM.DD・深度拆解</div>
+    <ol><li><span>主題</span>【標題】</li></ol>
+    <div class="more">閱讀完整拆解 →</div>
+  </a>
+-->

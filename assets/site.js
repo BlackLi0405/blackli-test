@@ -177,13 +177,14 @@
       // 按鈕只寫「追蹤／已追蹤」，專欄名稱留給讀螢幕的人
       b.setAttribute('aria-label', `追蹤${col[1]}`);
       const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on));
-        if (where.classList && where.classList.contains('bb-tools')) bbIcon(b, on ? 'followed' : 'follow', (on ? '已追蹤' : '追蹤') + col[1]); else b.textContent = on ? '已追蹤' : '追蹤'; };
+        if (where.closest && where.closest('.bb-tools')) bbIcon(b, on ? 'followed' : 'follow', (on ? '已追蹤' : '追蹤') + col[1]); else b.textContent = on ? '已追蹤' : '追蹤'; };
       b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
     };
     if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));
     if (here === 'facts.html') follow('facts', document.querySelector('.chalkboard h1, main h1'), 'after');
     // 文章工具列是後面才建的，等它出現再加
-    setTimeout(() => { const bar = document.querySelector('.bb-tools'); if (bar) follow(colOf(location.pathname), bar); });
+    // 放在「分享」前面：收藏、追蹤都是留下來，分享留在最右邊
+    setTimeout(() => { const sh = document.querySelector('.bb-tools [data-share]'); if (sh) follow(colOf(location.pathname), sh, 'before'); });
   });
   /* ---------- 安靜的小動態（手機設定「減少動態效果」就全部不播） ---------- */
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -366,7 +367,7 @@
       (gist ? `<button type="button" data-copy-gist>複製重點＋連結</button>` : '') +
       `<button type="button" data-copy>複製連結</button>`;
     b.after(pop);
-    if (b.closest('.bb-tools')) pop.style.left = b.offsetLeft + 'px'; // 選單對齊「分享」那顆按鈕
+    if (b.closest('.bb-tools')) pop.style.left = Math.max(0, Math.min(b.offsetLeft, b.parentElement.clientWidth - pop.offsetWidth)) + 'px'; // 選單對齊「分享」，靠右時不超出畫面
     pop.querySelector('[data-copy]').onclick = async ev => {
       const c = ev.currentTarget;
       try { await navigator.clipboard.writeText(url); c.textContent = '已複製'; } catch (err) { prompt('複製這個連結', url); }

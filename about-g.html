@@ -21,6 +21,8 @@
 .nt svg{flex:none;width:34px;height:34px;padding:6px;border-radius:9px;background:#1A2C23;color:#F2EFE6;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .nt b{display:block;font-size:12px;color:#5b6b63}
 .nt span{font-weight:700}
+.nt>div{flex:1;min-width:0}
+.nt .tm{align-self:flex-start;font-size:11px;color:#7a8780;font-style:normal;white-space:nowrap}
 .pile{position:absolute;inset:16px 14px;--cw:min(270px,70vw)}
 @media (min-width:1024px){.pile{--cw:320px}.nt{font-size:15px}.nt svg{width:38px;height:38px}}
 .pile .nt{position:absolute;width:var(--cw);transform:rotate(var(--r,0deg));animation:fall .4s cubic-bezier(.3,1.3,.5,1) backwards;transition:top .3s ease,transform .5s ease;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -99,7 +101,7 @@
 </main>
 <script>
 (() => {
-  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 1], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "震驚！專家表示房價明年會跌", "bell", 0], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "明年基本工資調整", "bell", 1], ["影音", "看完這支你就懂了", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["購物", "加入購物車，再送一張券", "tag", 0], ["Email", "信用卡帳單 12/20 繳費截止", "mail", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["影音", "再滑一下", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["為你推薦", "一張圖看懂", "spark", 0], ["Email", "您的訂單已出貨", "mail", 0], ["社群", "你被騙了嗎？", "heart", 0], ["購物", "最後 1 件", "tag", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [66, 24, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
+  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 1], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "震驚！專家表示房價明年會跌", "bell", 0], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "明年基本工資調整", "bell", 1], ["阿傑", "分享了一則 Reels 🤣", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["小晴 🌙", "睡了嗎？", "person", 0], ["Email", "信用卡帳單 12/20 繳費截止", "mail", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["阿傑", "分享了一則 Reels", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["阿傑", "分享了一則 Reels 😂😂", "play", 0], ["Email", "您的訂單已出貨", "mail", 0], ["小晴 🌙", "在幹嘛", "person", 0], ["交友軟體", "你有 3 個新的配對 ❤️", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [66, 24, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
   const op = document.getElementById('op'), pile = op.querySelector('.pile');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { op.classList.remove('idle'); op.classList.add('done'); return; }
   let ac = null, T = [], auto = 0, started = false, neat = [];
@@ -120,11 +122,11 @@
     src.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(3000, t); f.frequency.exponentialRampToValueAtTime(400, t + len);
     g.gain.setValueAtTime(vol, t); src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
   };
-  const card = (n) => { const d = document.createElement('div'); d.className = 'nt' + (n[3] ? ' keep' : ''); d.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div>`; return d; };
+  const TM = ['剛剛', '1 分鐘前', '剛剛', '2 分鐘前', '剛剛', '5 分鐘前'];
+  const card = (n, i) => { const d = document.createElement('div'); d.className = 'nt' + (n[3] ? ' keep' : ''); d.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div><i class="tm">${i < NEAT ? '剛剛' : TM[i % TM.length]}</i>`; return d; };
   const left = () => [...pile.querySelectorAll('.nt:not(.out):not(.gone)')];
   const reset = () => { T.forEach(clearTimeout); T = []; clearTimeout(auto); pile.innerHTML = ''; neat = []; op.classList.remove('full', 'cleared', 'done'); };
   const finish = (ms) => { clearTimeout(auto); later(() => op.classList.add('done'), ms); };
-  const armAuto = () => { clearTimeout(auto); auto = setTimeout(clear, 6000); };   // 一陣子沒動就自己清
   function clear() {
     if (!op.classList.contains('full') || op.classList.contains('cleared')) return;
     clearTimeout(auto); swoosh(); op.classList.add('cleared');
@@ -145,7 +147,7 @@
       c.removeEventListener('pointermove', move); c.classList.remove('drag');
       if (Math.abs(dx) > 70) {
         c.classList.add('out'); c.style.translate = (dx > 0 ? 120 : -120) + 'vw 0'; swoosh(0.15, 0.25);
-        if (op.classList.contains('full')) { if (!left().length) { op.classList.add('cleared'); finish(500); } else armAuto(); }
+        if (op.classList.contains('full')) { if (!left().length) { op.classList.add('cleared'); finish(500); } }
       } else c.style.translate = '';
     };
     c.addEventListener('pointermove', move); c.addEventListener('pointerup', up, { once: true }); c.addEventListener('pointercancel', up, { once: true });
@@ -156,10 +158,10 @@
     N.forEach((n, i) => {
       later(() => {
         ding(i);
-        const c = card(n);
+        const c = card(n, i);
         if (i < NEAT) {                     // 整齊排：新的在最上面，舊的往下推
           neat.unshift(c); c.style.left = 'calc((100% - var(--cw)) / 2)'; c.style.top = '0px'; c.style.zIndex = i;
-          pile.append(c); neat.forEach((x, k) => x.style.top = (k * 70) + 'px');
+          pile.append(c); let y = 0; neat.forEach(x => { x.style.top = y + 'px'; y += x.offsetHeight + 8; });   // 依實際高度往下排，不重疊
         } else {                            // 失控：整齊的開始歪掉，新的亂掉在黑板上
           if (i === NEAT) neat.forEach((x, k) => x.style.setProperty('--r', ((k % 2 ? 1 : -1) * (2 + k % 3 * 2)) + 'deg'));
           const s = SPOTS[(i - NEAT) % SPOTS.length];
@@ -170,7 +172,7 @@
       }, t);
       t += gap; gap = i < NEAT ? Math.max(380, gap * 0.9) : Math.max(90, gap * 0.78);
     });
-    later(() => { op.classList.add('full'); armAuto(); }, t + 300);
+    later(() => op.classList.add('full'), t + 300);   // 不自動清，等讀者自己滑或按
   };
   const withSound = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; } run(); };
   op.querySelector('.start').addEventListener('click', withSound);
@@ -196,5 +198,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1321</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1330</div></body>
 </html>

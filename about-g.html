@@ -142,12 +142,13 @@
 </main>
 <script>
 (() => {
-  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 0], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["阿傑", "分享了一則 Reels 🤣", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["小晴 🌙", "睡了嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["阿傑", "分享了一則 Reels", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["阿傑", "分享了一則 Reels 😂😂", "play", 0], ["Email", "您的訂單已出貨", "mail", 0], ["小晴 🌙", "在幹嘛", "person", 0], ["交友軟體", "你有 3 個新的配對 ❤️", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [60, 50, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
+  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 0], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "震驚！專家表示房價明年會跌", "bell", 0], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["阿傑", "分享了一則 Reels 🤣", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["小晴 🌙", "睡了嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["阿傑", "分享了一則 Reels", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["阿傑", "分享了一則 Reels 😂😂", "play", 0], ["Email", "您的訂單已出貨", "mail", 0], ["小晴 🌙", "在幹嘛", "person", 0], ["交友軟體", "你有 3 個新的配對 ❤️", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [60, 50, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
   const op = document.getElementById('op'), pile = op.querySelector('.pile');
   // 重要的三則：從首頁抓網站最新的財經、國際、盤後各一篇，不寫死（不會過時）
   const LABEL = {brief: '今日財經', world: '今日國際', close: '台股盤後'};
   const kindOf = h => /\/close-/.test(h) ? 'close' : /\/pre-/.test(h) ? 'pre' : /\/world-/.test(h) ? 'world' : /\/\d{4}-/.test(h) ? 'brief' : '';
   const IMP = N.filter(n => n[3]);
+  const IMP_SPOTS = [[4, 8, -5], [74, 46, 6], [10, 84, -4]];
   const back = op.querySelector('.back');
   fetch('index.html', {cache: 'no-cache'}).then(r => r.text()).then(t => {
     const d = new DOMParser().parseFromString(t, 'text/html');
@@ -225,7 +226,7 @@
   });
   const run = () => {
     reset(); op.classList.remove('idle'); started = true;
-    let t = 0, gap = 700;
+    let t = 0, gap = 700, imp = 0;
     N.forEach((n, i) => {
       later(() => {
         ding(i);
@@ -235,7 +236,8 @@
           pile.append(c); let y = 0; neat.forEach(x => { x.style.top = y + 'px'; y += x.offsetHeight + 8; });   // 依實際高度往下排，不重疊
         } else {                            // 失控：整齊的開始歪掉，新的亂掉在黑板上
           if (i === NEAT) neat.forEach((x, k) => x.style.setProperty('--r', ((k % 2 ? 1 : -1) * (2 + k % 3 * 2)) + 'deg'));
-          const s = SPOTS[(i - NEAT) % SPOTS.length];
+          // 重要的三則：上、中、下平均分散，左右交錯；其他照 SPOTS 亂掉
+          const s = n[3] ? IMP_SPOTS[imp++ % 3] : SPOTS[(i - NEAT) % SPOTS.length];
           c.style.left = `calc((100% - var(--cw)) * ${((s[0] + 6) / 84).toFixed(3)})`;
           c.style.top = `calc((100% - 62px) * ${((s[1] + 2) / 96).toFixed(3)})`;
           c.style.setProperty('--r', s[2] + 'deg'); c.style.zIndex = 10 + i; pile.append(c);
@@ -269,5 +271,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1447</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1454</div></body>
 </html>

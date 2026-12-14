@@ -20,50 +20,13 @@
 .ab .fine{font-size:15px;color:var(--mute)}
 .hero-go{display:inline-block;margin-top:18px;font-weight:700;color:var(--chalk);text-decoration:none}
 .hero-go[hidden]{display:none}
-/* 12/13 一屏一件事：黑板上先放摘要（是什麼、誰寫、沒有廣告），下面每塊一張圖＋一段字 */
-.ab-sum{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;max-width:34em}
-.ab-sum li{position:relative;padding-left:22px;font-size:17px;line-height:1.7;color:rgba(242,239,230,.88)}
-.ab-sum li::before{content:"";position:absolute;left:2px;top:.72em;width:10px;height:3px;border-radius:2px;background:var(--chalk-y)}
-.ab-sum b{color:var(--chalk)}
-.as{border-top:1px solid var(--line);padding:40px 0 36px}
-.as-in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.as h2{font-size:26px;line-height:1.45;color:var(--ink);margin:0 0 16px}
-.as-vz{background:var(--board);border-radius:6px;padding:26px 24px;color:var(--chalk)}
-/* 手機：標題先、圖在中間、字在後（跟冷知識一樣） */
-@media (max-width:1023px),(max-height:619px){
-  .as-in{gap:0}
-  .as .tx{display:contents}
-  .as .tx h2{order:1}.as-vz,.as-in>div:not(.tx){order:2;margin-bottom:22px}.as .tx>:not(.k):not(h2){order:3}
+/* 黑板右邊：一句粉筆字（12/11 取代四格，只在電腦版） */
+.ab-say{display:none}
+@media (min-width:1024px){
+  .ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+  .hub .ph p.ab-say{display:block;margin:0;padding-left:28px;border-left:1px dashed rgba(242,239,230,.18);font-size:40px;font-weight:700;line-height:1.5;color:rgba(242,239,230,.92)}
+  .hub .ph p.ab-say b{color:var(--chalk-y)}
 }
-@media (min-width:1024px) and (min-height:620px){
-  .as{padding:80px 0}
-  .as-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-  .as.flip .as-in>div:not(.tx){order:2}
-  .ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:center}
-  .ab-top .ab-sum{grid-column:2;grid-row:1/3}
-  .ab-top .hero-go{grid-column:1;grid-row:2;align-self:start}
-  .ab-top .ab-sum{margin:0;padding-left:28px;border-left:1px dashed rgba(242,239,230,.18)}
-}
-/* 第 2 塊：想太多的四個問題 */
-.qchain{list-style:none;margin:0;padding:0;counter-reset:q}
-.qchain li{position:relative;padding:12px 0 12px 44px;font-size:21px;font-weight:700;line-height:1.5}
-.qchain li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:12px;width:30px;height:30px;border:2px solid rgba(242,239,230,.55);border-radius:50%;font:800 15px/27px Inter,sans-serif;text-align:center;color:var(--chalk)}
-.qchain li+li::after{content:"";position:absolute;left:15px;top:-10px;height:20px;border-left:2px dashed rgba(242,239,230,.35)}
-.qchain li:last-child{color:var(--chalk-y)}
-/* 第 4 塊：一篇文章長怎樣 */
-.mock .lab{margin:0 0 6px}
-.mock p{margin:0 0 16px;color:rgba(242,239,230,.8);font-size:15px;line-height:1.7}
-.mock .bar{display:block;height:8px;border-radius:4px;background:rgba(242,239,230,.18);margin:0 0 8px}
-.mock .bar.s{width:62%}
-.mock .src{font-size:13px;color:rgba(242,239,230,.6);margin:18px 0 0;border-top:1px dashed rgba(242,239,230,.2);padding-top:12px}
-.as-vz .lab{color:var(--chalk)!important}
-.as .go{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
-/* 第 5 塊：咖啡 */
-.cup{display:block;width:150px;height:auto;margin:6px auto}
-.as .talk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0}
-.as .talk a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:6px;font-weight:700;text-decoration:none;color:var(--ink)}
-.as .talk a:hover{border-color:var(--ink)}
-.ab .rest{border-top:1px solid var(--line);margin-top:8px}
 /* 12/11 這裡有什麼：一週課表 */
 .ab .tt-h{font-size:15px;font-weight:700;color:var(--mute);margin:0 0 8px}
 .tt-day{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
@@ -94,7 +57,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlackLi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@700;800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script src="assets/site.js" defer></script>
 
@@ -108,36 +71,32 @@
   <div>
   <h1>關於 BlackLi Board</h1>
   <p>每天幾分鐘，把重要的事看明白</p>
-  </div>
-  <ul class="ab-sum">
-    <li>每天挑幾件重要的事，<b>把事實、觀點、立場、利益分開寫</b>，讓你看懂發生了什麼，也知道跟自己有什麼關係。</li>
-    <li><b>一個普通上班族</b>寫的，個人經營。</li>
-    <li><b>沒有廣告，也不接業配</b>。</li>
-  </ul>
   <a class="hero-go" id="today" href="index.html" hidden></a>
+  </div>
+  <p class="ab-say chalk-t">想太多，<br>有時候是<b>好事</b></p>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick p"></span><span class="cb-stick g"></span></div></div>
 </section>
 <main><div class="w sec ab">
 
-<section class="as" id="why"><div class="as-in">
-  <div class="as-vz" aria-hidden="true">
-    <ol class="qchain chalk-t">
-      <li>這是事實還是看法？</li>
-      <li>是誰說的？</li>
-      <li>他為什麼這麼說？</li>
-      <li>對他有什麼好處？</li>
-    </ol>
+<section class="rw" id="what">
+  <h2>這是什麼</h2>
+  <div>
+    <p>BlackLi Board 是個人經營的網站，每天挑幾件重要的事，把事實、觀點、立場、利益分開寫，讓你看懂發生了什麼，也知道跟自己有什麼關係。</p>
   </div>
-  <div class="tx">
-    <h2>想太多，有時候是好事</h2>
+</section>
+
+<section class="rw" id="why">
+  <h2>誰在寫</h2>
+  <div>
     <p>我是 BlackLi，一個普通上班族。滑手機看到的，多半是演算法推的熱門；想搞懂的新聞，得自己翻好幾家媒體、比對說法。下班後還要天天這樣做，很難撐下去，所以我把整理好的寫下來。原本是做給自己看的，後來也分享給朋友。</p>
-    <p>我有個不太好的習慣：想太多。聽到一個說法，不會直接接受。有時候這會讓簡單的事變複雜，也很累。但也因為這樣，我比較不會只聽一邊的說法。這個網站，就是把這個習慣寫下來。</p>
+    <p>我有個不太好的習慣：想太多。聽到一個說法，不會直接接受，總要問這是事實還是看法、是誰說的、他為什麼這麼說、對他有什麼好處。有時候這會讓簡單的事變複雜，也很累。但也因為這樣，我比較不會只聽一邊的說法。這個網站，就是把這個習慣寫下來。</p>
     <p>如果你也常覺得新聞看了很多，還是不知道怎麼回事，這裡應該用得上。</p>
   </div>
-</div></section>
+</section>
 
-<section class="as flip" id="content"><div class="as-in">
+<section class="rw" id="content">
+  <h2>這裡有什麼</h2>
   <div>
     <h3 class="tt-h">每天</h3>
     <ul class="tt-day">
@@ -154,49 +113,34 @@
       <li><a href="weekly.html"><b>五</b>身心</a></li>
       <li><a href="facts.html"><b>六</b>冷知識</a></li>
     </ol>
+    <p class="fine">另外還有<a href="mind.html">留給自己幾分鐘</a>、<a href="index.html#quiz">試誇賣</a>、<a href="drinks.html">飲料新品</a>、<a href="leave.html">休假中心</a>、<a href="calc.html">理財試算</a>。</p>
   </div>
-  <div class="tx">
-    <h2>每天、每週固定時間更新</h2>
-    <p>另外還有<a href="mind.html">留給自己幾分鐘</a>、<a href="index.html#quiz">試誇賣</a>、<a href="drinks.html">飲料新品</a>、<a href="leave.html">休假中心</a>、<a href="calc.html">理財試算</a>。</p>
-  </div>
-</div></section>
+</section>
 
-<section class="as" id="rules"><div class="as-in">
-  <div class="as-vz mock" aria-hidden="true">
-    <span class="lab fact">事實</span><span class="bar"></span><span class="bar s"></span>
-    <span class="lab view">觀點</span><span class="bar"></span><span class="bar s"></span>
-    <span class="lab stance">立場</span><span class="bar"></span><span class="bar s"></span>
-    <span class="lab interest">利益</span><span class="bar"></span><span class="bar s"></span>
-    <p class="src">資料來源：半島電視台（卡達政府出資）、中央社⋯⋯</p>
-  </div>
-  <div class="tx">
-    <h2>附上來源，爭議留給你判斷</h2>
+<section class="rw" id="rules">
+  <h2>我怎麼寫</h2>
+  <div>
     <p>每篇拆解都會附上來源，數字盡量用官方的原始資料。尚未證實的內容，會明確標示「尚未證實」。</p>
     <p>遇到爭議，會整理各方說法，留給你判斷。</p>
-    <p><b>你不用直接相信我。</b>每篇最後都附原始連結，你可以自己點進去對。</p>
-    <p><b>我也會寫錯。</b>寫錯就在原文補上更正，全部列在<a href="corrections.html">更正紀錄</a>，到現在一共 <!-- FIXN -->3<!-- /FIXN --> 則。</p>
-    <a class="go" href="method.html">完整的方法、來源原則、更正方式 →</a>
+    <p>完整的拆解方法、來源選擇原則，以及發現錯誤時的更正方式，都寫在<a href="method.html">跟著我一起看事情</a>。</p>
   </div>
-</div></section>
+</section>
 
-<section class="as flip" id="noads"><div class="as-in">
-  <div class="as-vz" aria-hidden="true">
-    <svg class="cup chalk-t" viewBox="0 0 160 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M58 22c-6 8 6 12 0 22M80 16c-6 9 6 14 0 26M102 22c-6 8 6 12 0 22"/>
-      <path d="M30 60h100l-10 62a12 12 0 0 1-12 10H52a12 12 0 0 1-12-10z"/>
-      <path d="M128 72h6a14 14 0 0 1 0 28h-10" />
-      <path d="M22 140h116" stroke="var(--chalk-y)"/>
-    </svg>
-  </div>
-  <div class="tx">
-    <h2>費用我自己出 🥲</h2>
-    <p>這個網站沒有廣告，也不接業配。</p>
+<section class="rw" id="noads">
+  <h2>沒有廣告</h2>
+  <div>
+    <p>這個網站沒有廣告，也不接業配，費用我自己出 🥲</p>
     <p>如果你想支持我，請我喝杯咖啡、吃塊甜點都很歡迎；不過我更想聽你天馬行空的想法，或是最近遇到的故事。</p>
-    <p class="talk" id="talk"><a href="https://www.instagram.com/willy16360405/" target="_blank" rel="noopener">IG 私訊 @willy16360405</a><a href="mailto:willy93024040534@gmail.com">寫信給我</a></p>
   </div>
-</div></section>
+</section>
 
-<div class="rest">
+<section class="rw" id="talk">
+  <h2>聯絡方式</h2>
+  <div>
+    <p>IG 私訊 <a href="https://www.instagram.com/willy16360405/" target="_blank" rel="noopener">@willy16360405</a>，或寫信到 <a href="mailto:willy93024040534@gmail.com">willy93024040534@gmail.com</a>。</p>
+  </div>
+</section>
+
 <section class="rw" id="privacy">
   <h2>隱私</h2>
   <div>
@@ -214,7 +158,6 @@
     <p>身心和運動內容只是一般知識，身體有狀況或正在治療，請先問醫生。</p>
   </div>
 </section>
-</div>
 
 </div></main>
 <script>
@@ -232,5 +175,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1734</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1751</div></body>
 </html>

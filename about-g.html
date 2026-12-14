@@ -107,9 +107,6 @@
   <button type="button" class="start"><div class="nt"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><div><b>通知</b><span>+99 則新通知</span></div></div><i>🔊 點一下</i></button>
   <button type="button" class="clr"><b>✕</b>全部清除</button>
   <p class="bt chalk-t">重要的，也一起清掉了。</p>
-  <p class="bt chalk-t">演算法、媒體、群組，<br>每天一直丟訊息過來。<br><br>有用的，<br>混在一堆沒用的裡面。</p>
-  <p class="bt chalk-t">看到眼花，只想逃離。<br><br>要不然，<br>就是不小心又看進去。</p>
-  <p class="bt chalk-t">台灣只有 <em>25%</em> 的人<br>相信新聞。<small>路透新聞學研究所《數位新聞報告》2026</small></p>
   <div class="say"><p class="k chalk-t">關於 BlackLi Board</p><h1 class="chalk-t"><span class="l1">每天幾分鐘，</span><br><span class="l2">把重要的事<em>看明白</em></span></h1></div>
   <div class="ctl"><button type="button" class="again">再看一次</button><button type="button" class="skip">略過</button></div>
 </div></section>
@@ -146,7 +143,7 @@
   const card = (n, i) => { const d = document.createElement('div'); d.className = 'nt' + (n[3] ? ' keep' : ''); d.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div><button type="button" class="ntx" aria-label="關掉這則">✕</button><i class="tm">${i < NEAT ? '剛剛' : TM[i % TM.length]}</i>`; return d; };
   const left = () => [...pile.querySelectorAll('.nt:not(.out):not(.gone)')];
   // 清空後：過渡句一句一句出現（點一下可以跳下一句），最後才寫大字
-  const BT = [...op.querySelectorAll('.bt')], DUR = [2200, 3600, 3200, 3000];
+  const BT = [...op.querySelectorAll('.bt')], DUR = [2000];
   let bi = -1, bt = 0;
   const step = () => {
     clearTimeout(bt); if (bi >= 0) BT[bi].classList.remove('on'); bi++;
@@ -232,5 +229,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1409</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1414</div></body>
 </html>

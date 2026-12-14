@@ -835,3 +835,11 @@ main,header.cb,nav.toc{container-type:inline-size}
 
 /* 大6 無障礙：只給螢幕閱讀器看的段落標題（畫面上不出現） */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 按下去的回饋（12/14 站長同意）：按鈕、卡片按下時縮一點，放開就回來，手機上才知道有按到。
+   用 scale 屬性（不是 transform），不會蓋掉元件原本的位移或動畫；也不加 transition，避免蓋掉各元件自己的 transition。 */
+:is(button,.btn,.btn2,[role="button"],summary,.pills a,.chips a,.subnav a):not(:disabled):active{scale:.96}
+:is(.card,a.card,.row3 a,a.feat,ul.rows a,ul.lite a,.card li>a,a.bt):active{scale:.985}
+@media (prefers-reduced-motion:reduce){
+  :is(button,.btn,.btn2,[role="button"],summary,.pills a,.chips a,.subnav a,.card,.row3 a,a.feat,ul.rows a,ul.lite a,.card li>a,a.bt):active{scale:none;opacity:.7}
+}

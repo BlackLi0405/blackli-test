@@ -33,6 +33,12 @@
 .dm .qr a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
 .dm .qr .b1{background:var(--chalk-y);color:#1A2C23}
 .dm .qr .b2{border:2px solid rgba(242,239,230,.6);color:var(--chalk)}
+/* 對話框放大 */
+.fe.p3 .dm{max-width:560px;padding:22px;gap:14px;border-radius:26px}
+.fe.p3 .dm .who{font-size:20px;gap:14px}.fe.p3 .dm .who i{width:48px;height:48px;font-size:17px}.fe.p3 .dm .who small{font-size:14px}
+.fe.p3 .dm p{font-size:18px;padding:14px 18px;max-width:94%}
+.fe.p3 .dm .qr a{min-height:52px;font-size:17px;padding:0 24px}
+@media (min-width:1024px){.fe.p3 .dm p{font-size:20px}.fe.p3 .dm .who{font-size:22px}}
 /* 丙：按鈕只留在對話框裡；手機先看文字、再看對話框 */
 .fe.p3 .tx .talk{display:none}
 @media (max-width:1023px){.fe.p3 .viz{order:2}}

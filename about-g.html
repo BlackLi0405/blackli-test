@@ -28,6 +28,13 @@
 .pile .nt{position:absolute;width:var(--cw);transform:rotate(var(--r,0deg));animation:fall .4s cubic-bezier(.3,1.3,.5,1) backwards;transition:top .3s ease,transform .5s ease;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 @keyframes fall{from{transform:translateY(-50px) scale(1.06);opacity:0}}
 .pile .nt.drag{transition:none;cursor:grabbing}
+/* 電腦：滑鼠移上去出現 ✕，跟 Mac／Windows 的通知一樣 */
+.op .nt .ntx{display:none}
+@media (hover:hover) and (pointer:fine){
+  .op .pile .nt .ntx{display:grid;place-items:center;position:absolute;left:-10px;top:-10px;width:28px;height:28px;border-radius:50%;border:2px solid #F2EFE6;padding:0;background:#1A2C23;color:#F2EFE6;box-shadow:0 1px 4px rgba(0,0,0,.45);font-size:13px;font-weight:700;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+  .pile .nt:hover .ntx{opacity:1}
+  .pile .nt:hover{z-index:45!important}
+}
 /* 滑掉／清除 */
 .pile .nt.out{pointer-events:none;transition:translate .32s cubic-bezier(.5,0,.9,.4),opacity .32s;opacity:.3}
 .pile .nt.gone{pointer-events:none;animation:away .45s cubic-bezier(.5,0,.9,.4) var(--d) forwards}
@@ -123,7 +130,7 @@
     g.gain.setValueAtTime(vol, t); src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
   };
   const TM = ['剛剛', '1 分鐘前', '剛剛', '2 分鐘前', '剛剛', '5 分鐘前'];
-  const card = (n, i) => { const d = document.createElement('div'); d.className = 'nt' + (n[3] ? ' keep' : ''); d.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div><i class="tm">${i < NEAT ? '剛剛' : TM[i % TM.length]}</i>`; return d; };
+  const card = (n, i) => { const d = document.createElement('div'); d.className = 'nt' + (n[3] ? ' keep' : ''); d.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div><button type="button" class="ntx" aria-label="關掉這則">✕</button><i class="tm">${i < NEAT ? '剛剛' : TM[i % TM.length]}</i>`; return d; };
   const left = () => [...pile.querySelectorAll('.nt:not(.out):not(.gone)')];
   const reset = () => { T.forEach(clearTimeout); T = []; clearTimeout(auto); pile.innerHTML = ''; neat = []; op.classList.remove('full', 'cleared', 'done'); };
   const finish = (ms) => { clearTimeout(auto); later(() => op.classList.add('done'), ms); };
@@ -138,16 +145,21 @@
     later(() => keep.forEach((c, k) => { c.style.setProperty('--d', (k * 90) + 'ms'); c.classList.add('gone'); }), n + 1200);  // 也被清掉，不出聲
     finish(n + 1200 + 1000 + 500);
   }
+  const out = (c, dir) => {
+    c.classList.add('out'); c.style.translate = (dir > 0 ? 120 : -120) + 'vw 0'; swoosh(0.15, 0.25);
+    if (op.classList.contains('full') && !left().length) { op.classList.add('cleared'); finish(500); }
+  };
+  pile.addEventListener('click', e => { const x = e.target.closest(".ntx"); if (x) out(x.closest('.nt'), 1); });
   // 一則一則往旁邊滑掉
   pile.addEventListener('pointerdown', e => {
+    if (e.target.closest(".ntx")) return;
     const c = e.target.closest('.nt'); if (!c || c.classList.contains('out') || c.classList.contains('gone') || op.classList.contains('cleared')) return;
     const x0 = e.clientX; let dx = 0; c.classList.add('drag'); c.setPointerCapture(e.pointerId); c.style.zIndex = 40;
     const move = ev => { dx = ev.clientX - x0; c.style.translate = dx + 'px 0'; };
     const up = () => {
       c.removeEventListener('pointermove', move); c.classList.remove('drag');
       if (Math.abs(dx) > 70) {
-        c.classList.add('out'); c.style.translate = (dx > 0 ? 120 : -120) + 'vw 0'; swoosh(0.15, 0.25);
-        if (op.classList.contains('full')) { if (!left().length) { op.classList.add('cleared'); finish(500); } }
+        out(c, dx);
       } else c.style.translate = '';
     };
     c.addEventListener('pointermove', move); c.addEventListener('pointerup', up, { once: true }); c.addEventListener('pointercancel', up, { once: true });
@@ -198,5 +210,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1330</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1353</div></body>
 </html>

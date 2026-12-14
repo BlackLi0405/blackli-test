@@ -48,15 +48,29 @@
 @keyframes nudge{0%,100%{box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 0 rgba(242,239,230,.5)}60%{box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 14px rgba(242,239,230,0)}}
 .op.cleared .clr{opacity:0;pointer-events:none;transform:translateX(-50%) scale(.6);animation:none}
 .op.done .pile{opacity:0;pointer-events:none;transition:opacity .7s}
-.say{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);padding:0 20px;pointer-events:none}
+.say{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 20px;pointer-events:none}
+.op.done .say{pointer-events:auto}
+.back{display:grid;gap:10px;margin:22px 0 0;max-width:460px}
+.back a{display:flex;gap:10px;align-items:center;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.back a .nt{box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.back a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.op.done .back a{opacity:1;transform:none}
+.op.done .back a:nth-child(1){transition-delay:2.3s}.op.done .back a:nth-child(2){transition-delay:2.5s}.op.done .back a:nth-child(3){transition-delay:2.7s}
+.stat{margin:18px 0 0;font-size:15px;line-height:1.6;color:rgba(242,239,230,.75);opacity:0;transition:opacity .8s 3.4s}
+.stat b{color:var(--chalk-y);font-size:1.25em}
+.stat small{display:block;font-size:12px;color:rgba(242,239,230,.45)}
+.op.done .stat{opacity:1}
+@media (min-width:1024px){.say{max-width:1100px;margin:0 auto}}
+/* 矮的手機（SE）：結尾放得下 */
+@media (max-height:720px) and (max-width:1023px){.say .k{display:none}.back{gap:6px;margin-top:14px}.back .nt{padding:7px 10px}.back a span{-webkit-line-clamp:1}.stat{margin-top:12px}}
 .say .k{font-size:14px;font-weight:700;color:rgba(242,239,230,.55);margin:0 0 14px;opacity:0}
-.say h1{font-size:clamp(38px,10.5vw,88px);line-height:1.22;font-weight:900;margin:0}
+.say h1{font-size:clamp(34px,9.4vw,80px);line-height:1.22;font-weight:900;margin:0}
 .say h1 span{display:inline-block;clip-path:inset(0 100% 0 0)}
 .say h1 em{font-style:normal;color:var(--chalk-y)}
 /* 清空後停一下，兩行分開慢慢寫 */
 .op.done .say h1 .l1{clip-path:inset(0 0 0 0);transition:clip-path .9s .3s steps(12,end)}
 .op.done .say h1 .l2{clip-path:inset(0 0 0 0);transition:clip-path 1.1s 1.1s steps(14,end)}
-.op.done .say .k{opacity:1;transition:opacity .8s 2.4s}
+.op.done .say .k{opacity:1;transition:opacity .8s 2.2s}
 /* 清空後的過渡：一句一句出現 */
 .bt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 24px;margin:0;font-size:clamp(24px,6.6vw,44px);line-height:1.45;font-weight:800;white-space:nowrap;opacity:0;filter:blur(4px);transition:opacity .6s,filter .6s;pointer-events:none}
 .bt.on{opacity:1;filter:none}
@@ -71,7 +85,7 @@
 .nx h2{font-size:clamp(38px,10.5vw,88px);line-height:1.22;font-weight:900;margin:0}
 .nx h2 em{font-style:normal;color:var(--chalk-y)}
 .nx p{font-size:17px;color:rgba(242,239,230,.6);margin:20px 0 0}
-@media (prefers-reduced-motion:reduce){.op .pile,.start,.clr,.ctl{display:none}.say h1 span{clip-path:none!important}.bt{display:none}.say .k{opacity:1}}
+@media (prefers-reduced-motion:reduce){.op .pile,.start,.clr,.ctl{display:none}.say h1 span{clip-path:none!important}.back a,.stat{opacity:1!important;transform:none!important}.bt{display:none}.say .k{opacity:1}}
 </style>
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
@@ -107,7 +121,9 @@
   <button type="button" class="start"><div class="nt"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><div><b>通知</b><span>+99 則新通知</span></div></div><i>🔊 點一下</i></button>
   <button type="button" class="clr"><b>✕</b>全部清除</button>
   <p class="bt chalk-t">重要的，也一起清掉了。</p>
-  <div class="say"><p class="k chalk-t">關於 BlackLi Board</p><h1 class="chalk-t"><span class="l1">每天幾分鐘，</span><br><span class="l2">把重要的事<em>看明白</em></span></h1></div>
+  <div class="say"><p class="k chalk-t">關於 BlackLi Board</p><h1 class="chalk-t"><span class="l1">每天幾分鐘，</span><br><span class="l2">把重要的事<em>看明白</em></span></h1>
+    <div class="back"></div>
+    <p class="stat">台灣只有 <b>25%</b> 的人相信新聞。<small>路透新聞學研究所《數位新聞報告》2026</small></p></div>
   <div class="ctl"><button type="button" class="again">再看一次</button><button type="button" class="skip">略過</button></div>
 </div></section>
 <section class="chalkboard nx"><div class="w">
@@ -118,8 +134,24 @@
 </main>
 <script>
 (() => {
-  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 1], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "震驚！專家表示房價明年會跌", "bell", 0], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "明年基本工資調整", "bell", 1], ["阿傑", "分享了一則 Reels 🤣", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["小晴 🌙", "睡了嗎？", "person", 0], ["Email", "信用卡帳單 12/20 繳費截止", "mail", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["阿傑", "分享了一則 Reels", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["阿傑", "分享了一則 Reels 😂😂", "play", 0], ["Email", "您的訂單已出貨", "mail", 0], ["小晴 🌙", "在幹嘛", "person", 0], ["交友軟體", "你有 3 個新的配對 ❤️", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [66, 24, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
+  const N = [["家族群組", "長輩圖：早安", "chat", 0], ["主管", "明天早上的會提前到 9 點", "work", 0], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["另一半", "晚餐要吃什麼？", "person", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["同事", "+1 那份報表誰在弄？", "work", 0], ["Email", "【電子報】本週精選", "mail", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["媽", "晚上回來吃飯嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["阿傑", "分享了一則 Reels 🤣", "play", 0], ["公司群組", "已讀 120", "chat", 0], ["小晴 🌙", "睡了嗎？", "person", 0], ["新聞快訊", "今天的重要新聞", "bell", 1], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["另一半", "？？", "person", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["同事", "會議記錄放雲端了", "work", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["阿傑", "分享了一則 Reels", "play", 0], ["同學群組", "+99 則新訊息", "chat", 0], ["阿傑", "分享了一則 Reels 😂😂", "play", 0], ["Email", "您的訂單已出貨", "mail", 0], ["小晴 🌙", "在幹嘛", "person", 0], ["交友軟體", "你有 3 個新的配對 ❤️", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["主管", "在嗎？", "work", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [60, 50, -7], [0, 56, -4], [70, 46, 8], [6, 80, 7], [52, 86, -5], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [40, 62, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13h18\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"}, NEAT = 7;
   const op = document.getElementById('op'), pile = op.querySelector('.pile');
+  // 重要的三則：從首頁抓網站最新的財經、國際、盤後各一篇，不寫死（不會過時）
+  const LABEL = {brief: '今日財經', world: '今日國際', close: '台股盤後'};
+  const kindOf = h => /\/close-/.test(h) ? 'close' : /\/pre-/.test(h) ? 'pre' : /\/world-/.test(h) ? 'world' : /\/\d{4}-/.test(h) ? 'brief' : '';
+  const IMP = N.filter(n => n[3]);
+  const back = op.querySelector('.back');
+  fetch('index.html', {cache: 'no-cache'}).then(r => r.text()).then(t => {
+    const d = new DOMParser().parseFromString(t, 'text/html');
+    const cards = [...d.querySelectorAll('.feed a.card')].map(a => {
+      const href = a.getAttribute('href') || '', li = a.querySelector('li');
+      let h = a.dataset.h1 || (li ? li.textContent.trim().replace(/^(拆解|數據)/, '') : '');
+      return {href, kind: kindOf(href), date: (href.match(/\d{4}-\d{2}-\d{2}/) || [''])[0], h};
+    }).filter(c => LABEL[c.kind] && c.h).sort((a, b) => b.date.localeCompare(a.date));
+    const pick = ['brief', 'world', 'close'].map(k => cards.find(c => c.kind === k)).filter(Boolean);
+    pick.forEach((c, i) => { if (IMP[i]) IMP[i][1] = c.h; });
+    back.innerHTML = pick.map(c => `<a href="${c.href}"><div class="nt"><svg viewBox="0 0 24 24">${ICON.bell}</svg><div><b>${LABEL[c.kind]}・${+c.date.slice(5, 7)}/${+c.date.slice(8)}</b><span>${c.h}</span></div></div></a>`).join('');
+  }).catch(() => {});
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { op.classList.remove('idle'); op.classList.add('done'); return; }
   let ac = null, T = [], auto = 0, started = false, neat = [];
   const later = (f, ms) => T.push(setTimeout(f, ms));
@@ -229,5 +261,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1414</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1443</div></body>
 </html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於（開頭原型 f）｜BlackLi Board</title>
+<meta name="description" content="BlackLi Board 是個人經營的網站，每天挑幾件重要的事，把事實、觀點、立場、利益分開寫。沒有廣告，也不接業配。">
+<style>
+
+.op{position:relative;height:calc(100svh - 110px - 72px);min-height:520px;overflow:hidden;padding:0}
+@media (min-width:1024px){.op{height:calc(100svh - 66px - 90px)}}
+.op .w{position:relative;height:100%}
+/* 開始前：一則通知在震 */
+.start{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:14px;background:none;border:0;padding:0;font:inherit;cursor:pointer;width:min(260px,70vw)}
+.start .nt{font-size:15px;padding:12px 14px;animation:buzz 1.1s infinite}
+.start i{font-style:normal;color:var(--chalk-y);font-weight:800;font-size:17px;min-height:44px;display:flex;align-items:center}
+.op:not(.idle) .start{display:none}
+@keyframes buzz{0%,70%,100%{transform:none}74%{transform:translateX(-3px) rotate(-2deg)}78%{transform:translateX(3px) rotate(2deg)}82%{transform:translateX(-2px)}86%{transform:none}}
+/* 通知卡 */
+.nt{position:relative;display:flex;gap:8px;align-items:flex-start;background:rgba(242,239,230,.94);color:#1A2C23;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 3px 10px rgba(0,0,0,.35);width:100%;text-align:left}
+.nt svg{flex:none;width:22px;height:22px;padding:3px;border-radius:6px;background:#1A2C23;color:#F2EFE6;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nt b{display:block;font-size:11px;color:#5b6b63}
+.nt span{font-weight:700}
+.pile{position:absolute;inset:16px 14px;pointer-events:none;--cw:min(220px,52vw)}
+@media (min-width:1024px){.pile{--cw:300px}.pile .nt{font-size:14px;padding:10px 12px}.pile .nt b{font-size:12px}}
+.pile .nt{position:absolute;width:var(--cw);transform:rotate(var(--r));animation:fall .4s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes fall{from{transform:translateY(-60px) rotate(0) scale(1.08);opacity:0}to{transform:rotate(var(--r));opacity:1}}
+/* 清除：其他的往右飛走，重要的留下來移到中間 */
+.pile .nt.gone{animation:away .45s cubic-bezier(.5,0,.9,.4) var(--d) both}
+@keyframes away{from{transform:rotate(var(--r));opacity:1}to{transform:translateX(110vw) rotate(calc(var(--r) + 14deg));opacity:.6}}
+/* 重要的：停住、亮黃、抖一下，然後也被清掉（慢一點） */
+.pile .nt.hl{box-shadow:0 0 0 3px var(--chalk-y),0 3px 10px rgba(0,0,0,.35);animation:shake .45s .15s both}
+@keyframes shake{0%,100%{transform:rotate(var(--r))}25%{transform:rotate(calc(var(--r) - 3deg))}50%{transform:rotate(calc(var(--r) + 3deg))}75%{transform:rotate(calc(var(--r) - 1.5deg))}}
+.pile .nt.hl.gone{animation:away2 .8s cubic-bezier(.5,0,.8,.5) var(--d) both}
+@keyframes away2{from{transform:rotate(var(--r));opacity:1}to{transform:translateX(110vw) rotate(calc(var(--r) + 8deg));opacity:.6}}
+.clr{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;border:0;background:#F2EFE6;color:#1A2C23;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:20;cursor:pointer;transition:opacity .25s,transform .25s cubic-bezier(.2,1.4,.4,1)}
+.clr b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1A2C23;color:#F2EFE6;font-size:15px}
+.op.full .clr{opacity:1;transform:translateX(-50%);pointer-events:auto;animation:nudge 1.4s .6s infinite}
+@keyframes nudge{0%,100%{box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 0 rgba(242,239,230,.5)}60%{box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 14px rgba(242,239,230,0)}}
+.op.cleared .clr{opacity:0;pointer-events:none;transform:translateX(-50%) scale(.6);animation:none}
+.op.done .pile{opacity:0;transition:opacity .7s}
+.say{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);padding:0 20px;pointer-events:none}
+.say .k{font-size:14px;font-weight:700;color:rgba(242,239,230,.55);margin:0 0 14px;opacity:0}
+.say h1{font-size:clamp(38px,10.5vw,88px);line-height:1.22;font-weight:900;margin:0;clip-path:inset(0 100% 0 0)}
+.say h1 em{font-style:normal;color:var(--chalk-y)}
+.op.done .say h1{clip-path:inset(0 0 0 0);transition:clip-path 1.1s .5s steps(16,end)}
+.op.done .say .k{opacity:1;transition:opacity .6s 1.5s}
+.ctl{position:absolute;right:12px;bottom:10px;display:flex;gap:4px}
+.ctl button{background:none;border:0;color:rgba(242,239,230,.55);font:inherit;font-size:14px;min-height:44px;padding:0 8px;cursor:pointer}
+.op.done .ctl .skip{display:none}
+.op:not(.done) .ctl .again{display:none}
+.nx{padding:48px 0 80px}
+.nx h2{font-size:clamp(38px,10.5vw,88px);line-height:1.22;font-weight:900;margin:0}
+.nx h2 em{font-style:normal;color:var(--chalk-y)}
+.nx p{font-size:17px;color:rgba(242,239,230,.6);margin:20px 0 0}
+@media (prefers-reduced-motion:reduce){.op .pile,.start,.clr,.ctl{display:none}.say h1{clip-path:none}.say .k{opacity:1}}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og-1211.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="關於｜BlackLi Board">
+<meta property="og:description" content="BlackLi Board 是個人經營的網站，每天挑幾件重要的事，把事實、觀點、立場、利益分開寫。沒有廣告，也不接業配。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@700;800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="assets/site.js" defer></script>
+
+<!-- SITE-HEAD:END -->
+</head>
+<body class="hub">
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<main>
+<section class="chalkboard op idle" id="op" aria-label="開頭動畫"><div class="w">
+  <div class="pile" aria-hidden="true"></div>
+  <button type="button" class="start"><div class="nt"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><div><b>通知</b><span>+99 則新通知</span></div></div><i>🔊 點一下</i></button>
+  <button type="button" class="clr"><b>✕</b>全部清除</button>
+  <div class="say"><p class="k chalk-t">關於 BlackLi Board</p><h1 class="chalk-t">每天幾分鐘，<br>把重要的事<em>看明白</em></h1></div>
+  <div class="ctl"><button type="button" class="again">再看一次</button><button type="button" class="skip">略過</button></div>
+</div></section>
+<section class="chalkboard nx"><div class="w">
+  <h2 class="chalk-t">想太多，<br>有時候是<em>好事</em></h2>
+  <p>（下一屏：這裡之後再談）</p>
+</div></section>
+<a id="today" hidden></a>
+</main>
+<script>
+(() => {
+  const N = [["群組", "聽說⋯⋯明天開始全面漲價？", "chat", 0], ["為你推薦", "你絕對想不到的 10 件事", "spark", 0], ["新聞快訊", "震驚！專家表示房價明年會跌", "bell", 0], ["購物", "限時優惠 倒數 3 小時", "tag", 0], ["社群", "網友瘋傳，全網都在問", "heart", 0], ["新聞快訊", "央行利率決策", "bell", 1], ["影音", "看完這支你就懂了", "play", 0], ["群組", "轉發給 10 個人", "chat", 0], ["為你推薦", "名嘴：一定會漲", "spark", 0], ["社群", "吵翻了，熱門留言 3.2 萬", "heart", 0], ["新聞快訊", "獨家！內幕曝光", "bell", 0], ["購物", "加入購物車，再送一張券", "tag", 0], ["新聞快訊", "明年基本工資調整", "bell", 1], ["影音", "再滑一下", "play", 0], ["群組", "已讀 120", "chat", 0], ["為你推薦", "一張圖看懂", "spark", 0], ["社群", "你被騙了嗎？", "heart", 0], ["新聞快訊", "爆！今天必看", "bell", 0], ["新聞快訊", "颱風停班停課", "bell", 1], ["購物", "業配：用了就回不去", "tag", 0], ["影音", "不看後悔", "play", 0], ["群組", "+99 則新訊息", "chat", 0], ["為你推薦", "懶人包", "spark", 0], ["社群", "追蹤我看更多", "heart", 0], ["新聞快訊", "快訊！", "bell", 0], ["群組", "長輩圖：早安", "chat", 0], ["為你推薦", "跟你有關的 5 則新聞", "spark", 0], ["購物", "最後 1 件", "tag", 0]], SPOTS = [[2, 4, -8], [60, 2, 6], [4, 30, 5], [64, 26, -7], [0, 56, -4], [6, 22, -6], [6, 80, 7], [58, 78, -6], [30, 0, 3], [34, 88, -3], [74, 12, 9], [-4, 16, -10], [72, 40, -3], [-2, 42, 6], [70, 66, 5], [2, 68, -9], [40, 6, -5], [44, 82, 6], [78, 88, -8], [-6, 90, 4], [24, 18, 7], [50, 92, -2], [36, 34, -6], [28, 52, 5], [40, 64, -4], [20, 40, 8], [48, 46, -9], [16, 86, 3]], ICON = {"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "spark": "<path d=\"M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "play": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>"};
+  const op = document.getElementById('op'), pile = op.querySelector('.pile');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { op.classList.remove('idle'); op.classList.add('done'); return; }
+  let ac = null, T = [], started = false;
+  const later = (f, ms) => T.push(setTimeout(f, ms));
+  // 叮：程式合成，兩個音疊在一起
+  const ding = (k) => {
+    if (!ac) return;
+    const t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    [1318.5, 1975.5].forEach((f, i) => { const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f * (1 + k * 0.004); o.connect(g); o.start(t + i * 0.06); o.stop(t + 0.4); });
+  };
+  // 咻：一小段雜音，從高往低掃過去
+  const swoosh = () => {
+    if (!ac) return;
+    const t = ac.currentTime, len = 0.5, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(3000, t); f.frequency.exponentialRampToValueAtTime(400, t + len);
+    g.gain.setValueAtTime(0.35, t); src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+  };
+  const card = (n, style) => `<div class="nt${n[3] ? ' keep' : ''}" style="${style}"><svg viewBox="0 0 24 24">${ICON[n[2]]}</svg><div><b>${n[0]}</b><span>${n[1]}</span></div></div>`;
+  const reset = () => { T.forEach(clearTimeout); T = []; pile.innerHTML = ''; op.classList.remove('full', 'cleared', 'done'); };
+  const clear = () => {
+    if (!op.classList.contains('full') || op.classList.contains('cleared')) return;
+    T.forEach(clearTimeout); T = [];
+    swoosh(); op.classList.add('cleared');
+    let i = 0;
+    pile.querySelectorAll('.nt:not(.keep)').forEach(c => { c.style.setProperty('--d', (i++ * 12) + 'ms'); c.classList.add('gone'); });
+    const keep = pile.querySelectorAll('.nt.keep');
+    later(() => keep.forEach(c => c.classList.add('hl')), i * 12 + 450);              // 雜訊走完，剩下的亮黃
+    later(() => keep.forEach((c, k) => { c.style.setProperty('--d', (k * 90) + 'ms'); c.classList.add('gone'); }), i * 12 + 1200);  // 也被清掉，不出聲
+    later(() => op.classList.add('done'), i * 12 + 1200 + 1000 + 500);               // 全空停半秒才寫字
+  };
+  const run = () => {
+    reset(); op.classList.remove('idle'); started = true;
+    let t = 0, gap = 600;
+    N.forEach((n, i) => {
+      const s = SPOTS[i % SPOTS.length];
+      later(() => { ding(i); pile.insertAdjacentHTML('beforeend', card(n, `left:calc((100% - var(--cw)) * ${((s[0] + 6) / 84).toFixed(3)});top:calc((100% - 56px) * ${((s[1] + 2) / 96).toFixed(3)});--r:${s[2]}deg`)); }, t);
+      t += gap; gap = Math.max(90, gap * 0.8);
+    });
+    later(() => op.classList.add('full'), t + 300);
+    later(clear, t + 300 + 3500);   // 沒按就自己清
+  };
+  const withSound = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; } run(); };
+  op.querySelector('.start').addEventListener('click', withSound);
+  op.querySelector('.clr').addEventListener('click', clear);
+  op.querySelector('.again').addEventListener('click', withSound);
+  op.querySelector('.skip').addEventListener('click', () => { reset(); op.classList.remove('idle'); op.classList.add('done'); });
+  later(() => { if (!started) run(); }, 2500);
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 最新一則拆解：從首頁抓最新一篇財經拆解
+  fetch('index.html', {cache: 'no-cache'}).then(r => r.text()).then(t => {
+    const doc = new DOMParser().parseFromString(t, 'text/html');
+    const a = [...doc.querySelectorAll('.feed a.card')].find(a => /reports\/\d{4}-\d{2}-\d{2}\.html$/.test(a.getAttribute('href') || ''));
+    const li = a && a.querySelector('li'); if (!li) return;
+    const s = li.querySelector('span'), title = li.textContent.replace(s ? s.textContent : '', '').trim();
+    const go = document.getElementById('today'); if (!go) return; go.href = a.getAttribute('href'); go.innerHTML = '看最新一則拆解：<span class="u"></span>'; go.querySelector('.u').textContent = title; go.hidden = false;
+  }).catch(() => {});
+});
+</script>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1755</div></body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附上來源 方案丙：四張黑板卡｜BlackLi Board</title>
+<meta name="description" content="BlackLi Board 是個人經營的網站，每天挑幾件重要的事，把事實、觀點、立場、利益分開寫。沒有廣告，也不接業配。">
+<style>
+
+.sr{padding:56px 0 72px}
+.sr .lbl{font-size:13px;font-weight:700;color:rgba(242,239,230,.45);margin:0 0 20px}
+.sr .in{display:grid;gap:36px}
+@media (min-width:1024px){.sr{min-height:calc(100svh - 66px);display:flex;align-items:center}.sr .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}}
+.sr .tx h2{font-size:clamp(32px,8.6vw,56px);line-height:1.25;font-weight:900;margin:0 0 20px}
+.sr .tx h2 em{font-style:normal;color:var(--chalk-y)}
+.sr .tx p{font-size:17px;line-height:1.85;color:rgba(242,239,230,.82);margin:0 0 14px}
+.sr .tx b{color:var(--chalk)}
+.sr .tx a{color:inherit}
+.sr a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--chalk-y);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.sr *{animation:none!important;transition:none!important}}
+
+.cards{display:grid;gap:12px}
+@media (min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.cards div{border:2px solid rgba(242,239,230,.3);border-radius:14px;padding:16px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.cards div:nth-child(2){transition-delay:.25s}.cards div:nth-child(3){transition-delay:.5s}.cards div:nth-child(4){transition-delay:.75s}
+.on .cards div{opacity:1;transform:none}
+.cards b{display:block;font-size:clamp(24px,6.4vw,32px);font-weight:900;margin:0 0 6px}
+.cards .c1 b{color:var(--chalk)}.cards .c2 b{color:var(--chalk-b)}.cards .c3 b{color:var(--chalk-g)}.cards .c4 b{color:var(--chalk-y)}
+.cards p{margin:0;font-size:15px;line-height:1.7;color:rgba(242,239,230,.75)}
+.cards p b{display:inline;font-size:inherit;font-weight:800;margin:0;color:var(--chalk)}
+.cards .stamp{display:inline-block;margin:0 0 8px;padding:2px 10px;border:2px solid var(--chalk-pink);border-radius:6px;color:var(--chalk-pink);font-size:15px;font-weight:900;transform:rotate(-6deg)}
+.cards a{color:inherit}
+.sr.p3 .tx p{display:none}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og-1211.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="關於｜BlackLi Board">
+<meta property="og:description" content="BlackLi Board 是個人經營的網站，每天挑幾件重要的事，把事實、觀點、立場、利益分開寫。沒有廣告，也不接業配。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@700;800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="assets/site.js" defer></script>
+
+<!-- SITE-HEAD:END -->
+</head>
+<body class="hub">
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<main>
+<section class="chalkboard sr p3" id="sr"><div class="w">
+  <p class="lbl">④ 附上來源・方案丙：四張黑板卡</p>
+  <div class="in"><div class="viz"><div class="cards chalk-t"><div class="c1"><b>附上來源</b><p>每篇拆解都會附上來源，數字盡量用官方的原始資料。尚未證實的內容，會明確標示<span class=stamp>尚未證實</span>。</p></div><div class="c2"><b>各方說法</b><p>遇到爭議，會整理各方說法，留給你判斷。</p></div><div class="c3"><b>自己點進去對</b><p><b>你不用直接相信我。</b>每篇最後都附原始連結，你可以自己點進去對。</p></div><div class="c4"><b>更正 <span class="fixn">3</span> 則</b><p><b>我也會寫錯。</b>寫錯就在原文補上更正，全部列在<a href="corrections.html">更正紀錄</a>，到現在一共 <span class="fixn">3</span> 則。</p></div></div></div><div class="tx"><h2 class="chalk-t">也別只聽<em>我的</em></h2><p>每篇拆解都會附上來源，數字盡量用官方的原始資料。尚未證實的內容，會明確標示「尚未證實」。</p><p>遇到爭議，會整理各方說法，留給你判斷。</p><p><b>你不用直接相信我。</b>每篇最後都附原始連結，你可以自己點進去對。</p><p><b>我也會寫錯。</b>寫錯就在原文補上更正，全部列在<a href="corrections.html">更正紀錄</a>，到現在一共 <span class="fixn">3</span> 則。</p><a class="go" href="method.html">完整的方法、來源原則、更正方式 →</a></div></div>
+</div></section>
+</main>
+<script>
+(() => {
+  const kindOf = h => /\/close-/.test(h) ? 'close' : /\/pre-/.test(h) ? 'pre' : /\/world-/.test(h) ? 'world' : /\/\d{4}-/.test(h) ? 'brief' : '';
+  const get = u => fetch(u, {cache: 'no-cache'}).then(r => r.text()).then(t => new DOMParser().parseFromString(t, 'text/html'));
+  const fixn = () => get('corrections.html').then(d => { const n = d.querySelectorAll('.fx li').length; document.querySelectorAll('.fixn').forEach(e => e.textContent = n); return d; });
+  fixn().catch(() => {});
+
+  const sec = document.getElementById('sr');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.classList.add('on'); return; }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { sec.classList.add('on'); o.disconnect(); } }), {threshold: .3}).observe(sec);
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 最新一則拆解：從首頁抓最新一篇財經拆解
+  fetch('index.html', {cache: 'no-cache'}).then(r => r.text()).then(t => {
+    const doc = new DOMParser().parseFromString(t, 'text/html');
+    const a = [...doc.querySelectorAll('.feed a.card')].find(a => /reports\/\d{4}-\d{2}-\d{2}\.html$/.test(a.getAttribute('href') || ''));
+    const li = a && a.querySelector('li'); if (!li) return;
+    const s = li.querySelector('span'), title = li.textContent.replace(s ? s.textContent : '', '').trim();
+    const go = document.getElementById('today'); if (!go) return; go.href = a.getAttribute('href'); go.innerHTML = '看最新一則拆解：<span class="u"></span>'; go.querySelector('.u').textContent = title; go.hidden = false;
+  }).catch(() => {});
+});
+</script>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1214-1755</div></body>
+</html>

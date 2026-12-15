@@ -124,6 +124,34 @@
  .q3 .mq-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
  .q3 .mq-lbl{grid-column:1/-1}.q3 .mq-note{order:2;margin:0;justify-self:end}
 }
+
+/* 開頭：橫看成嶺側成峰 */
+.mt{margin:0 0 18px;max-width:520px}
+.mt-s{display:block;width:100%;height:auto;overflow:hidden}
+.mt-s *{vector-effect:non-scaling-stroke}
+.mt-g{stroke:rgba(242,239,230,.35);stroke-width:2;stroke-dasharray:4 6}
+.mt-m{transform-box:view-box;transform-origin:180px 190px}
+.mt-p{fill:none;stroke:#F2EFE6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:700}
+.mt-fog{opacity:0}
+.mt-v{stroke:#F4D35E;stroke-width:2.5;fill:none;stroke-linecap:round;opacity:0}
+.mt-v circle{fill:#F4D35E;stroke:none}
+.mt-sl{display:none}
+.mt-v1{transform:translate(40px,190px)}
+.mt-v1 .mt-sl{display:none}
+.mt-v2{transform:translate(36px,190px)}.mt-v3{transform:translate(324px,190px)}.mt-v4{transform:translate(132px,124px)}
+.q1.mq-go .mt-p{animation:mt-draw 1.6s .2s ease-out forwards}
+.q1.mq-go .mt-m{animation:mt-zoom 8.6s forwards}
+.q1.mq-go .mt-fog{animation:mt-fog 8.6s forwards}
+.q1.mq-go .mt-v1{animation:mt-walk 8.6s forwards}
+.q1.mq-go .mt-v2,.q1.mq-go .mt-v3,.q1.mq-go .mt-v4{animation:mt-show .6s 7.4s forwards}
+@keyframes mt-draw{to{stroke-dashoffset:0}}
+@keyframes mt-zoom{0%,42%{transform:scale(1)}48%{transform:scale(.5)}56%{transform:scale(1)}66%,76%{transform:scale(3.4)}88%,100%{transform:scale(1)}}
+@keyframes mt-fog{0%,62%{opacity:0}70%,76%{opacity:.6}86%,100%{opacity:0}}
+@keyframes mt-walk{0%{opacity:0;transform:translate(40px,190px)}6%,24%{opacity:1;transform:translate(40px,190px)}34%,56%{opacity:1;transform:translate(320px,190px)}64%,78%{opacity:1;transform:translate(180px,190px)}88%,100%{opacity:1;transform:translate(180px,190px)}}
+@keyframes mt-show{to{opacity:1}}
+.q1 .mq-h{opacity:1!important;translate:none!important}
+.q1 .mq-h em::after{transition-delay:8s!important}
+@media (prefers-reduced-motion:reduce){.mt-p{stroke-dashoffset:0}.mt-v{opacity:1}.mt-v1{transform:translate(180px,190px)}}
 @media (prefers-reduced-motion:reduce){.mq *,.mq *::before{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important}}
 </style>
 <style>
@@ -208,7 +236,7 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb mq q1" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w mq-w"><p class="mq-lbl">開頭・方案甲：英文直接出現，中文用跑的</p><blockquote class="mq-qt"><p class="mq-en" lang="en">The first principle is that you must not fool yourself — and you are the easiest person to fool.</p><p class="mq-zh" aria-label="別騙自己，而你是最好騙的人。"><span class="ch" style="--i:0">別</span><span class="ch" style="--i:1">騙</span><span class="ch" style="--i:2">自</span><span class="ch" style="--i:3">己</span><span class="ch" style="--i:4">，</span><span class="ch" style="--i:5">而</span><span class="ch" style="--i:6">你</span><span class="ch" style="--i:7">是</span><span class="ch" style="--i:8">最</span><span class="ch" style="--i:9">好</span><span class="ch" style="--i:10">騙</span><span class="ch" style="--i:11">的</span><span class="ch" style="--i:12">人</span><span class="ch" style="--i:13">。</span></p><p class="mq-by">— 理查．費曼，物理學家</p></blockquote><h1 class="mq-h">跟著我<br>一起<em>看事情</em></h1></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
+<section class="chalkboard cb mq q1" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w mq-w"><p class="mq-lbl">開頭・方案甲：橫看成嶺側成峰（畫面）</p><figure class="mt" aria-hidden="true"><svg viewBox="0 0 360 210" class="mt-s"><line class="mt-g" x1="0" y1="190" x2="360" y2="190"/><g class="mt-m"><path id="mtp" class="mt-p" d="M10,190 C60,150 90,150 120,160 C150,140 180,140 210,155 C240,135 280,140 350,190"><animate id="mtmorph" attributeName="d" begin="indefinite" dur="1s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" values="M10,190 C60,150 90,150 120,160 C150,140 180,140 210,155 C240,135 280,140 350,190;M10,190 C110,188 150,110 178,42 C179,38 181,38 182,42 C210,110 250,188 350,190"/></path></g><defs><radialGradient id="mtfg"><stop offset="0" stop-color="#F2EFE6" stop-opacity=".5"/><stop offset="1" stop-color="#F2EFE6" stop-opacity="0"/></radialGradient></defs><ellipse class="mt-fog" cx="180" cy="110" rx="190" ry="95" fill="url(#mtfg)"/><g class="mt-v mt-v1"><line class="mt-sl" x1="0" y1="-20" x2="0" y2="0"/><circle cx="0" cy="-24" r="5"/><line x1="0" y1="-19" x2="0" y2="0"/></g><g class="mt-v mt-v2"><line class="mt-sl" x1="0" y1="-20" x2="110" y2="-90"/><circle cx="0" cy="-24" r="5"/><line x1="0" y1="-19" x2="0" y2="0"/></g><g class="mt-v mt-v3"><line class="mt-sl" x1="0" y1="-20" x2="-120" y2="-80"/><circle cx="0" cy="-24" r="5"/><line x1="0" y1="-19" x2="0" y2="0"/></g><g class="mt-v mt-v4"><line class="mt-sl" x1="0" y1="-20" x2="70" y2="-150"/><circle cx="0" cy="-24" r="5"/><line x1="0" y1="-19" x2="0" y2="0"/></g></svg></figure><h1 class="mq-h">跟著我<br>一起<em>看事情</em></h1></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
 <main><div class="w sec ab">
 <section class="rw pk" id="pk"><div><p class="pk-lbl">挑・方案甲：一個一個劃掉</p><h2 class="pk-h">新聞價值</h2><p class="pk-say">記者挑新聞，常看這十五件事：</p><figure class="pk-fig pk-io pk1"><ul class="pk-tags " aria-label="十五個新聞價值"><li class="" style="--i:0">獨家</li><li class="" style="--i:1">壞消息</li><li class="" style="--i:2">衝突</li><li class="" style="--i:3">意外</li><li class="" style="--i:4">有畫面</li><li class="" style="--i:5">好分享</li><li class="" style="--i:6">娛樂</li><li class="" style="--i:7">戲劇性</li><li class="" style="--i:8">後續</li><li class="" style="--i:9">權貴</li><li class="" style="--i:10">親近</li><li class="pk-k" style="--i:11">規模</li><li class="" style="--i:12">名人</li><li class="" style="--i:13">好消息</li><li class="" style="--i:14">媒體自己的立場</li></ul><p class="pk-add">＋ 會持續多久</p></figure><div class="pk-mine"><p class="pk-say">我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="pk-get">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p><p class="pk-src">出處：Harcup &amp; O'Neill（2017），〈What is news? News values revisited (again)〉</p></div></div></section>
 
@@ -288,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const s = document.getElementById('mq'); if (!s) return;
   const ios = s.querySelectorAll('.mq-io');
-  if (!ios.length) { rm ? s.classList.add('mq-go') : requestAnimationFrame(() => setTimeout(() => s.classList.add('mq-go'), 200)); return; }
+  const mp = document.getElementById('mtp'), mm = document.getElementById('mtmorph');
+  if (mp && rm) mp.setAttribute('d', mm.getAttribute('values').split(';')[1]);
+  if (!ios.length) { if (rm) { s.classList.add('mq-go'); return; } requestAnimationFrame(() => setTimeout(() => { s.classList.add('mq-go'); if (mm) setTimeout(() => mm.beginElement(), 2400); }, 200)); return; }
   if (rm) { ios.forEach(e => e.classList.add('mq-go')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mq-go'); io.unobserve(e.target); } }), {threshold: .35});
   ios.forEach(e => io.observe(e));
@@ -300,5 +330,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: .5});
   els.forEach(e => io.observe(e)); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2323</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2326</div></body>
 </html>

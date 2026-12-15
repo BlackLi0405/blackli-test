@@ -124,6 +124,34 @@
  .q3 .mq-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
  .q3 .mq-lbl{grid-column:1/-1}.q3 .mq-note{order:2;margin:0;justify-self:end}
 }
+
+/* 開頭：橫看成嶺側成峰 */
+.mt{margin:0 0 18px;max-width:520px}
+.mt-s{display:block;width:100%;height:auto;overflow:hidden}
+.mt-s *{vector-effect:non-scaling-stroke}
+.mt-g{stroke:rgba(242,239,230,.35);stroke-width:2;stroke-dasharray:4 6}
+.mt-m{transform-box:view-box;transform-origin:180px 190px}
+.mt-p{fill:none;stroke:#F2EFE6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:700}
+.mt-fog{opacity:0}
+.mt-v{stroke:#F4D35E;stroke-width:2.5;fill:none;stroke-linecap:round;opacity:0}
+.mt-v circle{fill:#F4D35E;stroke:none}
+.mt-sl{display:none}
+.mt-v1{transform:translate(40px,190px)}
+.mt-v1 .mt-sl{display:none}
+.mt-v2{transform:translate(36px,190px)}.mt-v3{transform:translate(324px,190px)}.mt-v4{transform:translate(132px,124px)}
+.q1.mq-go .mt-p{animation:mt-draw 1.6s .2s ease-out forwards}
+.q1.mq-go .mt-m{animation:mt-zoom 8.6s forwards}
+.q1.mq-go .mt-fog{animation:mt-fog 8.6s forwards}
+.q1.mq-go .mt-v1{animation:mt-walk 8.6s forwards}
+.q1.mq-go .mt-v2,.q1.mq-go .mt-v3,.q1.mq-go .mt-v4{animation:mt-show .6s 7.4s forwards}
+@keyframes mt-draw{to{stroke-dashoffset:0}}
+@keyframes mt-zoom{0%,42%{transform:scale(1)}48%{transform:scale(.5)}56%{transform:scale(1)}66%,76%{transform:scale(3.4)}88%,100%{transform:scale(1)}}
+@keyframes mt-fog{0%,62%{opacity:0}70%,76%{opacity:.6}86%,100%{opacity:0}}
+@keyframes mt-walk{0%{opacity:0;transform:translate(40px,190px)}6%,24%{opacity:1;transform:translate(40px,190px)}34%,56%{opacity:1;transform:translate(320px,190px)}64%,78%{opacity:1;transform:translate(180px,190px)}88%,100%{opacity:1;transform:translate(180px,190px)}}
+@keyframes mt-show{to{opacity:1}}
+.q1 .mq-h{opacity:1!important;translate:none!important}
+.q1 .mq-h em::after{transition-delay:8s!important}
+@media (prefers-reduced-motion:reduce){.mt-p{stroke-dashoffset:0}.mt-v{opacity:1}.mt-v1{transform:translate(180px,190px)}}
 @media (prefers-reduced-motion:reduce){.mq *,.mq *::before{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important}}
 </style>
 </head>
@@ -209,11 +237,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const s = document.getElementById('mq'); if (!s) return;
   const ios = s.querySelectorAll('.mq-io');
-  if (!ios.length) { rm ? s.classList.add('mq-go') : requestAnimationFrame(() => setTimeout(() => s.classList.add('mq-go'), 200)); return; }
+  const mp = document.getElementById('mtp'), mm = document.getElementById('mtmorph');
+  if (mp && rm) mp.setAttribute('d', mm.getAttribute('values').split(';')[1]);
+  if (!ios.length) { if (rm) { s.classList.add('mq-go'); return; } requestAnimationFrame(() => setTimeout(() => { s.classList.add('mq-go'); if (mm) setTimeout(() => mm.beginElement(), 2400); }, 200)); return; }
   if (rm) { ios.forEach(e => e.classList.add('mq-go')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mq-go'); io.unobserve(e.target); } }), {threshold: .35});
   ios.forEach(e => io.observe(e));
 })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2323</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2326</div></body>
 </html>

@@ -87,10 +87,10 @@
 .mq-go .mq-rt li+li::before{transform:none}
 .mq-go .mq-c{opacity:1;scale:1}
 /* 甲：粉筆逐字寫出 */
-.q1 .mq-en .wd{opacity:0;transition:opacity .25s calc(var(--i) * .09s)}
-.q1 .mq-zh,.q1 .mq-by,.q1 .mq-h{opacity:0;translate:0 8px;transition:opacity .5s,translate .5s}
-.q1 .mq-zh{transition-delay:1.9s}.q1 .mq-by{transition-delay:2.1s}.q1 .mq-h{transition-delay:2.6s}
-.q1.mq-go .wd,.q1.mq-go .mq-zh,.q1.mq-go .mq-by,.q1.mq-go .mq-h{opacity:1;translate:none}
+.q1 .mq-zh .ch{opacity:0;transition:opacity .15s calc(.6s + var(--i) * .1s)}
+.q1 .mq-by,.q1 .mq-h{opacity:0;translate:0 8px;transition:opacity .5s,translate .5s}
+.q1 .mq-by{transition-delay:2.2s}.q1 .mq-h{transition-delay:2.6s}
+.q1.mq-go .ch,.q1.mq-go .mq-by,.q1.mq-go .mq-h{opacity:1;translate:none}
 .q1 .mq-qt{margin:0 0 40px;padding-left:16px;border-left:3px solid var(--chalk-y)}
 /* 乙：名言先佔一屏，往下滑才出現標題 */
 .q2{min-height:0;display:block}
@@ -124,7 +124,7 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb mq q1" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w mq-w"><p class="mq-lbl">開頭・方案甲：粉筆逐字寫出</p><blockquote class="mq-qt"><p class="mq-en" lang="en"><span class="wd" style="--i:0">The</span> <span class="wd" style="--i:1">first</span> <span class="wd" style="--i:2">principle</span> <span class="wd" style="--i:3">is</span> <span class="wd" style="--i:4">that</span> <span class="wd" style="--i:5">you</span> <span class="wd" style="--i:6">must</span> <span class="wd" style="--i:7">not</span> <span class="wd" style="--i:8">fool</span> <span class="wd" style="--i:9">yourself</span> <span class="wd" style="--i:10">—</span> <span class="wd" style="--i:11">and</span> <span class="wd" style="--i:12">you</span> <span class="wd" style="--i:13">are</span> <span class="wd" style="--i:14">the</span> <span class="wd" style="--i:15">easiest</span> <span class="wd" style="--i:16">person</span> <span class="wd" style="--i:17">to</span> <span class="wd" style="--i:18">fool.</span></p><p class="mq-zh">別騙自己，而你是最好騙的人。</p><p class="mq-by">— 理查．費曼，物理學家</p></blockquote><h1 class="mq-h">你相信的事，<br>有多少是事實？</h1><ol class="mq-rt" aria-label="這頁的四步：挑、找、寫、改"><li style="--d:3.10s"><span class="mq-c">挑</span></li><li style="--d:3.45s"><span class="mq-c">找</span></li><li style="--d:3.80s"><span class="mq-c">寫</span></li><li style="--d:4.15s"><span class="mq-c">改</span></li></ol></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
+<section class="chalkboard cb mq q1" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w mq-w"><p class="mq-lbl">開頭・方案甲：英文直接出現，中文用跑的</p><blockquote class="mq-qt"><p class="mq-en" lang="en">The first principle is that you must not fool yourself — and you are the easiest person to fool.</p><p class="mq-zh" aria-label="別騙自己，而你是最好騙的人。"><span class="ch" style="--i:0">別</span><span class="ch" style="--i:1">騙</span><span class="ch" style="--i:2">自</span><span class="ch" style="--i:3">己</span><span class="ch" style="--i:4">，</span><span class="ch" style="--i:5">而</span><span class="ch" style="--i:6">你</span><span class="ch" style="--i:7">是</span><span class="ch" style="--i:8">最</span><span class="ch" style="--i:9">好</span><span class="ch" style="--i:10">騙</span><span class="ch" style="--i:11">的</span><span class="ch" style="--i:12">人</span><span class="ch" style="--i:13">。</span></p><p class="mq-by">— 理查．費曼，物理學家</p></blockquote><h1 class="mq-h">你相信的事，<br>有多少是事實？</h1></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
 <main><div class="w sec ab">
 <section class="rw" id="ills">
   <h2>四個常見的毛病</h2>
@@ -208,5 +208,5 @@ document.addEventListener('DOMContentLoaded', () => {
   ios.forEach(e => io.observe(e));
 })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1837</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1844</div></body>
 </html>

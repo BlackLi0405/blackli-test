@@ -91,7 +91,14 @@
 .q1 .mq-by,.q1 .mq-h{opacity:0;translate:0 8px;transition:opacity .5s,translate .5s}
 .q1 .mq-by{transition-delay:2.2s}.q1 .mq-h{transition-delay:2.6s}
 .q1.mq-go .ch,.q1.mq-go .mq-by,.q1.mq-go .mq-h{opacity:1;translate:none}
-.q1 .mq-qt{margin:0 0 40px;padding-left:16px;border-left:3px solid var(--chalk-y)}
+.q1 .mq-qt{margin:0 0 34px;padding:0;border:0;position:relative}
+.q1 .mq-qt::before{content:"“";display:block;font-size:clamp(64px,13vw,96px);line-height:.62;height:.42em;color:var(--chalk-y);font-weight:900;font-family:Georgia,serif}
+.q1 .mq-en{font-weight:500;font-size:clamp(20px,5vw,30px);line-height:1.5;letter-spacing:.005em;margin-bottom:14px}
+.q1 .mq-zh{font-size:16px}
+.q1 .mq-h em{font-style:normal;position:relative;white-space:nowrap}
+.q1 .mq-h em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.06em;height:.13em;background:var(--chalk-y);border-radius:40% 60% 50% 50%/60% 40% 60% 40%;opacity:.9;transform:scaleX(0);transform-origin:left;transition:transform .8s 3.3s cubic-bezier(.3,.7,.2,1)}
+.q1.mq-go .mq-h em::after{transform:none}
+@media (max-width:420px){.q1 .mq-w{padding-top:28px;padding-bottom:40px}.q1 .mq-qt{margin-bottom:26px}}
 /* 乙：名言先佔一屏，往下滑才出現標題 */
 .q2{min-height:0;display:block}
 .q2 .mq-p1{min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center;padding:44px 0}
@@ -124,7 +131,7 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb mq q2" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w"><div class="mq-p1 mq-io"><p class="mq-lbl">開頭・方案乙：名言先佔一整個畫面</p><p class="mq-mark" aria-hidden="true">“</p><p class="mq-en" lang="en">The first principle is that you must not fool yourself — and you are the easiest person to fool.</p><p class="mq-zh" aria-label="別騙自己，而你是最好騙的人。">別騙自己，而你是最好騙的人。</p><p class="mq-by">— 理查．費曼，物理學家</p><p class="mq-hint">往下滑 <span>↓</span></p></div><div class="mq-p2 mq-io"><h1 class="mq-h">你相信的事，<br>有多少是事實？</h1><ol class="mq-rt" aria-label="這頁的四步：挑、找、寫、改"><li style="--d:0.50s"><span class="mq-c">挑</span></li><li style="--d:0.85s"><span class="mq-c">找</span></li><li style="--d:1.20s"><span class="mq-c">寫</span></li><li style="--d:1.55s"><span class="mq-c">改</span></li></ol></div></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
+<section class="chalkboard cb mq q2" id="mq" role="region" aria-label="跟著我一起看事情"><div class="w"><div class="mq-p1 mq-io"><p class="mq-lbl">開頭・方案乙：名言先佔一整個畫面</p><p class="mq-mark" aria-hidden="true">“</p><p class="mq-en" lang="en">The first principle is that you must not fool yourself — and you are the easiest person to fool.</p><p class="mq-zh" aria-label="別騙自己，而你是最好騙的人。">別騙自己，而你是最好騙的人。</p><p class="mq-by">— 理查．費曼，物理學家</p><p class="mq-hint">往下滑 <span>↓</span></p></div><div class="mq-p2 mq-io"><h1 class="mq-h">你相信的事，<br>有多少是<em>事實</em>？</h1><ol class="mq-rt" aria-label="這頁的四步：挑、找、寫、改"><li style="--d:0.50s"><span class="mq-c">挑</span></li><li style="--d:0.85s"><span class="mq-c">找</span></li><li style="--d:1.20s"><span class="mq-c">寫</span></li><li style="--d:1.55s"><span class="mq-c">改</span></li></ol></div></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
 <main><div class="w sec ab">
 <section class="rw" id="ills">
   <h2>四個常見的毛病</h2>
@@ -208,5 +215,5 @@ document.addEventListener('DOMContentLoaded', () => {
   ios.forEach(e => io.observe(e));
 })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2150</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-2155</div></body>
 </html>

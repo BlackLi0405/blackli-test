@@ -518,12 +518,18 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:90
 .fl-big .fl-w{font-size:clamp(44px,13vw,64px);line-height:1;opacity:.18;transition:opacity .6s calc(var(--i)*.25s)}
 .fl-big li.go .fl-w{opacity:1}
 .fl-big .fl-d{font-size:16px!important}
-/* 丙：地層，愈往下愈深 */
-.fl-strata{border-radius:4px;overflow:hidden}
-.fl-strata li{padding:20px 20px 22px;background:color-mix(in srgb,#0B1712 calc(var(--i)*22%),#2A3F35);border-top:1px solid rgba(0,0,0,.25);opacity:0;transition:opacity .6s calc(var(--i)*.3s)}
-.fl-strata li.go{opacity:1}
-.fl-strata .fl-w{font-size:22px}
-@media (min-width:700px){.fl-strata li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;align-items:baseline}.fl-strata .fl-d{margin:0}}
+/* 丙：地層，愈往下愈深，層和層之間是起伏的地層線 */
+.fl-strata{margin-top:34px}
+.fl-strata li{position:relative;padding:18px 22px 30px;background:color-mix(in srgb,#08120E calc(var(--i)*24%),#34493E);opacity:0;transform:translateY(-8px);transition:opacity .7s calc(var(--i)*.25s),transform .7s calc(var(--i)*.25s)}
+.fl-strata li::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:inherit;-webkit-mask:var(--w) top/100% 100% no-repeat;mask:var(--w) top/100% 100% no-repeat}
+.fl-strata li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px);background-size:13px 11px,17px 15px;background-position:0 0,6px 5px}
+.fl-strata li:nth-child(1){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}.fl-strata li:nth-child(2){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C8 C50%2C16 90%2C14 140%2C7 S230%2C3 280%2C11 S360%2C16 400%2C6 V20 H0 Z'/%3E%3C/svg%3E")}.fl-strata li:nth-child(3){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C10 C30%2C4 70%2C6 110%2C12 S190%2C16 240%2C8 S330%2C4 400%2C12 V20 H0 Z'/%3E%3C/svg%3E")}.fl-strata li:nth-child(4){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}
+.fl-strata li>*{position:relative;z-index:1}
+.fl-strata li.go{opacity:1;transform:none}
+.fl-strata .fl-w{font-size:24px;margin-bottom:2px}
+.fl-strata li:last-child{padding-bottom:34px}
+@media (max-width:699px){.fl-strata{margin-left:-20px;margin-right:-20px}}
+@media (min-width:700px){.fl-strata li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:22px;align-items:baseline;padding:22px 28px 34px}.fl-strata .fl-w{font-size:30px}.fl-strata .fl-d{margin:0}}
 @media (prefers-reduced-motion:reduce){.fl li,.fl .fl-w{transition:none!important;opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -604,5 +610,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: .4});
   els.forEach(e => io.observe(e)); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0101</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0105</div></body>
 </html>

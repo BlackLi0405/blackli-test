@@ -71,7 +71,7 @@
 
 <!-- SITE-HEAD:END -->
 <style>
-.st h2 .no{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:2px solid currentColor;font-size:.8em;margin-right:.45em;vertical-align:.1em}
+.st h2 .sn{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:2px solid currentColor;font-size:.8em;margin-right:.45em;vertical-align:.1em}
 .st .say{font-size:18px;font-weight:700;line-height:1.7;margin:0 0 18px}
 .ax{position:relative;margin:0;padding:0 0 30px 26px;max-width:620px}
 .ax .plot{position:relative;aspect-ratio:1/.82;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);border-radius:0 0 0 4px;
@@ -83,21 +83,21 @@
 .ax .pts{list-style:none;margin:0;padding:0}
 .ax .pt{position:absolute;left:calc(var(--x)*100%);bottom:calc(var(--y)*100%);transform:translate(-7px,50%);display:flex;align-items:center;gap:6px;
   opacity:0;translate:-40px 30px;transition:opacity .45s,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*.3s)}
-.ax .pt .b{width:14px;height:14px;border-radius:50%;background:var(--ink);flex:none}
-.ax .pt .n{font-size:15px;font-weight:700;white-space:nowrap}
-.ax .pt.mine .b{width:20px;height:20px;background:#EDB200;box-shadow:0 0 0 4px rgba(237,178,0,.25)}
-.ax .pt.mine .n{font-size:17px;font-weight:900}
-.ax .pt.r{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),50%)}
-.ax .pt.mine.r{transform:translate(calc(-100% + 10px),50%)}
+.ax .pt .dot{width:14px;height:14px;border-radius:50%;background:var(--ink);flex:none}
+.ax .pt .nm{font-size:15px;font-weight:700;white-space:nowrap}
+.ax .pt.mine .dot{width:20px;height:20px;background:#EDB200;box-shadow:0 0 0 4px rgba(237,178,0,.25)}
+.ax .pt.mine .nm{font-size:17px;font-weight:900}
+.ax .pt.rt{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),50%)}
+.ax .pt.mine.rt{transform:translate(calc(-100% + 10px),50%)}
 .ax .fire{font-style:normal;display:inline-block;margin-left:2px;font-size:1.25em;transform-origin:50% 90%}
-.ax.on .pt{opacity:1;translate:0 0}
-.ax.on .zone{opacity:1}
-.ax.on .fire{animation:flick 1.4s ease-in-out infinite}
+.ax.go .pt{opacity:1;translate:0 0}
+.ax.go .zone{opacity:1}
+.ax.go .fire{animation:flick 1.4s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
 [data-theme=dark] .ax .zone span,.dark .ax .zone span{color:#F4D35E}
 @media (prefers-color-scheme:dark){.ax .zone span{color:#F4D35E}}
-@media (max-width:420px){.ax .pt .n{font-size:13px}.ax .pt.mine .n{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.ax .pt,.ax .zone{transition:none}.ax.on .fire{animation:none}}
+@media (max-width:420px){.ax .pt .nm{font-size:13px}.ax .pt.mine .nm{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.ax .pt,.ax .zone{transition:none}.ax.go .fire{animation:none}}
 </style>
 </head>
 <body class="hub">
@@ -112,13 +112,13 @@
 </section>
 <main><div class="w sec ab">
 <section class="rw st" id="s1">
-  <h2><span class="no">1</span>怎麼選題</h2>
+  <h2><span class="sn">1</span>怎麼選題</h2>
   <div>
     <p class="say">我用影響多大、會持續多久來挑新聞，不看點閱。</p>
     <figure class="ax" id="ax" aria-label="新聞依影響多少人、會持續多久排在圖上。名人八卦、爆紅影片、政治口水戰雖然熱門，但都在左下；AI 裁員在右上，是我會寫的。">
       <div class="plot">
         <div class="zone"><span>我寫這一區</span></div>
-        <ul class="pts"><li class="pt hot" style="--x:0.1;--y:0.09;--d:0"><span class="b" aria-hidden="true"></span><span class="n">名人八卦<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.4;--y:0.23;--d:1"><span class="b" aria-hidden="true"></span><span class="n">爆紅影片<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.18;--y:0.38;--d:2"><span class="b" aria-hidden="true"></span><span class="n">政治口水戰<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt" style="--x:0.6;--y:0.64;--d:3"><span class="b" aria-hidden="true"></span><span class="n">利率調整</span></li><li class="pt mine r" style="--x:0.84;--y:0.84;--d:4"><span class="b" aria-hidden="true"></span><span class="n">AI 裁員</span></li></ul>
+        <ul class="pts"><li class="pt hot" style="--x:0.1;--y:0.09;--d:0"><span class="dot" aria-hidden="true"></span><span class="nm">名人八卦<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.4;--y:0.23;--d:1"><span class="dot" aria-hidden="true"></span><span class="nm">爆紅影片<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.18;--y:0.38;--d:2"><span class="dot" aria-hidden="true"></span><span class="nm">政治口水戰<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt" style="--x:0.6;--y:0.64;--d:3"><span class="dot" aria-hidden="true"></span><span class="nm">利率調整</span></li><li class="pt mine rt" style="--x:0.84;--y:0.84;--d:4"><span class="dot" aria-hidden="true"></span><span class="nm">AI 裁員</span></li></ul>
       </div>
       <p class="yl">影響多少人 ↑</p>
       <p class="xl">會持續多久 →</p>
@@ -199,10 +199,10 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:END -->
 <script>
 (() => { const f = document.getElementById('ax'); if (!f) return;
-  const go = () => f.classList.add('on');
+  const go = () => f.classList.add('go');
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(); io.disconnect(); } }), {threshold: .45});
   io.observe(f); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1345</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1359</div></body>
 </html>

@@ -194,6 +194,15 @@ section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3
 @media (max-width:700px){.ls3-fg{height:40%}}
 .ls3-no{background:linear-gradient(180deg,#8FA6A6,#D4DBD6)}
 @media (prefers-reduced-motion:reduce){.ls3-mist{animation:none}}
+
+/* 開頭：真實空拍影片 */
+section.lv{position:relative;overflow:hidden;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding:0;margin:0;background:var(--bg)}
+.lv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+section.lv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,color-mix(in srgb,var(--bg) 70%,transparent) 78%,var(--bg) 100%)}
+.lv .lv-w{position:relative;z-index:1;padding-top:40px;padding-bottom:44px}
+.lv .mq-lbl{color:rgba(242,239,230,.6)!important}
+section.lv h1.lv-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#F2EFE6!important;max-width:9em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+#mq.lv+*{border-top:0!important}
 @media (prefers-reduced-motion:reduce){.mq *,.mq *::before{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important}}
 </style>
 <style>
@@ -278,82 +287,7 @@ section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="mq q1 ls3" id="mq" role="region" aria-label="跟著我一起看事情"><canvas id="ls3c" class="ls3-c" aria-hidden="true"></canvas><div class="ls3-mist" aria-hidden="true"></div><svg class="ls3-fg" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ls3fm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F5A4B"/><stop offset=".6" stop-color="#2B4236"/></linearGradient></defs><path d="M0,420 L0,170.1 L8,173.0 L16,175.6 L24,177.4 L32,178.3 L40,178.4 L48,177.8 L56,177.0 L64,176.4 L72,176.5 L80,177.7 L88,180.0 L96,183.5 L104,187.7 L112,192.2 L120,196.6 L128,200.3 L136,203.2 L144,205.0 L152,206.0 L160,206.3 L168,206.5 L176,206.8 L184,207.5 L192,208.7 L200,210.2 L208,211.8 L216,213.0 L224,213.4 L232,212.7 L240,210.8 L248,207.6 L256,203.5 L264,199.0 L272,194.5 L280,190.7 L288,187.7 L296,185.9 L304,185.2 L312,185.2 L320,185.7 L328,186.2 L336,186.4 L344,186.1 L352,185.2 L360,184.1 L368,183.0 L376,182.3 L384,182.4 L392,183.4 L400,185.5 L408,188.3 L416,191.4 L424,194.5 L432,196.9 L440,198.3 L448,198.6 L456,197.6 L464,195.8 L472,193.6 L480,191.3 L488,189.4 L496,188.3 L504,188.1 L512,188.6 L520,189.6 L528,190.8 L536,191.7 L544,192.1 L552,191.9 L560,191.2 L568,190.2 L576,189.5 L584,189.4 L592,190.3 L600,192.4 L608,195.6 L616,199.8 L624,204.5 L632,209.1 L640,213.3 L648,216.4 L656,218.5 L664,219.4 L672,219.3 L680,218.7 L688,218.0 L696,217.4 L704,217.3 L712,217.5 L720,217.9 L728,218.3 L736,218.1 L744,217.1 L752,214.9 L760,211.7 L768,207.5 L776,202.7 L784,197.8 L792,193.4 L800,189.8 L808,187.4 L816,186.0 L824,185.6 L832,185.8 L840,186.0 L848,185.9 L856,185.1 L864,183.5 L872,181.2 L880,178.5 L888,175.6 L896,173.0 L904,170.9 L912,169.6 L920,168.8 L928,168.4 L936,167.9 L944,166.9 L952,164.9 L960,161.8 L968,157.4 L976,152.1 L984,146.2 L992,140.1 L1000,134.5 L1008,129.8 L1016,126.1 L1024,123.5 L1032,121.9 L1040,120.9 L1048,120.0 L1056,119.1 L1064,117.8 L1072,116.1 L1080,114.2 L1088,112.4 L1096,111.1 L1104,110.6 L1112,111.4 L1120,113.3 L1128,116.4 L1136,120.1 L1144,124.1 L1152,127.8 L1160,130.7 L1168,132.6 L1176,133.4 L1184,133.2 L1192,132.3 L1200,131.3 L1208,130.5 L1216,130.3 L1224,130.8 L1232,132.0 L1240,133.6 L1248,135.3 L1256,136.6 L1264,137.4 L1272,137.4 L1280,136.7 L1288,135.6 L1296,134.4 L1304,133.7 L1312,133.8 L1320,135.0 L1328,137.6 L1336,141.2 L1344,145.5 L1352,150.1 L1360,154.4 L1368,158.1 L1376,160.8 L1384,162.4 L1392,163.2 L1400,163.5 L1408,163.5 L1416,163.7 L1424,164.4 L1432,165.5 L1440,166.9 L1448,168.3 L1456,169.4 L1464,169.6 L1472,168.7 L1480,166.6 L1488,163.5 L1496,159.5 L1504,155.2 L1512,151.2 L1520,147.9 L1528,145.7 L1536,144.6 L1544,144.6 L1552,145.4 L1560,146.5 L1568,147.6 L1576,148.3 L1584,148.5 L1592,148.1 L1600,147.4 L1600,420 Z" fill="url(#ls3fm)"/><rect x="0" y="150" width="1600" height="120" fill="url(#ls3fg2)" opacity=".0"/><path d="M0,420 L0,269.1 L8,269.3 L16,271.1 L24,274.7 L32,279.3 L40,283.7 L48,286.6 L56,287.7 L64,287.4 L72,286.5 L80,285.8 L88,285.1 L96,284.0 L104,281.7 L112,278.1 L120,274.1 L128,270.8 L136,269.4 L144,270.3 L152,272.8 L160,275.7 L168,277.8 L176,278.4 L184,278.1 L192,277.6 L200,277.6 L208,278.2 L216,278.8 L224,278.6 L232,277.3 L240,275.5 L248,274.4 L256,275.0 L264,277.6 L272,281.6 L280,285.5 L288,288.2 L296,289.0 L304,288.1 L312,286.4 L320,284.8 L328,283.4 L336,281.7 L344,279.0 L352,275.1 L360,270.5 L368,266.4 L376,263.9 L384,263.4 L392,264.6 L400,266.1 L408,266.6 L416,265.6 L424,263.3 L432,260.8 L440,258.8 L448,257.7 L456,257.0 L464,256.3 L472,254.9 L480,253.4 L488,252.8 L496,254.1 L504,257.8 L512,263.2 L520,269.2 L528,274.3 L536,277.6 L544,279.4 L552,280.4 L560,281.7 L568,283.4 L576,285.3 L584,286.6 L592,286.9 L600,286.4 L608,286.1 L616,287.0 L624,289.6 L632,293.6 L640,297.6 L648,300.4 L656,301.0 L664,299.8 L672,297.7 L680,295.7 L688,294.4 L696,293.6 L704,292.5 L712,290.9 L720,288.9 L728,287.4 L736,287.6 L744,289.9 L752,293.9 L760,298.6 L768,302.4 L776,304.4 L784,304.8 L792,304.5 L800,304.3 L808,305.0 L816,306.2 L824,307.3 L832,307.8 L840,307.5 L848,307.3 L856,308.1 L864,310.5 L872,314.1 L880,317.8 L888,319.9 L896,319.7 L904,317.2 L912,313.3 L920,309.1 L928,305.4 L936,302.0 L944,298.4 L952,294.1 L960,289.1 L968,284.1 L976,280.2 L984,278.1 L992,277.5 L1000,277.3 L1008,276.3 L1016,273.4 L1024,268.8 L1032,263.3 L1040,258.1 L1048,254.1 L1056,251.1 L1064,248.8 L1072,246.3 L1080,243.6 L1088,241.2 L1096,240.0 L1104,240.6 L1112,242.9 L1120,245.6 L1128,247.3 L1136,247.0 L1144,244.6 L1152,240.9 L1160,237.1 L1168,234.0 L1176,231.7 L1184,229.7 L1192,227.2 L1200,224.0 L1208,220.6 L1216,218.0 L1224,216.9 L1232,217.0 L1240,217.5 L1248,217.1 L1256,214.8 L1264,210.4 L1272,204.9 L1280,199.6 L1288,195.4 L1296,192.7 L1304,190.9 L1312,189.4 L1320,187.8 L1328,186.5 L1336,186.4 L1344,188.1 L1352,191.6 L1360,196.0 L1368,199.8 L1376,202.0 L1384,202.4 L1392,201.6 L1400,200.9 L1408,201.4 L1416,203.1 L1424,205.7 L1432,208.2 L1440,210.2 L1448,211.8 L1456,213.9 L1464,217.1 L1472,221.4 L1480,225.9 L1488,229.3 L1496,230.5 L1504,229.2 L1512,226.3 L1520,223.1 L1528,220.7 L1536,219.6 L1544,219.2 L1552,218.8 L1560,218.1 L1568,217.1 L1576,216.7 L1584,217.5 L1592,219.8 L1600,222.7 L1600,420 Z" style="fill:var(--bg)"/></svg><div class="w ls3-w"><p class="mq-lbl">開頭：會轉的山（寫實）</p><h1 class="ls3-h">跟著我一起看事情</h1></div><script>(function(){
-var cv=document.getElementById('ls3c');if(!cv)return;
-var gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
-if(!gl){cv.parentNode.classList.add('ls3-no');return;}
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// --- 地形：一條東西向長嶺，主峰偏東；正面看是嶺，側面看是峰
-function hs(x,y){var s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);}
-function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
-var a=hs(xi,yi),b=hs(xi+1,yi),c=hs(xi,yi+1),d=hs(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
-function fbm(x,y){var t=0,a=.5,f=1;for(var i=0;i<6;i++){t+=a*vn(x*f,y*f);f*=2.03;a*=.5;}return t;}
-function rfbm(x,y){var t=0,a=.5,f=1;for(var i=0;i<5;i++){var n=1-Math.abs(vn(x*f,y*f)*2-1);t+=a*n*n;f*=2.1;a*=.5;}return t;}
-var N=250,S=4,H=new Float32Array((N+1)*(N+1));
-for(var j=0;j<=N;j++)for(var i=0;i<=N;i++){
- var x=(i/N-.5)*S,z=(j/N-.5)*S;
- var zc=z-.06*Math.sin(x*1.3);
- var crest=.5+.07*Math.sin(x*4.1+1)+.05*Math.sin(x*9.3)+.06*(rfbm(x*2.2,3.1)-.35);
- crest*=1-Math.pow(Math.min(1,Math.abs(x)/1.7),3);
- var w=.17+.04*vn(x*3,9);
- var m=Math.exp(-Math.abs(zc)/w);
- var h=crest*m*(.85+.3*rfbm(x*3+3,z*3+1));
- h+=.03*fbm(x*5,z*5)*m;
- h*=Math.min(1,Math.max(0,(1.95-Math.max(Math.abs(x),Math.abs(z)))/.3));
- H[j*(N+1)+i]=Math.max(0,h)*.95;}
-var nv=(N+1)*(N+1),P=new Float32Array(nv*3),Nm=new Float32Array(nv*3),d=S/N;
-for(j=0;j<=N;j++)for(i=0;i<=N;i++){var k=j*(N+1)+i;
- P[k*3]=(i/N-.5)*S;P[k*3+1]=H[k];P[k*3+2]=(j/N-.5)*S;
- var hl=H[j*(N+1)+Math.max(i-1,0)],hr=H[j*(N+1)+Math.min(i+1,N)],hd=H[Math.max(j-1,0)*(N+1)+i],hu=H[Math.min(j+1,N)*(N+1)+i];
- var nx=hl-hr,ny=2*d,nz=hd-hu,l=Math.hypot(nx,ny,nz);Nm[k*3]=nx/l;Nm[k*3+1]=ny/l;Nm[k*3+2]=nz/l;}
-var I=new Uint16Array(N*N*6),q=0;
-for(j=0;j<N;j++)for(i=0;i<N;i++){var a0=j*(N+1)+i,b0=a0+1,c0=a0+N+1,d0=c0+1;I[q++]=a0;I[q++]=c0;I[q++]=b0;I[q++]=b0;I[q++]=c0;I[q++]=d0;}
-function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
-var pr=gl.createProgram();
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;uniform mat4 M;uniform vec3 E;varying vec3 vn;varying float vh;varying float vd;void main(){vn=n;vh=p.y;vd=distance(p,E);gl_Position=M*vec4(p,1.);}'));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 vn;varying float vh;varying float vd;uniform vec3 F;uniform float D;void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.55,.62,.35));float df=max(dot(n,L),0.);float sl=1.-n.y;'+
-'vec3 forest=vec3(.12,.24,.15),moss=vec3(.26,.38,.24),rock=vec3(.46,.44,.38);vec3 c=mix(forest,moss,smoothstep(.1,.45,vh));c=mix(c,rock,smoothstep(.45,.7,sl)*smoothstep(.25,.45,vh));'+
-'c*=(.42+.95*df)*vec3(1.04,1.,.94)+(1.-df)*vec3(0.,.02,.05);float f=1.-exp(-pow(max(vd-D,0.)*.35,2.));f=max(f,.75*exp(-vh*12.));f=max(f,1.-smoothstep(.0,.07,vh));c=mix(c,F,clamp(f,0.,1.));gl_FragColor=vec4(c,1.);}'));
-gl.linkProgram(pr);
-var sp=gl.createProgram();
-gl.attachShader(sp,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying float y;void main(){y=a.y;gl_Position=vec4(a,.999,1.);}'));
-gl.attachShader(sp,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying float y;uniform float hy;void main(){vec3 F=vec3(.42,.52,.48),T=vec3(.1,.17,.14);gl_FragColor=vec4(mix(F,T,smoothstep(hy,hy+1.1,y)),1.);}'));
-gl.linkProgram(sp);var sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-var sa=gl.getAttribLocation(sp,'a'),shy=gl.getUniformLocation(sp,'hy');
-gl.useProgram(pr);
-function buf(t,a){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,a,gl.STATIC_DRAW);return b;}
-var pb=buf(gl.ARRAY_BUFFER,P);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);
-var nb=buf(gl.ARRAY_BUFFER,Nm);var ln=gl.getAttribLocation(pr,'n');gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,0,0);
-buf(gl.ELEMENT_ARRAY_BUFFER,I);
-var uD=gl.getUniformLocation(pr,'D'),uM=gl.getUniformLocation(pr,'M'),uE=gl.getUniformLocation(pr,'E');
-gl.uniform3f(gl.getUniformLocation(pr,'F'),.42,.52,.48);
-gl.enable(gl.DEPTH_TEST);
-function persp(f,a,n,fr){var t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];}
-function look(e,c){var z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot.apply(null,z);z=z.map(function(v){return v/l});
-var x=[z[2],0,-z[0]];l=Math.hypot.apply(null,x);x=x.map(function(v){return v/l});var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
-return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1];}
-function mul(a,b){var o=new Array(16);for(var r=0;r<4;r++)for(var c=0;c<4;c++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
-var vis=true,t0=performance.now(),raf=0;
-function size(){var r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}gl.viewport(0,0,cv.width,cv.height);}
-function draw(now){size();var t=rm?2:(now-t0)/1000,asp=cv.width/cv.height;
- var K=[[0,0,6.2,.35],[3.5,0,6.2,.35],[6.5,1.5708,6.2,.35],[10,1.5708,6.2,.35],[13,2.2,10.5,2.2],[16,2.2,10.5,2.2],[19,2.9,4.8,.16],[22,2.9,4.8,.16],[26,3.1416,6.2,.35]];
- var tt=t%26,k=0;while(k<K.length-2&&tt>K[k+1][0])k++;var A=K[k],B=K[k+1],u=Math.min(1,Math.max(0,(tt-A[0])/(B[0]-A[0])));u=u*u*(3-2*u);
- var cyc=Math.floor(t/26),ang=A[1]+(B[1]-A[1])*u+cyc*3.1416,R=A[2]+(B[2]-A[2])*u,cy=A[3]+(B[3]-A[3])*u;
- var e=[R*Math.sin(ang),cy,R*Math.cos(ang)];
- var hf=asp<1?.5:.62,vf=2*Math.atan(Math.tan(hf/2)/asp);gl.uniform1f(uD,R-2.2);
- var M=mul(persp(vf,asp,.05,40),look(e,[0,asp<1?.62:.25,0]));
- var hx=-e[0]*30,hz=-e[2]*30,hw=M[3]*hx+M[7]*cy+M[11]*hz+M[15],hy=(M[1]*hx+M[5]*cy+M[9]*hz+M[13])/hw;
- gl.clearColor(.42,.52,.48,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.disable(gl.DEPTH_TEST);gl.useProgram(sp);gl.uniform1f(shy,hy);gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.disableVertexAttribArray(ln);gl.enableVertexAttribArray(sa);gl.vertexAttribPointer(sa,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
- gl.disableVertexAttribArray(sa);gl.enable(gl.DEPTH_TEST);gl.useProgram(pr);gl.uniform3fv(uE,e);gl.uniformMatrix4fv(uM,false,M);
- gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,0,0);
- gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);
- if(!rm&&vis)raf=requestAnimationFrame(draw);}
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rm){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}}).observe(cv);
-addEventListener('resize',function(){if(rm)draw(0);});
-raf=requestAnimationFrame(draw);
-})();
-</script></section>
+<section class="mq q1 lv" id="mq" role="region" aria-label="跟著我一起看事情"><video class="lv-v" src="assets/method-mountain.mp4" poster="assets/method-mountain.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video><div class="w lv-w"><p class="mq-lbl">開頭：真實影片（嶺→峰）</p><h1 class="lv-h">跟著我一起看事情</h1></div><script>(function(){var v=document.querySelector(".lv-v");if(!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("loop");return;}var p=v.play();if(p&&p.catch)p.catch(function(){});if("IntersectionObserver" in window)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause();}).observe(v);})();</script></section>
 <main><div class="w sec ab">
 <section class="rw pk" id="pk"><div><p class="pk-lbl">挑・方案丙：兩軸圖</p><h2 class="pk-h">新聞價值</h2><p class="pk-say">記者挑新聞，常看這十五件事：</p><figure class="pk-fig pk-io pk3t"><ul class="pk-words" aria-label="十五個新聞價值"><li class="" style="--i:0"><span class="w">獨家</span><i aria-hidden=true>・</i></li><li class="" style="--i:1"><span class="w">壞消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:2"><span class="w">衝突</span><i aria-hidden=true>・</i></li><li class="" style="--i:3"><span class="w">意外</span><i aria-hidden=true>・</i></li><li class="" style="--i:4"><span class="w">有畫面</span><i aria-hidden=true>・</i></li><li class="" style="--i:5"><span class="w">好分享</span><i aria-hidden=true>・</i></li><li class="" style="--i:6"><span class="w">娛樂</span><i aria-hidden=true>・</i></li><li class="" style="--i:7"><span class="w">戲劇性</span><i aria-hidden=true>・</i></li><li class="" style="--i:8"><span class="w">後續</span><i aria-hidden=true>・</i></li><li class="" style="--i:9"><span class="w">權貴</span><i aria-hidden=true>・</i></li><li class="" style="--i:10"><span class="w">親近</span><i aria-hidden=true>・</i></li><li class="pk-k" style="--i:11"><span class="w">規模</span><i aria-hidden=true>・</i></li><li class="" style="--i:12"><span class="w">名人</span><i aria-hidden=true>・</i></li><li class="" style="--i:13"><span class="w">好消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:14"><span class="w">媒體自己的立場</span></li></ul></figure><figure class="pk-ax pk-io" aria-label="熱門的八卦、爆紅影片、口水戰都在左下；颱風停班停課規模大但只有幾天，在左上；利率、基本工資調整在右上，是我會寫的。"><div class="plot"><div class="zone"><span>我寫這一區</span></div><ul class="pts"><li class="pt hot" style="--x:0.08;--y:0.1;--d:0"><span class="dot" aria-hidden="true"></span><span class="nm">名人八卦<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.3;--y:0.22;--d:1"><span class="dot" aria-hidden="true"></span><span class="nm">爆紅影片<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.14;--y:0.4;--d:2"><span class="dot" aria-hidden="true"></span><span class="nm">政治口水戰<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt" style="--x:0.04;--y:0.86;--d:3"><span class="dot" aria-hidden="true"></span><span class="nm">颱風停班停課</span></li><li class="pt mine" style="--x:0.66;--y:0.76;--d:4"><span class="dot" aria-hidden="true"></span><span class="nm">利率調整</span></li><li class="pt mine rt" style="--x:0.9;--y:0.58;--d:5"><span class="dot" aria-hidden="true"></span><span class="nm">基本工資調整</span></li></ul><span class="e y1">大</span><span class="e y0">小</span><span class="e x0">幾天</span><span class="e x1">好幾年</span></div><p class="yl">規模</p><p class="xl">會持續多久</p><p class="lg">🔥 點閱很高</p></figure><div class="pk-mine"><p class="pk-say">我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="pk-get">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p><p class="pk-src">出處：Harcup &amp; O'Neill（2017），〈What is news? News values revisited (again)〉</p></div></div></section>
 
@@ -447,5 +381,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: .5});
   els.forEach(e => io.observe(e)); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0021</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0043</div></body>
 </html>

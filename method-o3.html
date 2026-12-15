@@ -94,6 +94,7 @@
 .o3 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px;max-width:620px}
 .o3 .cd{position:relative;aspect-ratio:3/4;perspective:600px;-webkit-perspective:600px}
 .o3 .cd b{position:absolute;inset:0;display:flex!important;align-items:center;justify-content:center!important;text-align:center;padding:0!important;width:100%;margin:0;-webkit-backface-visibility:hidden;border-radius:12px;font-size:clamp(18px,5vw,28px);font-weight:900;backface-visibility:hidden;transition:transform .6s}
+.o3 .cd b span{display:block;width:100%;text-align:center;margin:0!important;padding:0!important}
 .o3 .cd .f{border:2px dashed rgba(242,239,230,.45);color:rgba(242,239,230,.85)}
 .o3 .cd .k{transform:rotateY(180deg);background:var(--chalk,#F2EFE6);color:#1A2C23}
 .o3 .cd .k.v{background:#F4D35E}.o3 .cd .k.s{background:#DCE6DF}.o3 .cd .k.i{background:#F3B6C3}
@@ -106,7 +107,7 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb mo o3" id="mo" role="region" aria-label="跟著我一起看事情"><div class="w ph"><p class="lbl">① 開頭・方案丙：四張「事實」翻牌</p><div class="cards" aria-hidden="true"><div class="cd"><b class="f">事實</b><b class="k ">事實</b></div><div class="cd"><b class="f">事實</b><b class="k v">觀點</b></div><div class="cd"><b class="f">事實</b><b class="k s">立場</b></div><div class="cd"><b class="f">事實</b><b class="k i">利益</b></div></div><div><h1>你相信的事，<em>有多少是事實？</em></h1><p class="lead">滑到的新聞、群組轉來的消息、朋友隨口說的一句話，裡面常常混著看法、立場和利益，只是聽起來都像事實。</p></div></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
+<section class="chalkboard cb mo o3" id="mo" role="region" aria-label="跟著我一起看事情"><div class="w ph"><p class="lbl">① 開頭・方案丙：四張「事實」翻牌</p><div class="cards" aria-hidden="true"><div class="cd"><b class="f"><span>事實</span></b><b class="k "><span>事實</span></b></div><div class="cd"><b class="f"><span>事實</span></b><b class="k v"><span>觀點</span></b></div><div class="cd"><b class="f"><span>事實</span></b><b class="k s"><span>立場</span></b></div><div class="cd"><b class="f"><span>事實</span></b><b class="k i"><span>利益</span></b></div></div><div><h1>你相信的事，<em>有多少是事實？</em></h1><p class="lead">滑到的新聞、群組轉來的消息、朋友隨口說的一句話，裡面常常混著看法、立場和利益，只是聽起來都像事實。</p></div></div><div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div></section>
 <main><div class="w sec ab">
 <section class="rw" id="ills">
   <h2>四個常見的毛病</h2>
@@ -184,5 +185,5 @@ document.addEventListener('DOMContentLoaded', () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s.classList.add('on'); return; }
   requestAnimationFrame(() => setTimeout(() => s.classList.add('on'), 200)); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1215</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1215-1216</div></body>
 </html>

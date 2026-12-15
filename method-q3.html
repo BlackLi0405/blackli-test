@@ -183,13 +183,15 @@ section.ls3{position:relative;overflow:hidden;min-height:calc(100svh - 110px);di
  background:radial-gradient(60% 50% at 30% 50%,rgba(226,231,227,.55),transparent 70%),radial-gradient(50% 45% at 75% 60%,rgba(226,231,227,.45),transparent 70%);
  animation:ls3-drift 38s ease-in-out infinite alternate}
 @keyframes ls3-drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
-.ls3 .ls3-w{position:relative;z-index:1;padding-top:40px;padding-bottom:52px}
-.ls3 .mq-lbl{position:absolute;top:18px;color:rgba(29,42,37,.55)!important}
+.ls3 .ls3-w{position:relative;z-index:1;padding-top:40px;padding-bottom:40px}
+.ls3 .mq-lbl{position:absolute;top:-28px;color:rgba(242,239,230,.5)!important}
 .ls3 .ls3-w{z-index:2}
-section.ls3 h1.ls3-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#F2EFE6!important;max-width:9em;text-shadow:0 2px 20px rgba(15,30,23,.6)}
+section.ls3 h1.ls3-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#F2EFE6!important;max-width:9em}
 .ls3-mist::after{content:none}
-section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;background:linear-gradient(180deg,rgba(15,30,23,0),rgba(15,30,23,.55) 45%,#0F1E17 100%)}
+section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;content:none}
 #mq.ls3+*{border-top:0!important}
+.ls3-fg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34%;display:block;z-index:1;pointer-events:none}
+@media (max-width:700px){.ls3-fg{height:40%}}
 .ls3-no{background:linear-gradient(180deg,#8FA6A6,#D4DBD6)}
 @media (prefers-reduced-motion:reduce){.ls3-mist{animation:none}}
 @media (prefers-reduced-motion:reduce){.mq *,.mq *::before{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important}}
@@ -285,5 +287,5 @@ document.addEventListener('DOMContentLoaded', () => {
   ios.forEach(e => io.observe(e));
 })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0011</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0017</div></body>
 </html>

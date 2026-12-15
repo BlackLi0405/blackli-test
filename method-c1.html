@@ -185,9 +185,11 @@ section.ls3{position:relative;overflow:hidden;min-height:calc(100svh - 110px);di
 @keyframes ls3-drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 .ls3 .ls3-w{position:relative;z-index:1;padding-top:40px;padding-bottom:52px}
 .ls3 .mq-lbl{position:absolute;top:18px;color:rgba(29,42,37,.55)!important}
-section.ls3 h1.ls3-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#1B2620!important;max-width:9em;text-shadow:0 1px 24px rgba(226,231,227,.7)}
+.ls3 .ls3-w{z-index:2}
+section.ls3 h1.ls3-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#F2EFE6!important;max-width:9em;text-shadow:0 2px 20px rgba(15,30,23,.6)}
 .ls3-mist::after{content:none}
-section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;background:linear-gradient(180deg,rgba(212,219,214,0),rgba(212,219,214,.88) 70%)}
+section.ls3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;background:linear-gradient(180deg,rgba(15,30,23,0),rgba(15,30,23,.55) 45%,#0F1E17 100%)}
+#mq.ls3+*{border-top:0!important}
 .ls3-no{background:linear-gradient(180deg,#8FA6A6,#D4DBD6)}
 @media (prefers-reduced-motion:reduce){.ls3-mist{animation:none}}
 @media (prefers-reduced-motion:reduce){.mq *,.mq *::before{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important}}
@@ -496,16 +498,18 @@ function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(
 var a=hs(xi,yi),b=hs(xi+1,yi),c=hs(xi,yi+1),d=hs(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
 function fbm(x,y){var t=0,a=.5,f=1;for(var i=0;i<6;i++){t+=a*vn(x*f,y*f);f*=2.03;a*=.5;}return t;}
 function rfbm(x,y){var t=0,a=.5,f=1;for(var i=0;i<5;i++){var n=1-Math.abs(vn(x*f,y*f)*2-1);t+=a*n*n;f*=2.1;a*=.5;}return t;}
-var N=250,S=9,H=new Float32Array((N+1)*(N+1));
+var N=250,S=4,H=new Float32Array((N+1)*(N+1));
 for(var j=0;j<=N;j++)for(var i=0;i<=N;i++){
  var x=(i/N-.5)*S,z=(j/N-.5)*S;
- var zc=z-.12*Math.sin(x*1.7);
- var m=Math.exp(-Math.pow(zc/.26,2));
- var p=.42+.58*Math.exp(-Math.pow((x-.25)/.42,2))+.18*Math.exp(-Math.pow((x+.75)/.3,2));
- var h=m*p*(.55+.7*rfbm(x*1.6+3,z*1.6+1));
- h+=.10*fbm(x*1.2+7,z*1.2)*Math.exp(-(x*x+z*z)/2.2);
- h*=Math.min(1,Math.max(0,(4.3-Math.max(Math.abs(x),Math.abs(z)))/.5));
- H[j*(N+1)+i]=h*.78;}
+ var zc=z-.06*Math.sin(x*1.3);
+ var crest=.5+.07*Math.sin(x*4.1+1)+.05*Math.sin(x*9.3)+.06*(rfbm(x*2.2,3.1)-.35);
+ crest*=1-Math.pow(Math.min(1,Math.abs(x)/1.7),3);
+ var w=.17+.04*vn(x*3,9);
+ var m=Math.exp(-Math.abs(zc)/w);
+ var h=crest*m*(.85+.3*rfbm(x*3+3,z*3+1));
+ h+=.03*fbm(x*5,z*5)*m;
+ h*=Math.min(1,Math.max(0,(1.95-Math.max(Math.abs(x),Math.abs(z)))/.3));
+ H[j*(N+1)+i]=Math.max(0,h)*.95;}
 var nv=(N+1)*(N+1),P=new Float32Array(nv*3),Nm=new Float32Array(nv*3),d=S/N;
 for(j=0;j<=N;j++)for(i=0;i<=N;i++){var k=j*(N+1)+i;
  P[k*3]=(i/N-.5)*S;P[k*3+1]=H[k];P[k*3+2]=(j/N-.5)*S;
@@ -516,9 +520,9 @@ for(j=0;j<N;j++)for(i=0;i<N;i++){var a0=j*(N+1)+i,b0=a0+1,c0=a0+N+1,d0=c0+1;I[q+
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;uniform mat4 M;uniform vec3 E;varying vec3 vn;varying float vh;varying float vd;void main(){vn=n;vh=p.y;vd=distance(p,E);gl_Position=M*vec4(p,1.);}'));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 vn;varying float vh;varying float vd;uniform vec3 F;void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.55,.62,.35));float df=max(dot(n,L),0.);float sl=1.-n.y;'+
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 vn;varying float vh;varying float vd;uniform vec3 F;uniform float D;void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.55,.62,.35));float df=max(dot(n,L),0.);float sl=1.-n.y;'+
 'vec3 forest=vec3(.11,.2,.14),moss=vec3(.24,.34,.25),rock=vec3(.4,.4,.37);vec3 c=mix(forest,moss,smoothstep(.15,.5,vh));c=mix(c,rock,smoothstep(.28,.5,sl));'+
-'c*=.3+1.05*df;float f=1.-exp(-pow(vd*.2,2.));f=max(f,.75*exp(-vh*12.));f=max(f,1.-smoothstep(.0,.07,vh));f=max(f,smoothstep(3.6,5.8,vd));c=mix(c,F,clamp(f,0.,1.));gl_FragColor=vec4(c,1.);}'));
+'c*=.48+.9*df;float f=1.-exp(-pow(max(vd-D,0.)*.35,2.));f=max(f,.75*exp(-vh*12.));f=max(f,1.-smoothstep(.0,.07,vh));c=mix(c,F,clamp(f,0.,1.));gl_FragColor=vec4(c,1.);}'));
 gl.linkProgram(pr);
 var sp=gl.createProgram();
 gl.attachShader(sp,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying float y;void main(){y=a.y;gl_Position=vec4(a,.999,1.);}'));
@@ -530,7 +534,7 @@ function buf(t,a){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,a,g
 var pb=buf(gl.ARRAY_BUFFER,P);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);
 var nb=buf(gl.ARRAY_BUFFER,Nm);var ln=gl.getAttribLocation(pr,'n');gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,0,0);
 buf(gl.ELEMENT_ARRAY_BUFFER,I);
-var uM=gl.getUniformLocation(pr,'M'),uE=gl.getUniformLocation(pr,'E');
+var uD=gl.getUniformLocation(pr,'D'),uM=gl.getUniformLocation(pr,'M'),uE=gl.getUniformLocation(pr,'E');
 gl.uniform3f(gl.getUniformLocation(pr,'F'),.83,.86,.84);
 gl.enable(gl.DEPTH_TEST);
 function persp(f,a,n,fr){var t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];}
@@ -540,11 +544,14 @@ return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+
 function mul(a,b){var o=new Array(16);for(var r=0;r<4;r++)for(var c=0;c<4;c++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
 var vis=true,t0=performance.now(),raf=0;
 function size(){var r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}gl.viewport(0,0,cv.width,cv.height);}
-function draw(now){size();var t=rm?9:(now-t0)/1000,asp=cv.width/cv.height;
- var ang=-1.57+t*.16,R=(asp<1?3.5:2.55)+.35*Math.sin(t*.21),cy=.3+.18*Math.sin(t*.13+1);
+function draw(now){size();var t=rm?2:(now-t0)/1000,asp=cv.width/cv.height;
+ var K=[[0,0,6.2,.35],[3.5,0,6.2,.35],[6.5,1.5708,6.2,.35],[10,1.5708,6.2,.35],[13,2.2,10.5,2.2],[16,2.2,10.5,2.2],[19,2.9,3.6,.06],[22,2.9,3.6,.06],[26,3.1416,6.2,.35]];
+ var tt=t%26,k=0;while(k<K.length-2&&tt>K[k+1][0])k++;var A=K[k],B=K[k+1],u=Math.min(1,Math.max(0,(tt-A[0])/(B[0]-A[0])));u=u*u*(3-2*u);
+ var cyc=Math.floor(t/26),ang=A[1]+(B[1]-A[1])*u+cyc*3.1416,R=A[2]+(B[2]-A[2])*u,cy=A[3]+(B[3]-A[3])*u;
  var e=[R*Math.sin(ang),cy,R*Math.cos(ang)];
- var M=mul(persp(asp<1?.85:.62,asp,.05,20),look(e,[0,.36,0]));
- var hx=e[0]-e[0]*30,hz=e[2]-e[2]*30,hw=M[3]*hx+M[7]*cy+M[11]*hz+M[15],hy=(M[1]*hx+M[5]*cy+M[9]*hz+M[13])/hw;
+ var hf=.62,vf=2*Math.atan(Math.tan(hf/2)/asp);gl.uniform1f(uD,R-2.2);
+ var M=mul(persp(vf,asp,.05,40),look(e,[0,.25,0]));
+ var hx=-e[0]*30,hz=-e[2]*30,hw=M[3]*hx+M[7]*cy+M[11]*hz+M[15],hy=(M[1]*hx+M[5]*cy+M[9]*hz+M[13])/hw;
  gl.clearColor(.83,.86,.84,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(sp);gl.uniform1f(shy,hy);gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.disableVertexAttribArray(ln);gl.enableVertexAttribArray(sa);gl.vertexAttribPointer(sa,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.disableVertexAttribArray(sa);gl.enable(gl.DEPTH_TEST);gl.useProgram(pr);gl.uniform3fv(uE,e);gl.uniformMatrix4fv(uM,false,M);
@@ -670,5 +677,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: .6});
   els.forEach(e => io.observe(e)); })();
 </script>
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0006</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1216-0011</div></body>
 </html>

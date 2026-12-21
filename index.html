@@ -204,7 +204,7 @@
   a:active .u{background-size:100% 2px;transition-duration:.1s}
   .u{transition-duration:.6s}
 }
-/* 12/4 手機介紹：字級回到 13／17 的規範，「跟著我一起看事情」靠右收尾 */
+/* 12/4 手機介紹：字級回到 13／17 的規範，「跟我一起看事情」靠右收尾 */
 @container (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:17px}.intro .how2{font-size:13px;gap:4px 10px;width:100%}.intro .how2 a{margin-left:auto}}
 /* 不支援「滑到才畫」的瀏覽器（例如 iPhone）：區塊標題上的粗線改用程式觸發 */
 .hub .sh.js-rule{border-top-color:transparent;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 2px no-repeat;transition:background-size .7s ease-out}
@@ -268,6 +268,65 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BlackLi Board","alternateName":["BlackLi","BlackLiBoard","Black Li Board","blackliboard.com"],"url":"https://blackliboard.com/"}</script>
 <!-- SITE-HEAD:END -->
+<style>
+/* 首頁分區（12/19）：靠間距分區，只在「有空再看」換一次暗色 */
+:root{--z4:#DCE5DF}
+:root:not([data-theme="light"]){--z4:#101E17}
+.hub main{padding-bottom:0}
+.hub main section.sec{margin:0}
+.duo{grid-template-columns:minmax(0,1fr)}
+/* 區跟區之間拉開，同一區裡排緊 */
+.hub main>section#quiz{padding-top:28px!important}
+.hub main section.sec:has(.duo){padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(36px,5vw,56px)}
+/* 只換一次色：有空再看 */
+.hub main section.z4{background:var(--z4)}
+.hub main section.zfact{padding-top:clamp(48px,7vw,72px)}
+.hub main>.zread+section.z4{padding-top:36px}
+.hub main>section.z4:last-child{padding-bottom:clamp(48px,7vw,88px)}
+/* 越往下字越小、排越密 */
+.z4 .sh h2{font-size:calc(1em*1.05)!important}
+.z4 .lite b,.z4 .lst b{font-size:15.5px!important}
+.z4 .lite li a,.z4 .lst a{padding-top:9px!important;padding-bottom:9px!important}
+.z4 .ask-q{font-size:1em!important}
+.z4 .lite span,.z4 .lst span{font-size:.8em}
+/* 電腦版（12/20）：冷知識放到閱讀更多右邊，同一區、五題全上；手機版維持在下方暗色區 */
+@media (min-width:1024px){
+  .hub .zread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:56px;max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+  .hub .zread>section{background:none!important;padding-top:clamp(80px,10vw,120px)!important;padding-bottom:clamp(36px,5vw,56px)!important}
+  .hub .zread>section>.w{max-width:none;padding:0}
+  .hub .zread+section.z4{padding-top:clamp(48px,7vw,72px)!important}
+  .hub .zread .zfact .sh h2{font-size:21px!important}
+  .hub .zread #fq-home li{display:block!important}
+  /* 冷知識做成一塊小黑板：底色亮一點、題目之間用粉筆虛線 */
+  .hub .zread .zfact>.w>div{background:var(--panel);border-radius:16px;padding:14px 26px 8px}
+  .hub .zread .zfact .sh{border-top:0!important;background:none!important;animation:none!important;padding-top:0}
+  .hub .zread #fq-home li a{padding:16px 0!important;border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)!important}
+  .hub .zread #fq-home li:first-child a{border-top:0!important;padding-top:4px!important}
+}
+/* 首頁字級階層（12/20）：頭條最大，國際拆解、深度拆解同一級；照網站字級表 13/15/17/21/28/40 */
+@media (max-width:1023px){.side .wl b{font-size:21px!important;line-height:1.45!important}.feat h3{font-size:21px!important;line-height:1.45!important}}
+@media (min-width:1024px){.side .wl b{font-size:28px!important;line-height:1.4!important}}
+/* 電腦版間距（12/20）：回到網站間距規則（最大 64），區與區 64、同一區 32～48；冷知識小黑板跟左邊專欄底部切齊 */
+@media (min-width:1024px){
+  .hub main>section.sec:first-child{padding-top:48px!important}
+  .hub main>section#quiz{padding-top:32px!important;padding-bottom:0!important}
+  .hub .zread>section{padding-top:64px!important;padding-bottom:48px!important}
+  .hub .zread+section.z4{padding-top:48px!important}
+  .hub main>section.z4:last-child{padding-bottom:48px!important}
+  .hub .zread .zfact>.w,.hub .zread .zfact>.w>div{height:100%;box-sizing:border-box}
+  .hub .zread .zfact>.w>div{display:flex;flex-direction:column}
+  .hub .zread #fq-home{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  /* 冷知識小黑板加木框：上左右細框、下緣粗一點像放粉筆的木條 */
+  .hub .zread .zfact>.w>div{border:5px solid var(--wood-edge);border-bottom:12px solid var(--wood);border-radius:10px;padding-top:9px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 0 var(--wood-dark)}
+}
+.hub .sf{background:var(--z4);margin-top:0!important}
+.hub main{margin-bottom:0!important}
+.hub .sf .sf-bottom{border-top-color:var(--line)}
+@media (max-width:1023px){.hub .zfact .sh{border-top:0!important;background:none!important;padding-top:0}}
+/* 清單標題是區塊元素，背景底線會拉滿整格、只畫在最後一行；改成跟著字走的底線 */
+.rows b.u,.lite b.u,.lst b.u{background:none!important;text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .25s ease-out}
+.rows a:hover b.u,.lite a:hover b.u,.lst a:hover b.u,.rows a:focus-visible b.u,.lite a:focus-visible b.u,.lst a:focus-visible b.u,.rows a:active b.u,.lite a:active b.u,.lst a:active b.u{text-decoration-color:var(--hl)}
+</style>
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
@@ -280,7 +339,7 @@
   <div class="side-col"><div class="duty chalk-box chalk-t" id="duty" hidden></div>
   <div class="side" id="side"><p class="sk"><span></span><span></span></p><p class="sk"><span></span><span></span></p></div>
   </div>
-  <p class="intro"><b class="say">每天幾分鐘，把重要的事看明白</b><span class="how2">每則拆解都分成<span class="layer fact">事實</span><span class="layer view">觀點</span><span class="layer stance">立場</span><span class="layer interest">利益</span><a href="method.html">跟著我一起看事情</a></span></p>
+  <p class="intro"><b class="say">每天幾分鐘，把重要的事看明白</b><span class="how2">每則拆解都分成<span class="layer fact">事實</span><span class="layer view">觀點</span><span class="layer stance">立場</span><span class="layer interest">利益</span><a href="method.html">跟我一起看事情</a></span></p>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
 </section>
@@ -292,12 +351,16 @@
 
 <section class="sec" id="quiz" style="padding-top:40px"><div class="w"><div class="qz" id="qz-home"><div class="bb-sk" role="status" aria-label="載入中"><span></span><span></span><span></span></div></div></div></section>
 
+<div class="zread">
 <section class="sec"><div class="w duo">
   <div id="deep-sec" hidden>
     <div class="sh"><h2>閱讀更多</h2><a href="weekly.html">全部專欄</a></div>
     <a class="feat" id="feat" href="deep.html" hidden></a>
     <ul class="rows" id="rows"></ul>
   </div>
+</div></section>
+
+<section class="sec z4 zfact"><div class="w">
   <div>
     <div class="sh"><h2>冷知識</h2><a href="facts.html">全部</a></div>
     <ul class="lite" id="fq-home">
@@ -305,8 +368,9 @@
     </ul>
   </div>
 </div></section>
+</div>
 
-<section class="sec"><div class="w duo2">
+<section class="sec z4"><div class="w duo2">
   <div>
     <div class="sh"><h2>留給自己幾分鐘</h2><a href="mind.html">我的小本本</a></div>
     <div class="ask">
@@ -336,6 +400,60 @@
 <div hidden>
 <div class="feed" data-feed="finance">
 <!-- REPORTS:START -->
+  <a class="card" href="reports/pre-2026-12-21.html">
+    <div class="d">2026.12.21（週一）・盤前</div>
+    <ol>
+      <li><span>數據</span>今晚數據清淡，21:30 芝加哥聯準銀行活動指數；重頭戲是週三 21:30 的 11 月 PCE</li>
+      <li><span>期貨</span>那斯達克 100 期貨漲 0.54%、標普 500 期貨漲 0.45%、道瓊期貨漲 0.24%</li>
+      <li><span>焦點</span>Anthropic 今起納入那斯達克 100；輝達盤前漲 3.1%，台積電 ADR 漲約 2.2%</li>
+    </ol>
+    <div class="more">看今晚美股盤前 →</div>
+  </a>
+  <a class="card" href="reports/close-2026-12-21.html" data-h1="台股大漲 1,083 點收 39,520 點，三大法人同步買超" data-lede="加權指數開高走高，終場漲 2.82%，連續第 4 個交易日收紅，並站回月線。台積電、聯發科、台達電等權值股領漲，資安與生技股也很熱。亞洲主要股市全面收紅，韓股漲幅最大。">
+    <div class="d">2026.12.21（週一）・盤後</div>
+    <ol>
+      <li><span>台股</span>加權指數漲 1,083.31 點（+2.82%）收 39,520.69 點，連 4 紅並收復月線</li>
+      <li><span>法人</span>三大法人買超 602.88 億元，外資買超 472.15 億元，投信、自營商同步買超</li>
+      <li><span>亞洲</span>KOSPI 漲 2.72%、日經漲 1.58%、恒指漲 0.95%、上證漲 0.12%</li>
+    </ol>
+    <div class="more">看完整盤後整理 →</div>
+  </a>
+  <a class="card" href="reports/2026-12-21.html" data-h1="美參院一致通過 AI 晶片出口管制法案，眾院最快台灣時間 22 日表決" data-tl="晶片能不能賣中國，過去主要由商務部決定；參院通過的法案要把禁令和查核寫進法律、讓國會多一道把關，方向跟一向替輝達說話的川普不同，成敗看眾院能否拿到三分之二。美東時間 12 月 20 日凌晨，參院以「一致同意」（沒有議員反對即通過）通過一個包裹法案，合併 AI Overwatch 法、晶片安全法、MATCH 法三案；眾院要三分之二多數才過。禁止最強 AI 晶片賣給中國等對手、晶片出口要能查位置、設備不准賣中國晶圓廠並要盟友跟進，台灣伺服器供應鏈的出貨審查會跟著變。大局：美中競爭與台灣的位置：管制從行政決定往法律推，方向是加嚴。AI 與科技：晶片流向查核從企業自律變成法律義務。" data-rt="5">
+    <div class="d">2026.12.21（週一）</div>
+    <ol>
+      <li><span>拆解</span>美參院一致通過 AI 晶片出口管制法案，眾院最快台灣時間 22 日表決</li>
+      <li><span>資安</span>國泰世華網銀遭境外嘗試登入、豐興系統中毒，同一天兩起資安事件</li>
+      <li><span>AI</span>據金融時報報導，放款機構對 OpenAI 提出更嚴的借款條件</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/2026-12-20.html">
+    <div class="d">2026.12.20（週日）</div>
+    <ol>
+      <li><span>拆解</span>印度大學說資訊業校園徵才最多少五成，美、法、韓研究都看到年輕人在易被 AI 取代的職業機會變少</li>
+      <li><span>能源</span>中油 21 日起汽柴油不調整，2 月底以來特別平穩措施累計吸收約 383 億元</li>
+      <li><span>晶片</span>美國出口黑名單後續：經濟部說部分台灣業者已被起訴，智邦、德晉否認並將申請更正</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/2026-12-19.html">
+    <div class="d">2026.12.19（週六）</div>
+    <ol>
+      <li><span>拆解</span>這週財經回顧：美國追查 AI 晶片流向，週五新增 47 個出口黑名單、台灣名下占 12 筆</li>
+      <li><span>總經</span>一週內台灣、歐洲、日本都升息，英國按兵不動</li>
+      <li><span>台股</span>台股週漲 4.4% 收復部分失土，美光展望拖累記憶體股</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/pre-2026-12-18.html" data-h1="晶片股漲多喘口氣，今晚看消費者信心與史上最大選擇權結算" data-lede="美光財報優於預期，但下一季營收展望不如部分分析師預估，盤後大跌拖累科技股，那斯達克 100 期貨跌約 0.4%，道瓊期貨小漲。今晚經濟數據不多，重點是 23:00 公布的 12 月密大消費者信心終值；週五也是季度選擇權結算日，規模估計創歷史紀錄。">
+    <div class="d">2026.12.18（週五）・盤前</div>
+    <ol>
+      <li><span>數據</span>23:00 密大消費者信心終值（預期 55.7）與通膨預期，21:30 第三季經常帳</li>
+      <li><span>期貨</span>那斯達克 100 期貨跌 0.44%、標普 500 期貨跌 0.17%、道瓊期貨漲 0.10%</li>
+      <li><span>焦點</span>美光展望不如預期盤前跌 5.4%、台積電 ADR 跌約 1.9%，今天約 7.6 兆美元選擇權到期</li>
+    </ol>
+    <div class="more">看今晚美股盤前 →</div>
+  </a>
   <a class="card" href="reports/close-2026-12-18.html" data-h1="台股早盤站上 39,000 點後回吐，收漲 170 點" data-lede="美股科技股大漲帶動，台股今天開高在 39,030 點，但早盤漲逾千點後賣壓出籠，終場加權指數漲 170.15 點收 38,437.38 點，櫃買指數則小跌。外資轉為買超 207.71 億元，三大法人合計買超 205.02 億元。亞洲股市日股、港股收高，韓股持平微跌。">
     <div class="d">2026.12.18（週五）・盤後</div>
     <ol>
@@ -345,7 +463,7 @@
     </ol>
     <div class="more">看完整盤後整理 →</div>
   </a>
-  <a class="card" href="reports/2026-12-18.html" data-h1="央行升息半碼到 2.125%，同一天取消第 2 戶房貸成數上限" data-tl="央行一手收、一手放：升息是怕漲價繼續擴散，房貸管制鬆綁是因為銀行錢過度流進房市的問題已經降溫；結果是所有房貸族每月多付幾百元利息，換屋和買高總價房的人則貸得到更多。央行 12 月 17 日升息 0.125 個百分點，重貼現率 2.125%，結束連續 10 次不動；同時取消自然人第 2 戶房貸成數上限，第 3 戶以上、高價住宅上限由 3 成提高到 4 成。漲價的物價項目從 2026 年 1–2 月 218 項增加到 10–11 月 283 項，央行要防「第二輪通膨」；千萬房貸每月約多繳 600 多元。大局：錢（利率、通膨）：利率往上，但央行說還不能斷言進入升息循環。工作、薪資與居住：購屋信用管制往回放，接近第七波管制前的水準。" data-rt="5">
+  <a class="card" href="reports/2026-12-18.html">
     <div class="d">2026.12.18（週五）</div>
     <ol>
       <li><span>拆解</span>央行升息半碼到 2.125%，同一天取消第 2 戶房貸成數上限</li>
@@ -354,7 +472,7 @@
     </ol>
     <div class="more">閱讀完整報導 →</div>
   </a>
-  <a class="card" href="reports/pre-2026-12-17.html" data-h1="晶片股續強，今晚 21:30 看就業與製造業數據" data-lede="今晚 21:30 同時公布每週初領失業金人數、12 月費城聯準會製造業指數與 11 月新屋開工，是聯準會升息後檢視就業與景氣的第一批數據。晶片股盤前延續反彈，那斯達克 100 期貨漲約 1.8%；美光則在美股收盤後（台灣時間週五清晨）公布財報。">
+  <a class="card" href="reports/pre-2026-12-17.html">
     <div class="d">2026.12.17（週四）・盤前</div>
     <ol>
       <li><span>數據</span>21:30 初領失業金（預期 19.5 萬）、費城聯準會指數（預期 11.8）與新屋開工</li>
@@ -363,7 +481,7 @@
     </ol>
     <div class="more">看今晚美股盤前 →</div>
   </a>
-  <a class="card" href="reports/close-2026-12-17.html" data-h1="台股大漲 1,400 點站回 38,000，投信買超 168 億" data-lede="美股科技股反彈帶動，台股今天跳空開高、一路走高，加權指數漲 1,400.71 點收 38,267.23 點，單日漲幅 3.80%，櫃買指數也重回 300 點之上。三大法人合計買超 129.5 億元，但外資轉為賣超。亞洲股市日韓大漲，上證、恒指小跌。">
+  <a class="card" href="reports/close-2026-12-17.html">
     <div class="d">2026.12.17（週四）・盤後</div>
     <ol>
       <li><span>台股</span>加權指數漲 1,400.71 點收 38,267.23 點，漲幅 3.80%，上市 841 檔上漲</li>
@@ -1104,7 +1222,34 @@
 </div>
 <div class="feed" data-feed="world">
 <!-- WORLD:START -->
-  <a class="card" href="reports/world-2026-12-18.html" data-h1="菲律賓參議院 15 比 4 定罪副總統薩拉．杜特蒂，解職並終身不得擔任公職" data-tl="判決把 2028 年總統大選的領跑者直接移出名單：馬可仕和杜特蒂兩大家族的對決，馬可仕陣營在制度內贏下一局，但杜特蒂家族的勢力還在，外界預期由她的弟弟接棒。菲律賓參議院 12 月 17 日以 15 票對 4 票、1 票棄權，認定副總統薩拉．杜特蒂擁有 8 億 1,787 萬披索來源不明財富的指控成立；門檻 14 票。她被解職、終身不得擔任公職，是菲律賓第一位遭彈劾定罪的副總統。她原是 2028 年總統大選熱門人選；她和父親對中國較友善，現任總統小馬可仕則深化與美國的防衛合作（美聯社）。大局：民主與治理：彈劾制度第一次走完、拉下副總統。美中競爭與台灣的位置：台灣南方鄰國 2028 年的對中路線少了一個變數。" data-rt="5">
+  <a class="card" href="reports/world-2026-12-21.html" data-h1="美國防授權法案參院 56 比 42 卡關，1961 年以來可能首度沒過，爭點在伊朗戰爭" data-tl="美國每年必過的國防法案這次卡住，爭的不是國防預算多少，而是國會要不要用法律限制川普對伊朗的戰爭；法案裡的台灣條文，也一起停在半路。美東時間 12 月 20 日清晨，參院程序表決 56 比 42，差 4 票沒到 60 票門檻；這項 1.15 兆美元的法案本月在眾院也敗了 3 次。多數民主黨人要限制對伊朗攻勢行動的經費，川普說這種限制他可能否決；1 月 3 日民主黨接掌國會，主導權換手。大局：戰爭與安全：國會想收回開戰的決定權，對總統的制衡往上推。民主與治理：國防法案成了戰爭權力的談判籌碼。" data-rt="5">
+    <div class="d">2026.12.21（週一）</div>
+    <ol>
+      <li><span>拆解</span>美國防授權法案參院 56 比 42 卡關，1961 年以來可能首度沒過，爭點在伊朗戰爭</li>
+      <li><span>中東</span>真主黨在貝魯特辦最大規模反政府集會，散場後槍擊 1 死 23 傷</li>
+      <li><span>非洲</span>蘇丹這一週：政府軍空襲尼亞拉，人權團體說難民營遭炸 13 死</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/world-2026-12-20.html">
+    <div class="d">2026.12.20（週日）</div>
+    <ol>
+      <li><span>拆解</span>據紐時報導，美國情報評估俄國軍情局是塞爾維亞炸藥廠爆炸主使；塞國未證實，俄方說是打「恐俄牌」</li>
+      <li><span>聯合國</span>安理會第 11 次投票仍選不出秘書長，21 日討論看守人選</li>
+      <li><span>東亞</span>李在明到川普佛州俱樂部會談約 2 小時，美方強調貿易逆差與駐韓美軍費用</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/world-2026-12-19.html">
+    <div class="d">2026.12.19（週六）</div>
+    <ol>
+      <li><span>拆解</span>日本通過新版安保三文件：5 年防衛費 66.3 兆日圓、首度寫中國在台灣周邊實戰化演習</li>
+      <li><span>中東</span>聯合國安理會通過決議，黎巴嫩維和部隊年底後分階段撤離</li>
+      <li><span>美洲</span>據 CNN 報導，美國高層正規劃可能對古巴採取的軍事行動</li>
+    </ol>
+    <div class="more">閱讀完整報導 →</div>
+  </a>
+  <a class="card" href="reports/world-2026-12-18.html">
     <div class="d">2026.12.18（週五）</div>
     <ol>
       <li><span>拆解</span>菲律賓參議院 15 比 4 定罪副總統薩拉．杜特蒂，解職並終身不得擔任公職</li>
@@ -1620,8 +1765,9 @@ document.addEventListener('DOMContentLoaded', () => {
       article(dp).then(({tldr, rt}) => { if (rt) rtx(f.querySelector('.rt'), rt); if (tldr) { const p = f.querySelector('p'); p.textContent = tldr; p.hidden = false; } });
     }
     const spec = [[w, 'life', '生活'], [w, 'tech', '科技'], [w, 'society', '社會'], [m, 'mind', '身心']];
-    document.getElementById('rows').innerHTML = spec.map(([doc, f, label]) => { const c = first(doc, f); if (!c || old(c.date)) return '';
-      return `<li><a href="${esc(c.href)}"><span class="k2">${label}</span><b class="u">${esc(head(c))}</b><span class="meta">${md(c.date)}${tick(c)}</span></a></li>`; }).join('');
+    document.getElementById('rows').innerHTML = spec.map(([doc, f, label]) => [first(doc, f), label]).filter(([c]) => c && !old(c.date))
+      .sort((x, y) => String(y[0].date).localeCompare(String(x[0].date)))
+      .map(([c, label]) => `<li><a href="${esc(c.href)}"><span class="k2">${label}</span><b class="u">${esc(head(c))}</b><span class="meta">${md(c.date)}${tick(c)}</span></a></li>`).join('');
     if (!document.getElementById('feat').hidden || document.getElementById('rows').children.length) document.getElementById('deep-sec').hidden = false;
   });
 
@@ -1630,7 +1776,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 冷知識：電腦版放滿這週 5 則（跟左邊「閱讀更多」差不多高，12/12 站長選甲）；手機只顯示前 3 則
   fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     const w = d.weeks && d.weeks[0]; if (!w || old(w.date.replace(/-/g, '.'))) return;
-    document.getElementById('fq-home').innerHTML = w.items.slice(0, 5).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('');
+    document.getElementById('fq-home').innerHTML = w.items.slice(0, 5).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b></a></li>`).join('');
   }).catch(() => {});
   // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本本
   if (window.BB) {
@@ -1666,5 +1812,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1218-1644</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1221-2218</div></body>
 </html>

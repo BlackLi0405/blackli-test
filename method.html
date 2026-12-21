@@ -17,9 +17,9 @@
 .ab a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
 /* 12/21 冰山：整頁是海，水面上只露出冰山尖，標題在水面下；電腦版冰山兩側沿著內容外面往下，到「立場・利益」下面收成冰山底。這頁固定深色 */
 .sea{position:relative;isolation:isolate;--wy:38svh;
-  --bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel2:#2A4335;--line:#36513F;--ink:#F2EFE6;--ink2:#D5DCD3;--mute:#A9B6AC;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);--board:#13241C;--blue:#8DB6F0;
+  --bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel2:#2A4335;--line:#36513F;--ink:#F2EFE6;--ink2:#DDE4DC;--mute:#B7C4BB;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);--board:#13241C;--blue:#8DB6F0;
   color:var(--ink);color-scheme:dark;
-  background:linear-gradient(180deg,#22392E 0,#1E3329 var(--wy),#1A2C23 var(--wy),#15251D 45%,#0F1B15 100%)}
+  background:linear-gradient(180deg,#22382E 0,#22382E var(--wy),#2A4A42 var(--wy),#1F3A31 38%,#1A2C23 58%,#12201A 80%,#0B1510 100%)}
 .sea>main,.sea>.lv{position:relative;z-index:1}
 .hub .sea>main{padding-bottom:clamp(260px,32vw,440px)!important}
 .sea~.sf{margin-top:0!important}
@@ -29,9 +29,8 @@ section.lv{position:relative;height:calc(100svh - 110px);min-height:520px;max-he
 @media (min-width:900px){section.lv{height:calc(100svh - 65px)}}
 .lv .lv-w{position:absolute;left:0;right:0;top:calc(var(--wy) + (100% - var(--wy)) * .5);text-align:center}
 @media (min-width:1100px){.lv .lv-w{top:calc(var(--wy) + clamp(56px,10svh,110px))}}
-section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:900;margin:0 auto;color:#F2EFE6!important;letter-spacing:.04em}
-.ice .dw{transition:stroke-dashoffset .25s linear}
-@media (prefers-reduced-motion:reduce){.ice .dw{transition:none}}
+section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:900;margin:0 auto;color:#F2EFE6!important;letter-spacing:.04em;text-shadow:0 2px 18px rgba(8,20,15,.45)}
+
 .pk-say{font-size:18px;line-height:1.75;margin:0 0 16px}
 .pk-say b{background:linear-gradient(transparent 60%,rgba(244,211,94,.55) 60%);padding:0 2px}
 .pk-get{font-size:17px;font-weight:700;line-height:1.7;margin:0 0 10px}
@@ -225,53 +224,37 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 <section class="rw fl" id="fl"><div><h2 class="fl-h"><span class="c-fact">事實</span><span class="fl-dot">・</span><span class="c-view">觀點</span><span class="fl-dot">・</span><span class="c-stance">立場</span><span class="fl-dot">・</span><span class="c-gain">利益</span></h2><ol class="fl-strata"><li class="c-fact fl-io" style="--i:0"><b class="fl-w">事實</b><p class="fl-d">發生過、可以查證的事。不管誰來說，內容都一樣，能爭的只有它重不重要。</p></li><li class="c-view fl-io" style="--i:1"><b class="fl-w">觀點</b><p class="fl-d">對事實的解讀和判斷。同一個事實可以有好幾種觀點，觀點沒有對錯，只有理由站不站得住。</p></li><li class="c-stance fl-io" style="--i:2"><b class="fl-w">立場</b><p class="fl-d">說話的人希望事情往哪個方向走。立場會決定他挑哪些事實來講、略過哪些不講。</p></li><li class="c-gain fl-io" style="--i:3"><b class="fl-w">利益</b><p class="fl-d">事情往那個方向走，誰得到、誰失去。立場常常是從利益來的，但嘴上說的立場，不一定就是他真正的利益。</p></li></ol><p class="fl-get">→ 我把這四層分開寫，你看完不只知道發生了什麼，也知道每個人為什麼這樣說。</p></div></section>
 </div></main></div>
 <script>(function(){
+/* 冰山：水面上白色冰山尖，水下一整塊半透明的冰，從標題一路包住每一段，到「立場・利益」收尾；只畫一次，沒有動畫 */
 var sea=document.getElementById("sea"),svg=sea&&sea.querySelector(".ice");if(!svg)return;
-var NS="http://www.w3.org/2000/svg",rm=matchMedia("(prefers-reduced-motion: reduce)").matches,walls=[],raf=0;
-function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
-function jit(i){var x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)-.5}
-function path(pts){return "M"+pts.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join(" L")}
+function r(i){var x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x)-.5}
+function P(a){return "M"+a.map(function(q){return q[0].toFixed(0)+" "+q[1].toFixed(0)}).join(" L")+"Z"}
 function draw(){
- var W=sea.clientWidth,H=sea.scrollHeight,hero=document.getElementById("top-view"),hh=hero.offsetHeight;
- var wy=Math.round(hh*.38);sea.style.setProperty("--wy",wy+"px");
- var col=sea.querySelector("main .w"),cw=col?col.getBoundingClientRect().width:W,side=(W-cw)/2;
- var last=document.getElementById("fl"),sr=sea.getBoundingClientRect(),lb=last?last.getBoundingClientRect().bottom-sr.top:H-300;
- lb=Math.min(lb,H-60);
- svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML="";walls=[];
- var cx=W/2,s=Math.min(1.25,Math.max(.8,W/700)),wide=side>=110;
- var df=el("defs",{});var f=el("filter",{id:"ice-ch",x:"-5%",y:"-20%",width:"110%",height:"140%"},df);
- el("feTurbulence",{type:"fractalNoise",baseFrequency:".85",numOctaves:"2",seed:"7"},f);el("feDisplacementMap",{in:"SourceGraphic",scale:"3"},f);
- var g=el("linearGradient",{id:"ice-d",gradientUnits:"userSpaceOnUse",x1:0,y1:wy,x2:0,y2:lb+260},df);
- el("stop",{offset:0,"stop-color":"#F2EFE6","stop-opacity":".7"},g);el("stop",{offset:.5,"stop-color":"#F2EFE6","stop-opacity":".32"},g);el("stop",{offset:1,"stop-color":"#F2EFE6","stop-opacity":".2"},g);
- var top=el("g",{filter:"url(#ice-ch)",fill:"none","stroke-linecap":"round","stroke-linejoin":"round"});
- var wl=[];for(var x=0;x<=W+40;x+=40)wl.push([x,wy+Math.sin(x/90)*2.2+jit(x)*1.5]);
- el("path",{d:path(wl),stroke:"#F2EFE6","stroke-opacity":".75","stroke-width":"2.2"},top);
- var L=cx-70*s,R=cx+76*s,ap=[cx-12*s,wy-118*s];
- el("path",{d:path([[L,wy],[cx-46*s,wy-56*s],[cx-26*s,wy-66*s],ap,[cx+14*s,wy-80*s],[cx+36*s,wy-72*s],[R,wy]]),stroke:"#F2EFE6","stroke-width":"2.8",fill:"#F2EFE6","fill-opacity":".07"},top);
- el("path",{d:"M"+ap[0]+" "+ap[1]+" L"+(cx-2*s)+" "+(wy-46*s)+" L"+(cx+36*s)+" "+(wy-72*s)+" M"+(cx-2*s)+" "+(wy-46*s)+" L"+(cx-22*s)+" "+wy,stroke:"#F2EFE6","stroke-opacity":".45","stroke-width":"1.5"},top);
- /* 水下：從冰山尖往兩邊張開 */
- var deep=el("g",{fill:"none",stroke:"url(#ice-d)","stroke-linecap":"round","stroke-linejoin":"round"});
- var xl=wide?side-60:14,xr=W-xl,flareY=wide?wy+Math.min(hh*.55,420):wy+(hh-wy)*.42;
- function wall(x0,xw,dir){var pts=[[x0,wy]],n=6,i;
-  for(i=1;i<=n;i++){var t=i/n,e=1-Math.pow(1-t,2);pts.push([x0+(xw-x0)*e+jit(i*dir)*10,wy+(flareY-wy)*t])}
-  var y=flareY,k=0;while(y<lb-80){y+=140+jit(k*dir+3)*60;k++;pts.push([xw+jit(k*dir+9)*(wide?22:6),Math.min(y,lb-80)])}
-  var by=Math.min(lb+Math.max(220,Math.min(380,W*.28)),H-20);pts.push([xw,lb-10]);pts.push([xw+(cx-xw)*.4+jit(dir*7)*12,lb+(by-lb)*.62]);pts.push([cx,by]);return pts}
- var lp=wall(L,xl,-1),rp=wall(R,xr,1);
- if(wide){[lp,rp].forEach(function(p){var e=el("path",{d:path(p),"stroke-width":"2.4",pathLength:"1"},deep);walls.push(e)});}
- else{/* 手機：只畫開頭張開的一段和最底收起來的一段 */
-  [lp,rp].forEach(function(p){var a=[],b=[];p.forEach(function(q){if(q[1]<=flareY+20)a.push(q);if(q[1]>=lb-10)b.push(q)});
-   var e1=el("path",{d:path(a),"stroke-width":"2.2",pathLength:"1"},deep);walls.push(e1);
-   var gb=el("linearGradient",{id:"ice-b"+p[0][0].toFixed(0),gradientUnits:"userSpaceOnUse",x1:0,y1:lb-10,x2:0,y2:lb+120},df);
-   el("stop",{offset:0,"stop-color":"#F2EFE6","stop-opacity":"0"},gb);el("stop",{offset:1,"stop-color":"#F2EFE6","stop-opacity":".35"},gb);
-   var e2=el("path",{d:path(b),"stroke-width":"2",stroke:"url(#ice-b"+p[0][0].toFixed(0)+")",pathLength:"1"},deep);walls.push(e2)});}
- walls.forEach(function(e){e.classList.add("dw");e.style.strokeDasharray="1 1"});
- prog();}
-function prog(){raf=0;var r=sea.getBoundingClientRect(),vh=innerHeight;
- walls.forEach(function(e){if(rm){e.style.strokeDashoffset=0;return}
-  var b=e.getBBox(),y0=r.top+b.y,frac=(vh*.85-y0)/Math.max(1,b.height);frac=Math.max(0,Math.min(1,frac));
-  e.style.strokeDashoffset=(1-frac).toFixed(3)});}
-var t;function re(){clearTimeout(t);t=setTimeout(draw,120)}
-addEventListener("resize",re);addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(prog)},{passive:true});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);addEventListener("load",draw);draw();
+ var W=sea.clientWidth,H=sea.scrollHeight,hero=document.getElementById("top-view"),hh=hero.offsetHeight,wy=Math.round(hh*.42),cx=W/2;
+ sea.style.setProperty("--wy",wy+"px");
+ var last=document.getElementById("fl"),sr=sea.getBoundingClientRect(),lr=last?last.getBoundingClientRect():null;
+ var lb=lr?lr.top-sr.top+lr.height*.72:H-300;
+ var ht=Math.min(W*.34,150),wide=Math.min(W*.5+40,560),pk=wy-Math.min(110,W*.24);
+ var tL=cx-ht*1.05,tR=cx+ht*.95;
+ var tip=[[tL,wy],[cx-ht*.7,wy-28],[cx-ht*.45,wy-40],[cx-ht*.2,pk+16],[cx+ht*.05,pk],[cx+ht*.3,pk+14],[cx+ht*.55,wy-52],[cx+ht*.75,wy-30],[tR,wy]];
+ var L=[],R=[],n=16,i;for(i=0;i<=n;i++){var t=i/n,y=wy+(lb-wy)*t,w=t<.12?ht+(wide-ht)*(t/.12):wide*(1-Math.pow((t-.12)/.88,2.2)*.92);
+  L.push([cx-w+40*t+r(i)*24,y]);R.push([cx+w+60*t+r(i+40)*24,y])}
+ var sub=[[tR,wy]].concat(R,[[cx+50,lb+60]],L.slice().reverse(),[[tL,wy]]);
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ svg.innerHTML='<defs><linearGradient id="ice-b" gradientUnits="userSpaceOnUse" x1="0" y1="'+wy+'" x2="0" y2="'+(lb+60)+'"><stop offset="0" stop-color="#9FD8CA" stop-opacity=".30"/><stop offset=".25" stop-color="#8CC4C0" stop-opacity=".18"/><stop offset=".7" stop-color="#8FB7EA" stop-opacity=".10"/><stop offset="1" stop-color="#8FB7EA" stop-opacity=".02"/></linearGradient>'+
+ '<linearGradient id="ice-t" gradientUnits="userSpaceOnUse" x1="0" y1="'+pk+'" x2="0" y2="'+wy+'"><stop offset="0" stop-color="#F2EFE6"/><stop offset="1" stop-color="#CFE6E0"/></linearGradient>'+
+ '<linearGradient id="ice-r" gradientUnits="userSpaceOnUse" x1="0" y1="'+wy+'" x2="0" y2="'+(wy+700)+'"><stop offset="0" stop-color="#F2EFE6" stop-opacity=".09"/><stop offset="1" stop-color="#F2EFE6" stop-opacity="0"/></linearGradient></defs>'+
+ '<path d="M'+W*.12+' '+wy+' L'+W*.2+' '+wy+' L'+W*.05+' '+(wy+700)+' L'+(-W*.08)+' '+(wy+700)+'Z M'+W*.78+' '+wy+' L'+W*.82+' '+wy+' L'+W*.95+' '+(wy+650)+' L'+W*.86+' '+(wy+650)+'Z" fill="url(#ice-r)"/>'+
+ '<path d="'+P(sub)+'" fill="url(#ice-b)"/>'+
+ /* 光從左上照下來：左半邊亮一點、右半邊暗一點，冰才有厚度 */
+ '<path d="'+P([[tL,wy]].concat(L.slice(0,12),[[cx-wide*.15,L[11][1]],[cx-ht*.3,wy]]))+'" fill="#DCEFEA" fill-opacity=".07"/>'+
+ '<path d="'+P([[tR,wy]].concat(R.slice(0,14),[[cx+wide*.35,R[13][1]],[cx+ht*.4,wy+80]]))+'" fill="#0B1A14" fill-opacity=".16"/>'+
+ '<path d="M'+(cx-ht*.3)+' '+wy+' L'+(cx-wide*.15)+' '+(wy+(lb-wy)*.3)+' M'+(cx+ht*.4)+' '+(wy+80)+' L'+(cx+wide*.35)+' '+(wy+(lb-wy)*.45)+'" stroke="#CFE6E0" stroke-opacity=".12" stroke-width="1.5" fill="none"/>'+
+ '<path d="M'+tL+' '+wy+' L'+L[1][0].toFixed(0)+' '+L[1][1].toFixed(0)+' M'+tR+' '+wy+' L'+R[1][0].toFixed(0)+' '+R[1][1].toFixed(0)+'" stroke="#CFE6E0" stroke-opacity=".4" stroke-width="2" fill="none"/>'+
+ '<path d="'+P(tip)+'" fill="url(#ice-t)"/>'+
+ '<path d="M'+(cx+ht*.05)+' '+pk+' L'+(cx+ht*.12)+' '+(wy-30)+' L'+(cx+ht*.55)+' '+(wy-52)+' M'+(cx+ht*.12)+' '+(wy-30)+' L'+(cx-ht*.3)+' '+wy+'" stroke="#9DB8B0" stroke-width="1.6" fill="none"/>'+
+ '<path d="M0 '+wy+' L'+W+' '+wy+'" stroke="#F2EFE6" stroke-opacity=".5" stroke-width="1.4"/>';}
+var t,lw=0;function re(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(t);t=setTimeout(draw,120)}
+addEventListener("resize",re);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);addEventListener("load",draw);draw();lw=innerWidth;
 })();</script>
 <script>
 (() => { const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -284,5 +267,5 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);addEvent
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1221-2232</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1221-2248</div></body>
 </html>

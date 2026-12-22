@@ -63,7 +63,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 .v5 .v5-bd{width:calc(var(--u)*320);height:calc(var(--u)*80);margin:calc(var(--u)*-40) 0 0 calc(var(--u)*-160)!important}.v5 .v5-bd{transform-origin:50% 50%}.v5-bd img{width:100%!important;height:100%!important}
 .v5-bd span{position:absolute;top:50%;translate:0 -50%;white-space:nowrap;font-weight:900;line-height:1;color:var(--dk);font-size:calc(var(--u)*30)}.v5-ba span{right:44.3%}.v5-bb span{left:57.6%}.v5-bn span{left:0;right:0;text-align:center;font-size:calc(var(--u)*25)}
 .v5 .v5-ore{width:calc(var(--u)*88)!important;height:calc(var(--u)*88)!important}.v5 .v5-ch{width:calc(var(--u)*460)!important;height:calc(var(--u)*380)!important}
-.v5-gl{position:absolute;inset:0;background:radial-gradient(ellipse 60% 34% at 50% 74%,rgba(255,226,130,.34),transparent)}
+.v5-gl{position:absolute;inset:0 calc(50% - 50vw);background:radial-gradient(ellipse 48% 34% at 50% 74%,rgba(255,226,130,.34),transparent)}
 .ct_5{position:relative;width:calc(var(--u)*390);margin:0 auto;padding:calc(var(--u)*1130) calc(var(--u)*24) 40px}
 .sea:not(.js) .pn5{height:auto}.sea:not(.js) .ct_5 section{margin-bottom:56px}.sea:not(.js) .ct_5 li{margin-top:22px}
 .ct_5 section{border:0;padding:0;margin:0;background:none}.ct_5 p{font-size:calc(var(--u)*17);line-height:1.72;color:inherit}.ct_5 .g,.ct_5 b{font-weight:900;color:inherit}.ct_5 a{color:inherit;font-weight:900;text-underline-offset:4px;text-decoration-color:currentColor}.ex b{display:block}
@@ -184,7 +184,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
     const d5 = ph(p, .85, .945), w5 = sb.offsetWidth, ss = wide ? Math.min(1.05, (h - 262) / 640) : 1, X0 = wide ? 570 - 530 * ss : 0, Y0 = wide ? h - 176 - 640 * ss : h - 560, row = ph(t, 10.2, 10.4) * 80 + ph(t, 10.6, 10.8) * 75,
       sx = mix(wide ? mix(mix(1150, 1130, e1), mix(1060, 960, e3), e2) : 366, wide ? Math.min(1215, X0 + 1060 * ss + 70) : 346, n1) * u, sy = mix(Math.max(w * u + 6, mix(-w5, H * .5 - w5 / 3, d5)), wide ? (Y0 + (425 + row) * ss) * u : (Y0 + 118) * u, n1);
     sb.style.opacity = d5 > 0 ? 1 - ph(t, 11.65, 11.95) : 0; one('.sb5 .beam').style.transform = wide ? '' : `rotate(${-46 * n1}deg)`; sb.style.transform = `translate(${sx - w5 / 2}px,${sy}px)`;
-    const op5 = ph(t, 5.15, 5.5) * (1 - ph(t, 8.15, 8.4)), ox = pn.clientWidth / 2 + (wide ? -95 : -20 * (1 - e1)) * u, el = `${(wide ? mix(620, 440, (e1 + e2 + e3) / 3) : 300) * u}px ${Math.min((wide ? 296 : 238) * u, H * .42, wide ? 1e4 : H * .5 - 158 * u)}px at ${ox}px ${H * (.5 - (wide ? .06 : .03) * e3)}px`;
+    const op5 = ph(t, 5.15, 5.5) * (1 - ph(t, 8.15, 8.4)), ox = pn.clientWidth / 2 + (wide ? -95 : -20 * (1 - e1)) * u, el = `${(wide ? mix(620, 440, (e1 + e2 + e3) / 3) : 300) * u}px ${Math.min((wide ? 296 : 238) * u, H * .42, H * .5 - (wide ? 120 : 158) * u)}px at ${ox}px ${H * (.5 - (wide ? .06 : .03) * e3)}px`;
     const mk = op5 > 0 ? `radial-gradient(${el},rgba(0,0,0,${(1 - op5).toFixed(3)}) 82%,rgba(0,0,0,${(1 - op5 * .45).toFixed(3)}) 92%,#000 100%)` : 'none'; dim.style.webkitMaskImage = mk; dim.style.maskImage = mk;
     glow.style.opacity = op5; glow.style.background = `radial-gradient(${el},rgba(246,250,240,.42) 80%,rgba(246,250,240,.16) 92%,transparent 100%)`;
     const vis = (e, o, d = 0) => { e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden'; e.style.transform = d ? `translateY(${(1 - o) * d}px)` : ''; };
@@ -210,5 +210,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-0119</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-0120</div></body>
 </html>

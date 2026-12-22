@@ -50,6 +50,8 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 .map .t5{position:absolute;left:calc(var(--u)*58);right:calc(var(--u)*8);top:calc(var(--u)*490);font-size:calc(var(--u)*20);font-weight:700;line-height:1.5;color:var(--dk)}
 .t5 b{display:block;font-size:calc(var(--u)*60);line-height:1.2;margin-left:calc(var(--u)*-3)}
 .map .k2{top:calc(var(--u)*660)}.map .k3{top:calc(var(--u)*960);left:calc(var(--u)*24);font-size:calc(var(--u)*34);font-weight:900;line-height:1.28;color:#F2EFE6}
+.sea:not(.js) .k1{top:calc(var(--u)*468)}.sea:not(.js) .k2{top:calc(var(--u)*596);left:calc(var(--u)*78);right:0}
+@media (max-width:999px){.js .map .k3{left:0;right:0;text-align:center;color:var(--dk)}}
 .js .open{height:560svh}.js .pn5{position:sticky;top:0;height:100svh}.js .t5{opacity:0;will-change:opacity,transform}
 .rest{position:relative;display:flow-root;overflow:clip}.rest .scene{margin-top:calc(var(--u)*-1180)}
 /* 冰縫裡的潛水艇和它的光 */
@@ -122,6 +124,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 .pn5{--wl:calc(var(--u)*430);height:calc(var(--u)*1730)}.bw{transform:translate(calc(var(--u)*351),calc(var(--u)*-1.3)) scale(2.27)}
 .sheet{width:calc(var(--u)*800)!important;height:calc(var(--u)*164.1)!important;left:calc(var(--u)*240)}
 .map .t5{left:calc(var(--u)*432);right:0;top:calc(var(--u)*660);font-size:calc(var(--u)*28)}.t5 b{font-size:calc(var(--u)*84)}.map .k2{top:calc(var(--u)*900)}.map .k3{left:calc(var(--u)*96);top:calc(var(--u)*1500);font-size:calc(var(--u)*46)}
+.sea .map .t5{right:auto;width:max-content}.sea:not(.js) .k1{top:calc(var(--u)*640)}.sea:not(.js) .k2{top:calc(var(--u)*850);left:calc(var(--u)*490)}
 .rest .scene{margin-top:calc(var(--u)*-1300)}
 .map .bigf .h{font-size:calc(var(--u)*34)}.map .bigf p{font-size:calc(var(--u)*19)}
 .lt{left:calc(var(--u)*var(--A));top:calc(var(--u)*var(--B));width:calc(var(--u)*var(--W));height:calc(var(--u)*var(--H))}
@@ -200,7 +203,7 @@ ol>.sp{display:grid;grid-template-columns:calc(var(--u)*230) 1fr;column-gap:calc
     const sw = wide ? 800 : 390, k = sw / 390, inn = ph(p, .34, .42); sheet.style.transform = `translate(${(1 - inn) * (wide ? 1100 : 420) * u}px,${(w - 40 * k) * u}px)`; sheet.style.opacity = inn > 0 ? 1 : 0;
     const gap = ph(p, .47, .56), mm = [ph(p, .52, .63), ph(p, .56, .67), ph(p, .5, .61)]; pc.forEach((g, i) => { const c = [55, 190, 332][i], d = (i - 1) * 7 * gap, s = 1 - .88 * mm[i]; g.setAttribute('transform', `translate(${c + d} ${266 + 5 * mm[i]}) rotate(${[-2.5, .8, 2.5][i] * gap}) scale(${s}) translate(${-c} -266)`); g.style.opacity = cl((1 - mm[i]) * 4); });
     const show = (e, o, y) => { e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden'; e.style.top = y * u + 'px'; e.style.transform = `translateY(${(1 - o) * 14}px)`; }, ty = w + (wide ? 160 : 185);
-    show(K[0], ph(p, .13, .19) * (1 - ph(p, .35, .39)), ty); show(K[1], ph(p, .42, .47) * (1 - ph(p, .64, .68)), ty); show(K[2], ph(p, .9, .95), wide ? 130 : 62);
+    show(K[0], ph(p, .13, .19) * (1 - ph(p, .35, .39)), ty); show(K[1], ph(p, .42, .47) * (1 - ph(p, .64, .68)), ty); show(K[2], ph(p, .9, .95), wide ? 130 : cw + 92 * cz); if (!wide) K[2].style.fontSize = 34 * cz * u + 'px'; else K[2].style.fontSize = '';
     const bi = ph(p, .8, .9); bt.forEach((g, i) => g.setAttribute('transform', `translate(${+g.dataset.d * (1 - bi) * (wide ? 760 : 260)} ${Math.sin(p * 90 + i * 2) * 1.2})`)); bms.style.opacity = ph(p, .89, .94); one('.bts').style.opacity = bi > 0 ? 1 : 0; };
   const run = () => { q = 0; intro(); const wide = innerWidth >= 1000, W = wide ? 1280 : 390, r = map.getBoundingClientRect(), u = r.width / W, vh = innerHeight, c = C[+wide];
     /* 潛水艇沿著冰縫走：高度跟著畫面，左右照冰縫的彎 */

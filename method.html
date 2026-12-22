@@ -83,6 +83,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 .tags li::before{content:"";position:absolute;right:calc(100% + 5px);top:50%;width:14px;border-top:2.5px solid}
 .fin{max-width:1060px;margin:0 auto!important;padding:30px 22px 110px!important;font-weight:800;background:#040C12}
 @media (min-width:1000px){
+.js .open{height:980svh}
 .sea{--u:calc(min(100vw,1420px)/1280)}
 .map{width:calc(var(--u)*1280);margin-left:calc(var(--u)*-640)}
 .p{left:calc(var(--u)*var(--A));top:calc(var(--u)*var(--B));width:calc(var(--u)*var(--W))}
@@ -160,7 +161,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   const melt = (e, i, m) => { e.style.setProperty('--c', 'polygon(' + P0[i].map(([x, y]) => { const a = Math.atan2(y - 50, x - 50), t = m * .9; return mix(x, 50 + 50 * Math.cos(a), t).toFixed(1) + '% ' + mix(y, 50 + 50 * Math.sin(a), t).toFixed(1) + '%'; }).join() + ')');
     e.style.setProperty('--s', (1 - .86 * m).toFixed(3)); e.style.setProperty('--o', cl((1 - m) * 4).toFixed(2)); e.style.setProperty('--ro2', (Math.sin(Math.PI * m) * .75).toFixed(2)); e.style.setProperty('--rs', (.5 + m * .9).toFixed(2)); e.style.visibility = m >= 1 ? 'hidden' : ''; };
   let lastP = -1, lastW = 0;
-  const intro = () => { const H = pn.clientHeight, wide = innerWidth >= 1000, u = s1.offsetWidth / (wide ? 1280 : 390), r = op.getBoundingClientRect(); let t = Math.max(0, Math.min(17.6, -r.top / H));
+  const intro = () => { const H = pn.clientHeight, wide = innerWidth >= 1000, u = s1.offsetWidth / (wide ? 1280 : 390), r = op.getBoundingClientRect(); let t = Math.max(0, Math.min(17.6, -r.top / H / (wide ? .5 : 1)));
     if (rm) t = [[16.9, 17.4], [16.3, 16.6], [15.7, 16], [14.6, 15.4], [12, 13.9], [8.6, 11.5], [7.6, 8], [6.85, 7.3], [6.1, 6.5], [4.4, 5.8], [2.9, 4.05], [1.7, 2.43], [.5, 1.35], [0, 0]].find(k => t >= k[0])[1];
     const p = Math.min(t / 5.4, .945);
     if (Math.abs(t - lastP) < .0008 && lastW === innerWidth + H) return; lastP = t; lastW = innerWidth + H;
@@ -210,5 +211,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-0120</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-0124</div></body>
 </html>

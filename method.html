@@ -6,188 +6,131 @@
 <title>跟我一起看事情｜BlackLi Board</title>
 <meta name="description" content="我怎麼挑新聞、怎麼查證、怎麼寫，寫錯了怎麼改。跟我一起看事情。">
 <style>
-.ab{max-width:860px}
-.ab .rw{display:grid;grid-template-columns:8em 1fr;gap:8px 24px;border-top:1px solid var(--line);padding:26px 0 18px;scroll-margin-top:70px}
-@container (max-width:640px){.ab .rw{grid-template-columns:minmax(0,1fr);padding-top:22px}}
-.ab h2{font-size:17px;font-weight:700;color:var(--accent);margin:3px 0 0;line-height:1.5}
-.ab p,.ab li{font-size:17px;line-height:1.85;color:var(--ink2)}
-.ab p{margin:0 0 14px}
-.ab b{color:var(--ink)}
-@container (max-width:640px){.anat li{grid-template-columns:minmax(0,1fr)}}
-.ab a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
-/* 12/22 潛下去：整頁是同一座冰山。水面上十四塊浮冰，「規模」刻在大冰山上；每一段是冰的一層，愈深愈暗，潛水艇的燈照到哪一段，那段冰才亮；到根部關燈，退遠看到整座。這頁固定深色 */
-.sea{position:relative;isolation:isolate;overflow-x:clip;--dk:#0A2A36;--lt:#E6F1F0;
-  --bg:#10262E;--paper:#16343A;--panel:#16343A;--panel2:#1C3F45;--line:rgba(200,230,230,.16);--ink:#F2F6F4;--ink2:#D3E1DF;--mute:#A3BAB8;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);--board:#13241C;--blue:#8DB6F0;
-  color:var(--ink);color-scheme:dark;background:linear-gradient(#2C6C70 0,#205660 18%,#123A48 36%,#0A2230 55%,#06141D 75%,#050D14 100%)}
+/* 12/22 重新設計：整頁是一張冰山剖面圖。位置都照圖上的座標放（--a --b 手機，--A --B 電腦），--u 是圖的一格。這頁固定深色 */
+.sea{--u:calc(min(100vw,540px)/390);--dk:#08303D;--lt:#EAF4F3;position:relative;isolation:isolate;overflow-x:clip;color:var(--lt);color-scheme:dark;
+  --bg:#10262E;--paper:#16343A;--panel:#16343A;--panel2:#1C3F45;--line:rgba(200,230,230,.16);--ink:#F2F6F4;--ink2:#D3E1DF;--mute:#A3BAB8;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);--board:#13241C;--blue:#8DB6F0;background:#040C12}
 html:has(#sea){background:#050D14}
 html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel2:#2A4335;--line:#36513F;--ink:#F2EFE6;--ink2:#D5DCD3;--mute:#A9B6AC;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl-ink:#F4D35E;--glass:rgba(26,44,35,.94);color-scheme:dark}
 .sea~.sf{background:#050D14!important;border-top-color:rgba(200,230,230,.10)!important;margin-top:0!important}
-.hub .sea>main{padding:0 0 clamp(90px,12vw,150px)!important}
-.sea h1,.sea h2,.sea h3,.dv p,.dv ol,.dv ul,.dv li,.dv figure{margin:0;padding:0;list-style:none}
-.dv-in{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 18px}
-/* 水面：剖面圖，水面就是一條線；浮冰擠在線上，一半露出來一半在水裡 */
-.top{--wl:292px;--tw:300px;position:relative;height:392px;background:linear-gradient(#192A23,#2E4A3D var(--wl),#3E8E90 var(--wl),rgba(44,108,112,0))}
-.top::after{content:"";position:absolute;left:0;right:0;top:calc(var(--wl) - 1px);height:3px;background:rgba(232,247,244,.85);z-index:1}
-.top .dv-in{padding-top:44px;text-align:center}
-.sea h1.top-m{font-size:clamp(36px,9.4vw,64px);font-weight:900;color:#F2EFE6;letter-spacing:.04em;line-height:1.25}
-.tip{position:absolute;left:50%;top:var(--wl);width:var(--tw);height:auto;translate:-50% -99%;z-index:1}
-.flo{position:absolute;inset:0;margin:0!important;padding:0!important;list-style:none;z-index:2}
-.flo li{position:absolute;left:var(--x);top:calc(var(--wl) + var(--y));translate:-50% -50%;rotate:var(--ro);margin:0;padding:0;line-height:1.3}
-.flo li::before{content:""}
-.flo .t{display:block;position:relative;padding:.42em .85em .5em;font-size:var(--fs,14px);font-weight:800;color:var(--dk);white-space:nowrap;z-index:1;background:#D9E9EA url(assets/ice-1.webp) 30% 40%/520px auto;clip-path:var(--c)}
-.flo li:not(.k)::before{position:absolute;inset:0;translate:0 7px;background:linear-gradient(#5FA9B4,#256A77);clip-path:var(--c)}
-.flo li{--c:polygon(4% 22%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%)}
-.flo li:nth-child(3n){--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%)}
-.flo li:nth-child(3n+1){--c:polygon(7% 8%,31% 0,57% 8%,83% 0,98% 28%,100% 72%,82% 100%,55% 92%,27% 100%,5% 88%,0 45%)}
-.flo li.k{left:max(18px,calc(50% - 362px));top:calc(100% + 118px);translate:none}
-.flo li.k .t{background:none;clip-path:none;padding:0;font-size:54px;font-weight:900;line-height:1.1;letter-spacing:.06em;text-shadow:0 2px 0 rgba(255,255,255,.85),0 -1px 0 rgba(6,40,54,.5)}
-@media (min-width:800px){.top{--wl:400px;--tw:430px;height:500px}.flo .t{font-size:18px}.flo li.k .t{font-size:84px}.flo li.k{top:calc(100% + 146px)}.top .dv-in{padding-top:64px}}
-@media (min-width:1220px){.flo li:not(.k){left:calc(50% + var(--X));top:calc(var(--wl) + var(--Y))}}
-/* 冰的一層 */
-.dive{position:relative}
-.dv{position:relative;margin-top:-22px;color:var(--lt)}
-.dv1{margin-top:0;color:var(--dk)}
-.dv-ice{position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;width:min(1140px,calc(100% + 10px));z-index:0}
-.dv-ice,.dv-ice .gl{background:center top/cover no-repeat}
-.dv1 .dv-ice{background-image:url(assets/ice-1.webp)}
-.dv2 .dv-ice,.dv2 .gl{background-image:url(assets/ice-2.webp)}
-.dv3 .dv-ice,.dv3 .gl,.dv4 .dv-ice,.dv4 .gl{background-image:url(assets/ice-3.webp)}
-.dv4 .dv-ice,.dv4 .gl{background-position:center bottom}
-.dv-ice::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,24,34,var(--a)),rgba(4,18,28,var(--b)))}
-.dv1 .dv-ice::before{background:linear-gradient(rgba(18,86,96,.62),rgba(18,86,96,.42) 70px,transparent 124px,transparent calc(100% - 150px),rgba(5,24,34,.55))}
-.dv2{--a:.62;--b:.78}.dv3{--a:.8;--b:.85}.dv4{--a:.86;--b:.95}
-.dv1 .dv-ice{clip-path:polygon(0.6% 0px,30% 0px,60% 0px,99.2% 0px,98.41% 8.0%,98.34% 18.5%,98.13% 29.0%,97.77% 39.5%,99.64% 50.0%,98.5% 60.5%,99.66% 71.0%,98.94% 81.5%,98.11% 92.0%,100.0% calc(100% - 7px),91.2% calc(100% - 14px),89.4% calc(100% - 22px),65.0% calc(100% - 25px),61.2% calc(100% - 27px),59.3% calc(100% - 2px),51.0% calc(100% - 2px),49.9% calc(100% - 15px),37.9% calc(100% - 6px),29.3% calc(100% - 7px),17.6% calc(100% - 3px),16.7% calc(100% - 16px),15.9% calc(100% - 17px),15.8% calc(100% - 11px),10.5% calc(100% - 23px),6.6% calc(100% - 8px),0.0% calc(100% - 20px),2.15% 92.0%,1.82% 81.5%,0.08% 71.0%,0.86% 60.5%,0.39% 50.0%,2.4% 39.5%,0.35% 29.0%,0.59% 18.5%,0.86% 8.0%)}
-.dv2 .dv-ice{clip-path:polygon(0.0% 12px,6.6% 24px,10.5% 9px,15.8% 21px,15.9% 15px,16.7% 16px,17.6% 29px,29.3% 25px,37.9% 26px,49.9% 17px,51.0% 30px,59.3% 30px,61.2% 5px,65.0% 7px,89.4% 10px,91.2% 18px,100.0% 25px,99.85% 8.0%,97.91% 18.5%,98.47% 29.0%,99.62% 39.5%,98.8% 50.0%,99.81% 60.5%,98.53% 71.0%,99.44% 81.5%,99.91% 92.0%,100.0% calc(100% - 21px),86.9% calc(100% - 9px),86.4% calc(100% - 10px),83.8% calc(100% - 12px),77.8% calc(100% - 4px),65.9% calc(100% - 21px),58.4% calc(100% - 17px),47.0% calc(100% - 9px),43.6% calc(100% - 20px),36.5% calc(100% - 18px),29.5% calc(100% - 25px),25.6% calc(100% - 25px),22.6% calc(100% - 30px),17.6% calc(100% - 13px),15.8% calc(100% - 24px),11.6% calc(100% - 2px),0.0% calc(100% - 16px),0.28% 92.0%,1.33% 81.5%,1.53% 71.0%,0.78% 60.5%,1.54% 50.0%,0.84% 39.5%,0.31% 29.0%,0.76% 18.5%,0.95% 8.0%)}
-.dv3 .dv-ice{clip-path:polygon(0.0% 16px,11.6% 30px,15.8% 8px,17.6% 19px,22.6% 2px,25.6% 7px,29.5% 7px,36.5% 14px,43.6% 12px,47.0% 23px,58.4% 15px,65.9% 11px,77.8% 28px,83.8% 20px,86.4% 22px,86.9% 23px,100.0% 11px,97.81% 8.0%,99.72% 18.5%,99.79% 29.0%,98.65% 39.5%,97.69% 50.0%,97.82% 60.5%,98.32% 71.0%,99.84% 81.5%,98.06% 92.0%,100.0% calc(100% - 18px),95.7% calc(100% - 30px),81.8% calc(100% - 9px),81.2% calc(100% - 5px),67.6% calc(100% - 5px),58.1% calc(100% - 13px),46.3% calc(100% - 26px),33.2% calc(100% - 29px),32.4% calc(100% - 4px),19.9% calc(100% - 25px),18.7% calc(100% - 2px),12.2% calc(100% - 9px),9.0% calc(100% - 12px),7.1% calc(100% - 27px),6.3% calc(100% - 18px),5.6% calc(100% - 17px),0.0% calc(100% - 30px),1.64% 92.0%,0.35% 81.5%,1.12% 71.0%,0.12% 60.5%,1.92% 50.0%,1.72% 39.5%,1.93% 29.0%,1.82% 18.5%,0.64% 8.0%)}
-.dv4 .dv-ice{clip-path:polygon(0.0% 2px,5.6% 15px,6.3% 14px,7.1% 5px,9.0% 20px,12.2% 23px,18.7% 30px,19.9% 7px,32.4% 28px,33.2% 3px,46.3% 6px,58.1% 19px,67.6% 27px,81.2% 27px,81.8% 23px,95.7% 2px,100.0% 14px,98.1% 8.0%,99.4% 14.5%,99.67% 21.0%,99.06% 27.5%,98.81% 34.0%,99.31% 40.5%,98.55% 47.0%,98.55% 53.5%,99.42% 60.0%,97% calc(100% - 300px),92% calc(100% - 262px),94% calc(100% - 240px),84% calc(100% - 196px),80% calc(100% - 150px),72% calc(100% - 128px),69% calc(100% - 84px),60% calc(100% - 58px),56% calc(100% - 20px),51% calc(100% - 0px),46% calc(100% - 14px),42% calc(100% - 52px),33% calc(100% - 70px),29% calc(100% - 118px),21% calc(100% - 140px),17% calc(100% - 190px),9% calc(100% - 214px),7% calc(100% - 262px),2% calc(100% - 300px),1.49% 60.0%,0.86% 53.5%,1.76% 47.0%,0.7% 40.5%,1.92% 34.0%,1.0% 27.5%,1.33% 21.0%,1.62% 14.5%,1.24% 8.0%)}
-.dv1 .dv-ice{top:-100px;clip-path:polygon(calc(50% + 146px) 0,min(99%,calc(50% + 157px)) 35px,min(99%,calc(50% + 167px)) 67px,98.6% 108px,99.38% 20.0%,97.65% 30.3%,99.77% 40.6%,99.22% 50.9%,98.68% 61.1%,99.93% 71.4%,99.63% 81.7%,98.08% 92.0%,100.0% calc(100% - 7px),91.2% calc(100% - 14px),89.4% calc(100% - 22px),65.0% calc(100% - 25px),61.2% calc(100% - 27px),59.3% calc(100% - 2px),51.0% calc(100% - 2px),49.9% calc(100% - 15px),37.9% calc(100% - 6px),29.3% calc(100% - 7px),17.6% calc(100% - 3px),16.7% calc(100% - 16px),15.9% calc(100% - 17px),15.8% calc(100% - 11px),10.5% calc(100% - 23px),6.6% calc(100% - 8px),0.0% calc(100% - 20px),1.88% 92.0%,1.53% 81.7%,2.16% 71.4%,1.81% 61.1%,0.72% 50.9%,1.55% 40.6%,0.82% 30.3%,1.8% 20.0%,1.2% 96px,max(1%,calc(50% - 176px)) 58px,max(1%,calc(50% - 166px)) 26px,calc(50% - 146px) 0)}
-@media (min-width:800px){.dv1 .dv-ice{clip-path:polygon(calc(50% + 210px) 0,min(99%,calc(50% + 253px)) 43px,min(99%,calc(50% + 321px)) 61px,min(99%,calc(50% + 421px)) 83px,98.6% 140px,99.08% 20.0%,99.63% 30.3%,97.9% 40.6%,98.34% 50.9%,98.21% 61.1%,98.66% 71.4%,98.12% 81.7%,98.93% 92.0%,100.0% calc(100% - 7px),91.2% calc(100% - 14px),89.4% calc(100% - 22px),65.0% calc(100% - 25px),61.2% calc(100% - 27px),59.3% calc(100% - 2px),51.0% calc(100% - 2px),49.9% calc(100% - 15px),37.9% calc(100% - 6px),29.3% calc(100% - 7px),17.6% calc(100% - 3px),16.7% calc(100% - 16px),15.9% calc(100% - 17px),15.8% calc(100% - 11px),10.5% calc(100% - 23px),6.6% calc(100% - 8px),0.0% calc(100% - 20px),1.36% 92.0%,0.15% 81.7%,1.33% 71.4%,1.96% 61.1%,1.69% 50.9%,1.93% 40.6%,1.19% 30.3%,2.12% 20.0%,1.2% 128px,max(1%,calc(50% - 430px)) 74px,max(1%,calc(50% - 330px)) 52px,max(1%,calc(50% - 262px)) 34px,calc(50% - 210px) 0)}}
-
-.dv1 .dv-in{padding-top:208px;padding-bottom:150px}
-.dv2 .dv-in{padding-top:64px;padding-bottom:84px}
-.dv3 .dv-in{padding-top:74px;padding-bottom:88px}
-.dv4 .dv-in{padding-top:74px;padding-bottom:380px}
-.dv p{font-size:17px;line-height:1.85}
-.dv .dv-h+p{margin-top:8px}
-/* 刻在冰上的圖：左右是規模，往下是會持續多久 */
-.nv{position:absolute;left:18px;right:18px;top:28px}
-.nv p{margin-top:2px!important}
-.map{position:relative;height:430px;margin:0 0 34px!important;font-weight:800}
-.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.map .ax{fill:none;stroke:var(--dk);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.map .hi{fill:none;stroke:#fff;stroke-width:3;opacity:.8;vector-effect:non-scaling-stroke}
-.map .e{position:absolute;font-size:14px;line-height:1.3}
-.map .s0{left:36px;top:0}.map .s1{right:0;top:0}
-.map .t0{left:0;top:34px;width:1em}.map .t1{left:0;bottom:0;width:1em}
-.map .yl{position:absolute;left:0;top:50%;translate:0 -50%;writing-mode:vertical-rl;text-orientation:upright;font-size:15px;line-height:1.2;letter-spacing:.2em}
-.map .lg{position:absolute;right:0;bottom:-30px;font-size:13px;line-height:1.3}
-.map .in{position:absolute;left:40px;right:0;top:26px;bottom:0}
-.map .zone{position:absolute;left:46%;right:0;top:50%;bottom:0;background:rgba(246,205,60,.5);clip-path:polygon(1% 3%,28% 0,63% 2%,99% 0,100% 47%,98.6% 98%,60% 100%,22% 98%,0 100%,1.4% 52%)}
-.map .zone span{position:absolute;left:12px;top:9px;font-size:15px;font-weight:900}
-.map ul{position:absolute;inset:0}
-.map li{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);translate:-7px -50%;display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.3;white-space:nowrap}
-.map li::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:var(--dk);box-shadow:0 1.5px 0 rgba(255,255,255,.8)}
-.map li.lf{flex-direction:row-reverse;translate:calc(-100% + 7px) -50%}
-.map li.me{font-size:18px;font-weight:900}
-.map li.me::before{width:18px;height:18px}
-.map i{font-style:normal}
-.dv1 b{font-weight:900;color:inherit;box-shadow:inset 0 -.5em rgba(246,205,60,.75)}
-.dv1 .get{margin-top:14px}
-.get{font-weight:800}
-/* 燈照到的地方：同一塊冰，沒有黑暗蓋著 */
-.dv-ice .gl{position:absolute;inset:0;opacity:0;transition:opacity .55s;-webkit-mask:linear-gradient(transparent calc(var(--t) - 34px),#000 var(--t),#000 var(--u),transparent calc(var(--u) + 34px)),linear-gradient(90deg,transparent calc(var(--l) - var(--fe)),#000 var(--l),#000 var(--r),transparent calc(var(--r) + var(--fe)));-webkit-mask-composite:source-in;mask-composite:intersect}
-.dv-ice .gl::after{content:"";position:absolute;inset:0;background:rgba(255,240,186,.2)}
-.dv-ice .gl.on{opacity:1}
-.stop{transition:color .45s}
-.stop.lit{color:var(--dk)}
-.dv{--fe:40px}
-@media (min-width:1000px){.dv{--fe:130px}}
-.sub{position:absolute;left:0;top:0;width:66px;z-index:1;opacity:0;pointer-events:none;transform:translate(var(--sx),var(--sy));transition:transform .9s cubic-bezier(.4,.1,.2,1),opacity .4s}
+.hub .sea>main{padding:0!important}
+.sea h1,.sea h2,.sea h3,.sea p,.sea ul,.sea ol,.sea li{margin:0;padding:0;list-style:none}
+.scene{position:relative;height:calc(var(--u)*4660);overflow:hidden;background:linear-gradient(#172820,#2C483B calc(var(--u)*330),#3F9294 calc(var(--u)*330),#2A6E76 calc(var(--u)*700),#164653 calc(var(--u)*1500),#0B2834 calc(var(--u)*2500),#061822 calc(var(--u)*3600),#040C12)}
+.map{position:absolute;top:0;left:50%;width:calc(var(--u)*390);height:100%;margin-left:calc(var(--u)*-195)}
+.map::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--u)*4640);background:url(assets/berg-phone.webp) 0 0/100% 100% no-repeat}
+.wl{position:absolute;left:0;right:0;top:calc(var(--u)*329);height:3px;background:#E8F7F4}
+.dark{position:absolute;inset:0;background:linear-gradient(transparent calc(var(--u)*1370),rgba(3,20,30,.6) calc(var(--u)*1480),rgba(3,20,30,.68) calc(var(--u)*2200),rgba(3,17,26,.79) calc(var(--u)*3200),rgba(3,14,22,.82) calc(var(--u)*4250),rgba(4,12,18,.8) calc(var(--u)*4650))}
+.p{position:absolute;left:calc(var(--u)*var(--a));top:calc(var(--u)*var(--b));width:calc(var(--u)*var(--w))}
+.map p,.map .la,.far p{font-size:calc(var(--u)*17);line-height:1.72}
+.map .nk,.map .h.nk{color:var(--dk)}
+.map b{font-weight:900;color:inherit}
+.map .g{font-weight:800}
+.sea .h{font-size:calc(var(--u)*27);font-weight:900;line-height:1.3;color:inherit}
+.sea h1.ti{font-size:calc(var(--u)*54);font-weight:900;line-height:1.16;letter-spacing:.02em;color:#F2EFE6}
+/* 水面 */
+.fo{width:auto!important;translate:-50% -50%;rotate:var(--ro);line-height:1.25;z-index:2}
+.fo::before{content:"";position:absolute;inset:0;translate:0 calc(var(--u)*6);background:linear-gradient(#5FA9B4,#1F6272);clip-path:var(--c)}
+.fo span{position:relative;display:block;white-space:nowrap;padding:.42em .7em .48em;font-size:calc(var(--u)*var(--f));font-weight:900;color:var(--dk);background:linear-gradient(#FFFFFF,#D2E6E9);clip-path:var(--c)}
+/* 規模橫著寫滿，會持續多久直著往下：字本身就是尺 */
+.gm{display:flex;justify-content:space-between;font-size:calc(var(--u)*152);font-weight:900;line-height:1;color:var(--dk);z-index:1}
+.rule{height:calc(var(--u)*34);font-size:calc(var(--u)*16);font-weight:900;display:flex;justify-content:space-between;align-items:flex-end;line-height:1}
+.rule i{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*12);border-top:3px solid;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 10%)}
+.deep{writing-mode:vertical-rl;text-orientation:upright;font-size:calc(var(--u)*62)!important;font-weight:900;line-height:1!important;height:calc(var(--u)*470);display:flex;justify-content:space-between;letter-spacing:calc(var(--u)*33);white-space:nowrap}
+.dr{height:calc(var(--u)*466);font-size:calc(var(--u)*15);font-weight:900;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between}
+.dr span{width:1em;margin-left:calc(var(--u)*12)}
+.dr i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*9);border-left:3px solid;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 10%)}
+.rk{width:0;height:0}
+.rk i{position:absolute;left:calc(var(--u)*var(--r)*-1);top:calc(var(--u)*var(--r)*-1);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);rotate:var(--g);background:linear-gradient(140deg,#24566A,#0A2F3E 62%);clip-path:polygon(21% 9%,49% 0,78% 5%,95% 27%,100% 58%,83% 90%,57% 95%,30% 100%,6% 77%,0 41%)}
+.rk span{position:absolute;white-space:nowrap;font-weight:900;font-size:calc(var(--u)*16);line-height:1.3;color:var(--dk);translate:0 -50%;left:calc(var(--u)*(var(--r) + 7))}
+.rk.in span{left:0;translate:-50% -50%;text-align:center;color:#EAF4F3;font-size:calc(var(--u)*17)}
+.rk.me span{color:#F8DC6C;font-size:calc(var(--u)*23)}
+.rk.me i{filter:drop-shadow(0 0 0 #F4D35E);background:linear-gradient(140deg,#1D4B5E,#062531 62%)}
+.map .line{border-top:3px dashed;font-size:calc(var(--u)*17);font-weight:900;text-align:right;line-height:1}
+.map .line span{display:inline-block;background:#F4D35E;padding:.4em .6em .45em;clip-path:polygon(0 0,100% 0,97% 100%,3% 94%)}
+.map .lg{font-size:calc(var(--u)*14);font-weight:800;text-align:right}
+/* 冰縫裡的潛水艇和它的光 */
+.lt{position:absolute;left:calc(var(--u)*var(--a));top:calc(var(--u)*var(--b));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));opacity:0;transition:opacity .6s;-webkit-mask:radial-gradient(closest-side,#000 87%,rgba(0,0,0,.55) 94%,transparent);mask:radial-gradient(closest-side,#000 87%,rgba(0,0,0,.55) 94%,transparent)}
+.lt.on{opacity:1}
+.lt img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lt::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(255,244,205,.34),rgba(255,244,205,.2))}
+.sub{position:absolute;left:0;top:0;width:calc(var(--u)*46);opacity:0;transition:opacity .4s;pointer-events:none;will-change:transform}
 .sub.on{opacity:1}
-.sub svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .5s}
-.sub.fl svg{transform:scaleX(-1)}
-/* SIFT */
-.sift{margin-top:56px!important}
-.sift li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:0 18px;min-height:178px}
-.sift li+li{margin-top:76px}
-.sift .L{font-size:78px;line-height:.86;font-weight:900;text-align:center}
-.sift h3{font-size:21px;font-weight:900;line-height:1.4;color:inherit}
-.sift h3 small{font-size:14px;font-weight:700;margin-left:.6em}
-.sift p{margin-top:6px}
-/* 文章架構 */
-.toc{margin-top:18px!important}
-.toc li{display:grid;grid-template-columns:1.5em 1fr;align-items:baseline;font-size:20px;font-weight:900;line-height:1.5;padding:9px 0!important}
-.toc span.n{font-size:16px}
-.toc .v{color:#F4D35E}.toc .s{color:#A5C6F2}.toc .g{color:#F5BFCB}
-.lit .toc .v{color:#553A00}.lit .toc .s{color:#123A78}.lit .toc .g{color:#7E1539}
-/* 更正：錯的字裂開，水滲進去結成一條藍冰，對的數字凍在裡面 */
-.fix{margin-top:14px!important}
-.fix .when{font-size:16px}
-.fix .what{font-weight:800}
-.dv .crack{position:relative;height:104px;margin:6px -46px 16px;font-size:clamp(25px,7.2vw,38px);font-weight:900;line-height:104px;white-space:nowrap}
-.crack .vein{position:absolute;inset:6px 0;background:linear-gradient(100deg,#0D4A7C,#1C6FA8 30%,#0F5488 62%,#0B4272);clip-path:polygon(0 42%,2.6% 34%,5% 15%,17% 11%,29% 17%,43% 6%,57% 14%,69% 8%,80% 21%,87% 36%,93% 41%,100% 33%,100% 40%,94% 52%,88% 55%,81% 78%,70% 90%,56% 83%,44% 95%,30% 85%,18% 91%,6% 84%,3% 64%,0 56%)}
-.crack .new,.crack .old{position:absolute;left:46px;top:0}
-.crack .new{color:#F4FAFC}
-.crack .old{opacity:0}
-.js .crack .vein{transform:scaleY(0);transition:transform 1.1s cubic-bezier(.3,.7,.2,1) 1s}
-.js .crack .new{opacity:0;transition:opacity .7s 2s}
-.js .crack .old{opacity:1;transition:translate .5s cubic-bezier(.5,0,.6,1) .9s,opacity .5s 1.3s}
-.crack .o1{clip-path:polygon(0 0,100% 0,100% 47%,82% 54%,61% 45%,38% 56%,17% 46%,0 53%)}
-.crack .o2{clip-path:polygon(0 100%,100% 100%,100% 47%,82% 54%,61% 45%,38% 56%,17% 46%,0 53%)}
-.js .crack.go .vein{transform:none}.js .crack.go .new{opacity:1}
-.js .crack.go .o1{translate:-3px -20px;opacity:0}.js .crack.go .o2{translate:4px 20px;opacity:0}
-.dv a{color:inherit;font-weight:800;text-decoration-color:currentColor;text-underline-offset:4px}
-/* 關燈、退遠，看到整座 */
-.far{--z:1;--q:1;--o:1;position:relative;padding:0 18px!important;max-width:856px!important;margin:0 auto!important}
-.js .far{margin-top:46svh!important}
-.far .fl-h,.far .fl-get{position:relative;z-index:1}
-.far .fl-h,.far .fl-strata li>*,.far .fl-strata::before{opacity:var(--q)}
-.far .fl-strata li{opacity:1}
-.far .fl-strata li::before,.far .fl-strata li::after{translate:-50% var(--ty,0px)!important;scale:var(--z);transform-origin:50% 100%;filter:opacity(var(--o))}
-.far .fl-strata li{--bo:.3}.far .fl-strata li.on{--bo:.45}
-.far .fl-strata li:not(.c-fact)::before{opacity:calc(var(--bo) + (1 - var(--q))*.55)!important}
-@media (max-width:699px){.far .fl-strata li{--bo:.2}.far .fl-strata li.on{--bo:.36}}
-.far .fl-strata li.c-fact::before{transform-origin:50% calc(100% + var(--r)*3)}
-@media (min-width:800px){.map{height:480px}.map .e,.map .lg{font-size:15px}.map li{font-size:17px}.map li.me{font-size:21px}.sift li{grid-template-columns:120px minmax(0,1fr);gap:0 36px;min-height:210px}.sift .L{font-size:112px}.sift h3{font-size:26px}.sub{width:104px}.toc li{font-size:24px}.dv1 .dv-in{padding-top:264px}}
-@media (prefers-reduced-motion:reduce){.sea *,.sea *::before,.sea *::after{transition:none!important;animation:none!important}}
-/* 四層 */
-.rw.fl{grid-template-columns:minmax(0,1fr)}
-.fl>div{max-width:820px}
-.fl .c-fact{--c:#F2EFE6}
-.fl .c-view{--c:#F4D35E}
-.fl .c-stance{--c:#8FB7EA}
-.fl .c-gain{--c:#F3B6C3}
-.fl .fl-h{font-size:clamp(26px,6vw,44px);font-weight:900;line-height:1.25;margin:0 0 24px;color:inherit}
-.fl-h span[class^="c-"]{color:var(--c)!important}
-.fl-dot{opacity:.4}
-.fl ol{list-style:none;margin:0 0 24px;padding:0}
-.fl li{margin:0;padding:0}
-.fl .fl-w{display:block;color:var(--c)!important;font-weight:900}
-.fl .fl-d{font-size:17px!important;line-height:1.75;margin:4px 0 0;opacity:.9}
-.fl .fl-get{font-size:17px!important;font-weight:800;margin:0}
-.fl-strata{--f:252px;--r:172px;--iw:min(100%,430px);--ix:50%;position:relative;margin:26px -16px 30px!important}
-.fl-strata li{position:relative;height:var(--r);padding:20px 36px 0 40px!important;opacity:0;transition:opacity .7s calc(var(--i)*.25s);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fl-strata li.go{opacity:1}
-.fl-strata li.c-fact{height:var(--f);padding-top:0!important}
-.fl-strata li>*{position:relative;z-index:1}
-.fl-strata .fl-w{font-size:24px;margin-bottom:2px}
-.fl-strata::before{content:"";position:absolute;left:0;right:0;top:calc(var(--f) - 1px);height:calc(var(--r)*2);border-top:2px solid rgba(225,243,240,.45);background:linear-gradient(rgba(60,122,128,.34),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.fl-strata li:not(.c-fact)::before,.fl-strata li:not(.c-fact)::after{content:"";position:absolute;left:var(--ix);translate:-50% 0;width:var(--iw);--k:calc(var(--i) - 1);top:calc(var(--k)*var(--r)*-1);height:calc(var(--r)*3);--a:calc(var(--k)*var(--r));--b:calc(var(--a) + var(--r));clip-path:polygon(0% calc(var(--a) + 0px),17% calc(var(--a) + -7px),31% calc(var(--a) + 3px),52% calc(var(--a) + -5px),69% calc(var(--a) + 6px),86% calc(var(--a) + -3px),100% calc(var(--a) + 2px),100% calc(var(--b) + 2px),86% calc(var(--b) + -3px),69% calc(var(--b) + 6px),52% calc(var(--b) + -5px),31% calc(var(--b) + 3px),17% calc(var(--b) + -7px),0% calc(var(--b) + 0px));transition:opacity .45s}
-.fl-strata li:not(.c-fact)::before{background:url(assets/iceberg-whole.webp) center/100% 100% no-repeat;opacity:.3}
-.fl-strata li:not(.c-fact)::after{background:var(--c);opacity:0;-webkit-mask:url(assets/iceberg-whole.webp) center/100% 100% no-repeat;mask:url(assets/iceberg-whole.webp) center/100% 100% no-repeat}
-.fl-strata li.on::before{opacity:.45}
-.fl-strata li.on:not(.c-fact)::after{opacity:.09}
-.fl-strata li.c-fact::before{content:"";position:absolute;left:var(--ix);translate:-50% 0;bottom:0;width:calc(var(--iw)*.5);aspect-ratio:497/210;background:url(assets/iceberg-top.webp) center/100% 100% no-repeat;opacity:.5;transition:opacity .45s}
-.fl-strata li.c-fact.on::before{opacity:1}
-@media (max-width:699px){.fl-strata li:not(.c-fact)::before{opacity:.2}.fl-strata li.on:not(.c-fact)::before{opacity:.36}.fl-strata li.on:not(.c-fact)::after{opacity:.06}}
-@media (min-width:700px){.fl-strata{--f:210px;--r:160px;--iw:440px;--ix:220px;margin:34px 0 34px!important}
-.fl-strata li{display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:center;padding:0!important}
-.fl-strata li.c-fact{align-items:end}
-.fl-strata li.c-fact .fl-w{margin-bottom:104px}.fl-strata li.c-fact .fl-d{margin-bottom:34px}
-.fl-strata .fl-w{font-size:30px;text-align:center}.fl-strata .fl-d{margin:0}}
-@media (min-width:700px) and (max-width:899px){.fl-strata{--iw:320px;--ix:160px}.fl-strata li{grid-template-columns:320px minmax(0,1fr)}.fl-strata li.c-fact .fl-w{margin-bottom:82px}}
-@media (prefers-reduced-motion:reduce){.fl li,.fl .fl-w{transition:none!important;opacity:1!important;transform:none!important}}
-.ab .fl-h{font-size:clamp(24px,6vw,44px)!important}
+.sub svg{position:relative;display:block;width:100%;overflow:visible;transition:transform .45s}
+.beam{position:absolute;right:88%;top:50%;width:calc(var(--u)*230);height:calc(var(--u)*230);translate:0 -50%;background:radial-gradient(ellipse at 100% 50%,rgba(255,236,160,.75),transparent 70%);clip-path:polygon(100% 47%,100% 53%,0 100%,0 0);transform-origin:calc(100% + var(--u)*17) 50%;transition:transform .45s}
+.sub:not(.rt) svg{transform:scaleX(-1)}
+.sub.rt .beam{transform:scaleX(-1)}
+.sp,.lay,.cxl,.sfh{transition:color .5s}
+.map .lit{color:var(--dk)}
+.sp .L{display:block;font-size:calc(var(--u)*128);font-weight:900;line-height:.8;margin-left:calc(var(--u)*-5)}
+.sp h3{font-size:calc(var(--u)*23);font-weight:900;line-height:1.3;color:inherit;margin-top:calc(var(--u)*14)!important}
+.sp h3 small{font-size:calc(var(--u)*13.5);font-weight:700;margin-left:.6em;white-space:nowrap}
+.sp p{margin-top:calc(var(--u)*5)!important;text-wrap:balance}
+.sp.rt .L{text-align:right}
+/* 文章架構：六層冰，第二層再分四色 */
+.la{height:calc(var(--u)*var(--h));display:flex;align-items:center;font-size:calc(var(--u)*21)!important;font-weight:900}
+.la.four{flex-direction:column;align-items:stretch;justify-content:center;gap:calc(var(--u)*3)}
+.la.four span{display:block;height:calc(var(--u)*33);line-height:calc(var(--u)*32);padding-left:calc(var(--u)*14);color:var(--dk);clip-path:polygon(0 12%,16% 0,38% 9%,57% 1%,79% 10%,100% 3%,98.6% 88%,77% 100%,55% 91%,34% 99%,13% 90%,1% 100%)}
+.c1{background:#F7F5EC}.c2{background:#F4D35E;margin-left:5%}.c3{background:#9CC0F0;margin:0 5% 0 10%}.c4{background:#F5B9C7;margin:0 9% 0 16%}
+/* 更正：裂開、結凍、留一條藍冰 */
+.ex b{display:block}
+.map .crack{height:calc(var(--u)*108);line-height:calc(var(--u)*108);font-size:calc(var(--u)*34);font-weight:900;white-space:nowrap;text-align:center}
+.crack span{position:absolute;left:0;right:0;top:0}
+.crack .vein{bottom:0;background:linear-gradient(100deg,#0C4674,#1B6CA6 32%,#0E5085 64%,#0A3C68);clip-path:polygon(0 30%,8% 20%,19% 24%,31% 9%,45% 17%,58% 4%,70% 15%,83% 10%,92% 24%,100% 18%,100% 72%,91% 82%,80% 78%,67% 95%,53% 86%,41% 98%,27% 84%,14% 90%,6% 74%,0 80%)}
+.crack .new{color:#fff}.crack .old{opacity:0;font-size:1.5em}
+.js .crack .vein{transform:scaleY(0);transition:transform 1.1s cubic-bezier(.3,.7,.2,1) 1s}.js .crack .new{opacity:0;transition:opacity .7s 2s}
+.js .crack .old{opacity:1;transition:translate .5s cubic-bezier(.5,0,.6,1) .9s,opacity .5s 1.3s,color .5s}
+.crack .o1{clip-path:polygon(0 0,100% 0,100% 47%,62% 54%,54% 45%,46% 56%,38% 46%,0 53%)}.crack .o2{clip-path:polygon(0 100%,100% 100%,100% 47%,62% 54%,54% 45%,46% 56%,38% 46%,0 53%)}
+.js .crack.go .vein{transform:none}.js .crack.go .new{opacity:1}.js .crack.go .o1{translate:-4px -24px;opacity:0}.js .crack.go .o2{translate:5px 24px;opacity:0}
+.map a{color:inherit;font-weight:900;text-decoration-color:currentColor;text-underline-offset:4px}
+/* 退遠：整座停在畫面上，一層一層亮 */
+.far{--z:1;--q:1;position:relative;overflow:clip;background:#040C12}
+.js .far{height:420svh}
+.pin{position:relative;max-width:1060px;margin:0 auto;padding:40px 22px 0}
+.js .pin{position:sticky;top:0;height:100svh;padding:0 22px}
+.whole{position:relative;width:min(236px,31svh);aspect-ratio:390/694;margin:0 0 26px 4px}
+.js .whole{position:absolute;left:26px;top:calc(50svh - 40px);translate:0 -58%;transform:translateY(var(--ty,0px)) scale(var(--z));transform-origin:50% 100%;margin:0}
+.whole img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.62)}
+.ov{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:var(--c);-webkit-mask:url(assets/berg-whole.webp) 0 0/100% 100%;mask:url(assets/berg-whole.webp) 0 0/100% 100%}
+.ov.on{opacity:.82}
+.sea .c-fact{--c:#F7F5EC}.sea .c-view{--c:#F4D35E}.sea .c-stance{--c:#9CC0F0}.sea .c-gain{--c:#F5B9C7}
+.tags{position:absolute;inset:0 auto 0 100%;opacity:var(--q)}
+.tags li{position:absolute;left:12px;translate:0 -50%;white-space:nowrap;font-size:22px;font-weight:900;line-height:1.2;color:var(--c);opacity:.5;transition:opacity .4s,scale .4s;transform-origin:0 50%}
+.tags li::before{content:"";position:absolute;right:calc(100% + 4px);top:50%;width:12px;border-top:2px solid}
+.tags li.on{opacity:1;scale:1.5}
+.far .st h3{font-size:24px;font-weight:900;color:var(--c);line-height:1.3}
+.far p{font-size:17px;line-height:1.75}
+.far .st li{margin-bottom:22px}
+.js .st{position:absolute;left:22px;right:22px;top:calc(50svh + 20px + min(236px,31svh)*.76);opacity:var(--q)}
+.js .st li{position:absolute;inset:0 0 auto;margin:0;opacity:0;transition:opacity .4s}.js .st li.on{opacity:1}
+.js .st h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.fin{max-width:1060px;margin:0 auto!important;padding:30px 22px 110px!important;font-weight:800;background:#040C12}
+@media (min-width:1000px){
+.sea{--u:calc(min(100vw,1420px)/1280)}
+.scene{background:linear-gradient(#172820,#2C483B calc(var(--u)*430),#3F9294 calc(var(--u)*430),#2A6E76 calc(var(--u)*900),#164653 calc(var(--u)*1700),#0B2834 calc(var(--u)*2600),#061822 calc(var(--u)*3600),#040C12)}
+.map{width:calc(var(--u)*1280);margin-left:calc(var(--u)*-640)}.map::before{background-image:url(assets/berg-wide.webp)}
+.wl{top:calc(var(--u)*429)}
+.dark{background:linear-gradient(transparent calc(var(--u)*1680),rgba(3,20,30,.62) calc(var(--u)*1740),rgba(3,20,30,.68) calc(var(--u)*2300),rgba(3,17,26,.79) calc(var(--u)*3200),rgba(3,14,22,.82) calc(var(--u)*4300),rgba(4,12,18,.8) calc(var(--u)*4650))}
+.p{left:calc(var(--u)*var(--A));top:calc(var(--u)*var(--B));width:calc(var(--u)*var(--W))}
+.map p{font-size:calc(var(--u)*19)}.sea .h{font-size:calc(var(--u)*42)}.sea h1.ti{font-size:calc(var(--u)*104)}
+.fo span{font-size:calc(var(--u)*var(--F))}
+.gm{font-size:calc(var(--u)*270)}.gm{justify-content:flex-start;gap:calc(var(--u)*290)}
+.rule{font-size:calc(var(--u)*22)}.deep{font-size:calc(var(--u)*96)!important;height:calc(var(--u)*490);letter-spacing:0}.dr{height:calc(var(--u)*486);font-size:calc(var(--u)*18)}
+.rk i{left:calc(var(--u)*var(--R)*-1);top:calc(var(--u)*var(--R)*-1);width:calc(var(--u)*var(--R)*2);height:calc(var(--u)*var(--R)*2)}
+.rk span{left:calc(var(--u)*(var(--R) + 10));font-size:calc(var(--u)*20)}.rk.in span{font-size:calc(var(--u)*23)}.rk.me span{font-size:calc(var(--u)*33)}
+.map .line{font-size:calc(var(--u)*21)}.map .lg{font-size:calc(var(--u)*17)}
+.lt{left:calc(var(--u)*var(--A));top:calc(var(--u)*var(--B));width:calc(var(--u)*var(--W));height:calc(var(--u)*var(--H))}
+.sub{width:calc(var(--u)*84)}.beam{width:calc(var(--u)*420);height:calc(var(--u)*330);transform-origin:calc(100% + var(--u)*31) 50%}
+ol>.sp{display:grid;grid-template-columns:calc(var(--u)*230) 1fr;column-gap:calc(var(--u)*24);align-content:start}
+.sp .L{font-size:calc(var(--u)*300);line-height:.76;grid-row:1/9;margin:0;text-align:center}
+ol>.sp.rt{grid-template-columns:1fr calc(var(--u)*230)}.sp.rt .L{grid-column:2}.sp.rt h3,.sp.rt p{grid-column:1}
+.sp h3{font-size:calc(var(--u)*32)}.sp h3 small{font-size:calc(var(--u)*17)}
+.la{font-size:calc(var(--u)*27)!important}
+.map .crack{height:calc(var(--u)*130);line-height:calc(var(--u)*130);font-size:calc(var(--u)*58)}
+.whole,.js .whole{width:min(430px,43svh)}.js .whole{left:8%;top:54svh;translate:0 -50%}
+.tags li{left:26px;font-size:30px}.tags li::before{width:24px;right:calc(100% + 6px)}
+.js .st{left:56%;right:0;top:42svh}.far p{font-size:20px}.fin{font-size:20px!important}
+}
+@media (prefers-reduced-motion:reduce){.sea *,.sea *::before{transition:none!important}}
+.map.nb::before{content:none}
 </style>
 <link rel="canonical" href="https://blackliboard.com/method.html">
 <!-- SITE-HEAD:START -->
@@ -220,44 +163,36 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="./" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="./">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
 <div class="sea" id="sea"><main>
-<header class="top"><div class="dv-in"><h1 class="top-m">跟我一起看事情</h1></div><img class="tip" src="assets/iceberg-top.webp" alt="" width="497" height="210"><ul class="flo" aria-label="十五個新聞價值"><li style="--i:0;--x:10%;--y:-8px;--X:-590px;--Y:-6px;--ro:-4deg"><span class="t">獨家</span></li><li style="--i:1;--x:27%;--y:-4px;--X:-505px;--Y:2px;--ro:3deg"><span class="t">壞消息</span></li><li style="--i:2;--x:44%;--y:-9px;--X:-425px;--Y:-5px;--ro:-2deg"><span class="t">衝突</span></li><li style="--i:3;--x:60%;--y:-3px;--X:-350px;--Y:3px;--ro:4deg"><span class="t">意外</span></li><li style="--i:4;--x:11%;--y:30px;--X:-548px;--Y:44px;--ro:3deg"><span class="t">有畫面</span></li><li style="--i:5;--x:29%;--y:34px;--X:-455px;--Y:49px;--ro:-3deg"><span class="t">好分享</span></li><li style="--i:6;--x:46%;--y:29px;--X:-365px;--Y:43px;--ro:2deg"><span class="t">娛樂</span></li><li style="--i:7;--x:64%;--y:34px;--X:355px;--Y:-6px;--ro:-3deg"><span class="t">戲劇性</span></li><li style="--i:8;--x:75%;--y:-8px;--X:-275px;--Y:-4px;--ro:-3deg"><span class="t">後續</span></li><li style="--i:9;--x:17%;--y:67px;--X:515px;--Y:-5px;--ro:-2deg"><span class="t">權貴</span></li><li style="--i:10;--x:90%;--y:-3px;--X:275px;--Y:2px;--ro:3deg"><span class="t">親近</span></li><li class="k" style="--i:11"><span class="t">規模</span></li><li style="--i:12;--x:83%;--y:30px;--X:440px;--Y:4px;--ro:3deg"><span class="t">名人</span></li><li style="--i:13;--x:37%;--y:71px;--X:590px;--Y:3px;--ro:3deg"><span class="t">好消息</span></li><li style="--i:14;--x:70%;--y:69px;--X:468px;--Y:50px;--ro:-2deg"><span class="t">媒體自己的立場</span></li></ul></header>
-<div class="dive">
-<section class="dv dv1" id="pk"><div class="dv-ice" aria-hidden="true"></div><div class="dv-in"><div class="nv"><h2 class="dv-h">新聞價值</h2><p>記者挑新聞，常看這十五件事。</p></div><figure class="map" aria-label="愈右邊規模愈大，愈下面持續愈久。八卦、爆紅影片、口水戰規模小、只有幾天；颱風停班停課規模大，但只有幾天；利率、基本工資調整規模大又持續很久，在右下，是我會寫的。"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 .5)"><path class="hi" d="M10.8 5.4 31 5l22 .6 21-.5 25 .3M10.8 5.4l.4 22-.5 24 .4 23-.2 25"/></g><path class="ax" d="M10.8 5.4 31 5l22 .6 21-.5 25 .3M10.8 5.4l.4 22-.5 24 .4 23-.2 25"/></svg><span class="e s0">小</span><span class="e s1">大</span><span class="e t0">幾天</span><span class="yl">會持續多久</span><span class="e t1">好幾年</span><div class="in"><div class="zone"><span>我寫這一區</span></div><ul><li class="" style="--x:0.1;--y:0.1"><span>名人八卦<i aria-hidden=true>🔥</i></span></li><li class="" style="--x:0.22;--y:0.32"><span>爆紅影片<i aria-hidden=true>🔥</i></span></li><li class="" style="--x:0.36;--y:0.2"><span>政治口水戰<i aria-hidden=true>🔥</i></span></li><li class="lf" style="--x:0.93;--y:0.05"><span>颱風停班停課</span></li><li class="lf me" style="--x:0.8;--y:0.72"><span>利率調整</span></li><li class="me" style="--x:0.55;--y:0.9"><span>基本工資調整</span></li></ul></div><span class="lg">🔥 點閱很高</span></figure><p>我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="get">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p></div></section>
-<section class="dv dv2" id="fd"><div class="dv-ice" aria-hidden="true"></div><div class="dv-in"><h2 class="dv-h" lang="en">SIFT</h2><ol class="sift"><li class="stop"><span class="L" aria-hidden="true">S</span><div><h3>先停一下<small lang="en">Stop</small></h3><p>看到新聞，我先問自己：我真的看懂了嗎？這個消息是從哪裡來的？弄清楚了，才開始查。</p><p class="get">→ 不會一看到就跟著起鬨。</p></div></li><li class="stop"><span class="L" aria-hidden="true">I</span><div><h3>查來源<small lang="en">Investigate the source</small></h3><p>引用媒體時，我會寫出它背後的國家、政黨或老闆。</p><p class="get">→ 你知道說話的人站在哪裡。</p></div></li><li class="stop"><span class="L" aria-hidden="true">F</span><div><h3>找更多報導<small lang="en">Find better coverage</small></h3><p>每篇至少四個來源，包括不同國家、不同立場的媒體。</p><p class="get">→ 你不用自己翻好幾家。</p></div></li><li class="stop"><span class="L" aria-hidden="true">T</span><div><h3>追回原文<small lang="en">Trace claims</small></h3><p>每個數字、每句引言，我都回頭對原文；找不到原文的，寫成「據某某說法」。</p><p class="get">→ 你看到的數字，是對過的。</p></div></li></ol></div></section>
-<section class="dv dv3" id="wr"><div class="dv-ice" aria-hidden="true"></div><div class="dv-in"><div class="stop" data-side="r"><h2 class="dv-h">文章架構</h2><ol class="toc"><li><span class="n">1</span><span>一句話看懂</span></li><li><span class="n">2</span><span>事實・<span class="v">觀點</span>・<span class="s">立場</span>・<span class="g">利益</span></span></li><li><span class="n">3</span><span>各方怎麼報</span></li><li><span class="n">4</span><span>還不知道的事</span></li><li><span class="n">5</span><span>跟你有什麼關係</span></li><li><span class="n">6</span><span>資料來源</span></li></ol></div></div></section>
-<section class="dv dv4" id="cx"><div class="dv-ice" aria-hidden="true"></div><div class="dv-in"><div class="stop" data-side="r"><h2 class="dv-h">更正</h2><p>每天寫新文章前，我先回頭查前一天的。寫錯，就在原文改掉。</p><figure class="fix"><p class="when">例如，以色列組閣那篇：</p><p class="what">國會外集會的人數</p><p class="crack"><span class="vein" aria-hidden="true"></span><span class="old o1">數百人</span><span class="old o2" aria-hidden="true">數百人</span><span class="new">約 2,000 至 3,000 人</span></p></figure><p><a href="corrections.html">更正紀錄</a>，到現在 <b><!-- FIXN -->3<!-- /FIXN --></b> 則 →</p></div></div></section>
-<div class="sub" aria-hidden="true"><svg viewBox="0 0 66 44"><defs><linearGradient id="bm"><stop stop-color="#FFE58A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE58A" stop-opacity="0"/></linearGradient></defs><path d="M64 24 210 -22V80Z" fill="url(#bm)"/><path d="M8 26C8 17 17 14 30 14h12c12 0 20 5 20 12s-8 12-20 12H30C17 38 8 35 8 26Z" fill="#F4D35E" stroke="#0A2A36" stroke-width="2.4"/><path d="M27 14 29 5h12l2 9M35 5V0h6M8 26 1 18v16Z" fill="#F4D35E" stroke="#0A2A36" stroke-width="2.4" stroke-linejoin="round"/><circle cx="26" cy="26" r="4" fill="#CFE9EC" stroke="#0A2A36" stroke-width="2"/><circle cx="40" cy="26" r="4" fill="#CFE9EC" stroke="#0A2A36" stroke-width="2"/><circle cx="60" cy="25" r="4.5" fill="#FFF7CF" stroke="#0A2A36" stroke-width="2"/></svg></div></div>
-<section class="ab fl far" id="fl"><div><h2 class="fl-h"><span class="c-fact">事實</span><span class="fl-dot">・</span><span class="c-view">觀點</span><span class="fl-dot">・</span><span class="c-stance">立場</span><span class="fl-dot">・</span><span class="c-gain">利益</span></h2><ol class="fl-strata"><li class="c-fact fl-io" style="--i:0"><b class="fl-w">事實</b><p class="fl-d">發生過、可以查證的事。不管誰來說，內容都一樣，能爭的只有它重不重要。</p></li><li class="c-view fl-io" style="--i:1"><b class="fl-w">觀點</b><p class="fl-d">對事實的解讀和判斷。同一個事實可以有好幾種觀點，觀點沒有對錯，只有理由站不站得住。</p></li><li class="c-stance fl-io" style="--i:2"><b class="fl-w">立場</b><p class="fl-d">說話的人希望事情往哪個方向走。立場會決定他挑哪些事實來講、略過哪些不講。</p></li><li class="c-gain fl-io" style="--i:3"><b class="fl-w">利益</b><p class="fl-d">事情往那個方向走，誰得到、誰失去。立場常常是從利益來的，但嘴上說的立場，不一定就是他真正的利益。</p></li></ol><p class="fl-get">→ 我把這四層分開寫，你看完不只知道發生了什麼，也知道每個人為什麼這樣說。</p></div></section>
+<div class="scene"><div class="map"></div><div class="wl" aria-hidden="true"></div><div class="dark" aria-hidden="true"></div><div class="map ov2 nb"><i class="lt" style="--a:-105;--b:1595;--w:520;--h:430;--A:40;--B:1760;--W:1040;--H:400"><picture><source media="(min-width:1000px)" srcset="assets/light-w0.webp"><img src="assets/light-p0.webp" alt="" decoding="sync"></picture></i><i class="lt" style="--a:-25;--b:1997;--w:520;--h:420;--A:225;--B:2095;--W:1040;--H:410"><picture><source media="(min-width:1000px)" srcset="assets/light-w1.webp"><img src="assets/light-p1.webp" alt="" decoding="sync"></picture></i><i class="lt" style="--a:-105;--b:2397;--w:520;--h:420;--A:40;--B:2485;--W:1040;--H:410"><picture><source media="(min-width:1000px)" srcset="assets/light-w2.webp"><img src="assets/light-p2.webp" alt="" decoding="sync"></picture></i><i class="lt" style="--a:-25;--b:2797;--w:520;--h:420;--A:225;--B:2855;--W:1040;--H:410"><picture><source media="(min-width:1000px)" srcset="assets/light-w3.webp"><img src="assets/light-p3.webp" alt="" decoding="sync"></picture></i><i class="lt" style="--a:-190;--b:3170;--w:760;--h:700;--A:-140;--B:3146;--W:1520;--H:740"><picture><source media="(min-width:1000px)" srcset="assets/light-w4.webp"><img src="assets/light-p4.webp" alt="" decoding="sync"></picture></i><i class="lt" style="--a:-190;--b:3790;--w:760;--h:560;--A:-100;--B:3770;--W:1440;--H:640"><picture><source media="(min-width:1000px)" srcset="assets/light-w5.webp"><img src="assets/light-p5.webp" alt="" decoding="sync"></picture></i><div class="sub" aria-hidden="true"><b class="beam"></b><svg viewBox="0 0 66 44"><path d="M8 26C8 17 17 14 30 14h12c12 0 20 5 20 12s-8 12-20 12H30C17 38 8 35 8 26Z" fill="#F4D35E" stroke="#0A2A36" stroke-width="2.4"/><path d="M27 14 29 5h12l2 9M35 5V0h6M8 26 1 18v16Z" fill="#F4D35E" stroke="#0A2A36" stroke-width="2.4" stroke-linejoin="round"/><circle cx="26" cy="26" r="4" fill="#CFE9EC" stroke="#0A2A36" stroke-width="2"/><circle cx="40" cy="26" r="4" fill="#CFE9EC" stroke="#0A2A36" stroke-width="2"/><circle cx="60" cy="25" r="4.5" fill="#FFF7CF" stroke="#0A2A36" stroke-width="2"/></svg></div><h1 class="p ti" style="--a:22;--b:26;--w:300;--A:130;--B:74;--W:700">跟我一起<br>看事情</h1><ul class="fl0" aria-label="十五個新聞價值"><li class="p fo" style="--a:32;--b:326;--A:48;--B:420;--f:17;--F:24;--c:polygon(4% 24%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%);--ro:-4deg"><span>獨家</span></li><li class="p fo" style="--a:88;--b:334;--A:150;--B:434;--f:15;--F:30;--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%);--ro:3deg"><span>壞消息</span></li><li class="p fo" style="--a:143;--b:322;--A:262;--B:418;--f:18;--F:22;--c:polygon(7% 8%,31% 0,57% 8%,83% 0,98% 28%,100% 72%,82% 100%,55% 92%,27% 100%,5% 88%,0 45%);--ro:-2deg"><span>衝突</span></li><li class="p fo" style="--a:196;--b:332;--A:350;--B:434;--f:14;--F:24;--c:polygon(4% 24%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%);--ro:4deg"><span>意外</span></li><li class="p fo" style="--a:247;--b:324;--A:446;--B:420;--f:15;--F:20;--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%);--ro:-4deg"><span>有畫面</span></li><li class="p fo" style="--a:104;--b:373;--A:196;--B:482;--f:16;--F:22;--c:polygon(7% 8%,31% 0,57% 8%,83% 0,98% 28%,100% 72%,82% 100%,55% 92%,27% 100%,5% 88%,0 45%);--ro:3deg"><span>好分享</span></li><li class="p fo" style="--a:40;--b:368;--A:72;--B:476;--f:19;--F:28;--c:polygon(4% 24%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%);--ro:-2deg"><span>娛樂</span></li><li class="p fo" style="--a:176;--b:369;--A:310;--B:476;--f:17;--F:26;--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%);--ro:4deg"><span>戲劇性</span></li><li class="p fo" style="--a:243;--b:372;--A:1180;--B:484;--f:14;--F:20;--c:polygon(7% 8%,31% 0,57% 8%,83% 0,98% 28%,100% 72%,82% 100%,55% 92%,27% 100%,5% 88%,0 45%);--ro:-4deg"><span>後續</span></li><li class="p fo" style="--a:352;--b:323;--A:1200;--B:434;--f:17;--F:28;--c:polygon(4% 24%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%);--ro:3deg"><span>權貴</span></li><li class="p fo" style="--a:301;--b:333;--A:1112;--B:420;--f:16;--F:22;--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%);--ro:-2deg"><span>親近</span></li><li class="p gm" style="--a:20;--b:528;--w:350;--A:222;--B:712;--W:860"><span>規</span><span>模</span></li><li class="p fo" style="--a:291;--b:365;--A:1236;--B:478;--f:18;--F:20;--c:polygon(4% 24%,17% 3%,46% 9%,71% 0,94% 14%,100% 58%,90% 94%,62% 100%,33% 92%,9% 98%,0 61%);--ro:-4deg"><span>名人</span></li><li class="p fo" style="--a:62;--b:411;--A:122;--B:530;--f:17;--F:20;--c:polygon(0 34%,12% 8%,38% 0,66% 10%,88% 2%,100% 40%,95% 88%,70% 96%,44% 90%,16% 100%,3% 80%);--ro:3deg"><span>好消息</span></li><li class="p fo" style="--a:171;--b:411;--A:1194;--B:534;--f:15;--F:17;--c:polygon(7% 8%,31% 0,57% 8%,83% 0,98% 28%,100% 72%,82% 100%,55% 92%,27% 100%,5% 88%,0 45%);--ro:-2deg"><span>媒體自己的立場</span></li></ul><h2 class="p h nk" style="--a:22;--b:452;--w:340;--A:230;--B:610;--W:500">新聞價值</h2><p class="p nk" style="--a:22;--b:488;--w:340;--A:230;--B:664;--W:600">記者挑新聞，常看這十五件事。</p><div class="p rule nk" style="--a:20;--b:694;--w:350;--A:222;--B:1000;--W:860"><i></i><span>小</span><span>大</span></div><p class="p nk" style="--a:22;--b:742;--w:346;--A:230;--B:1058;--W:860">我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="p deep nk" style="--a:22;--b:836;--w:60;--A:222;--B:1130;--W:130">會持續多久</p><div class="p dr nk" style="--a:88;--b:836;--w:24;--A:372;--B:1130;--W:30"><span>幾天</span><i></i><span>好幾年</span></div><ul aria-label="石頭愈大規模愈大，愈深持續愈久"><li class="p rk r" style="--a:142;--b:864;--r:14;--A:470;--B:1160;--R:20;--g:0deg"><i></i><span>名人八卦 🔥</span></li><li class="p rk r" style="--a:142;--b:922;--r:20;--A:560;--B:1220;--R:32;--g:53deg"><i></i><span>政治口水戰 🔥</span></li><li class="p rk r" style="--a:142;--b:980;--r:17;--A:490;--B:1296;--R:24;--g:106deg"><i></i><span>爆紅影片 🔥</span></li><li class="p rk in" style="--a:326;--b:872;--r:50;--A:960;--B:1200;--R:88;--g:159deg"><i></i><span>颱風<br>停班停課</span></li><li class="p rk in me" style="--a:196;--b:1130;--r:70;--A:640;--B:1440;--R:100;--g:212deg"><i></i><span>利率<br>調整</span></li><li class="p rk in me" style="--a:302;--b:1226;--r:62;--A:930;--B:1512;--R:92;--g:265deg"><i></i><span>基本工資<br>調整</span></li></ul><p class="p line nk" style="--a:116;--b:1034;--w:250;--A:410;--B:1352;--W:700"><span>我寫這一區</span></p><p class="p lg nk" style="--a:116;--b:996;--w:250;--A:410;--B:1318;--W:700">🔥 點閱很高</p><p class="p nk g last1" style="--a:22;--b:1326;--w:340;--A:230;--B:1640;--W:840">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p><h2 class="p h sfh" style="--a:22;--b:1500;--w:300;--A:230;--B:1734;--W:400" lang="en">SIFT</h2><ol><li class="p sp " style="--a:22;--b:1660;--w:288;--A:230;--B:1830;--W:700"><span class="L" aria-hidden="true">S</span><h3>先停一下<small lang="en">Stop</small></h3><p>看到新聞，我先問自己：我真的看懂了嗎？這個消息是從哪裡來的？弄清楚了，才開始查。</p><p class="g">→ 不會一看到就跟著起鬨。</p></li><li class="p sp rt" style="--a:90;--b:2060;--w:282;--A:400;--B:2170;--W:690"><span class="L" aria-hidden="true">I</span><h3>查來源<small lang="en">Investigate the source</small></h3><p>引用媒體時，我會寫出它背後的國家、政黨或老闆。</p><p class="g">→ 你知道說話的人站在哪裡。</p></li><li class="p sp " style="--a:22;--b:2460;--w:288;--A:230;--B:2560;--W:700"><span class="L" aria-hidden="true">F</span><h3>找更多報導<small lang="en">Find better coverage</small></h3><p>每篇至少四個來源，包括不同國家、不同立場的媒體。</p><p class="g">→ 你不用自己翻好幾家。</p></li><li class="p sp rt" style="--a:90;--b:2860;--w:282;--A:400;--B:2930;--W:690"><span class="L" aria-hidden="true">T</span><h3>追回原文<small lang="en">Trace claims</small></h3><p>每個數字、每句引言，我都回頭對原文；找不到原文的，寫成「據某某說法」。</p><p class="g">→ 你看到的數字，是對過的。</p></li></ol><h2 class="p h" style="--a:22;--b:3270;--w:290;--A:230;--B:3262;--W:500">文章架構</h2><ol class="lay"><li class="p la " style="--a:24;--b:3322;--w:290;--h:66;--A:240;--B:3322;--W:700"><span>一句話看懂</span></li><li class="p la four" style="--a:24;--b:3388;--w:300;--h:150;--A:240;--B:3388;--W:740"><span class="c1">事實</span><span class="c2">觀點</span><span class="c3">立場</span><span class="c4">利益</span></li><li class="p la " style="--a:54;--b:3538;--w:250;--h:66;--A:400;--B:3538;--W:560"><span>各方怎麼報</span></li><li class="p la " style="--a:84;--b:3604;--w:220;--h:66;--A:560;--B:3604;--W:400"><span>還不知道的事</span></li><li class="p la " style="--a:60;--b:3670;--w:250;--h:66;--A:420;--B:3670;--W:560"><span>跟你有什麼關係</span></li><li class="p la " style="--a:30;--b:3736;--w:290;--h:66;--A:270;--B:3736;--W:700"><span>資料來源</span></li></ol><div class="p sp cxa" style="--a:22;--b:3868;--w:292;--A:230;--B:3868;--W:740"><h2 class="h">更正</h2><p>每天寫新文章前，我先回頭查前一天的。寫錯，就在原文改掉。</p><p class="ex">例如，以色列組閣那篇：<b>國會外集會的人數</b></p></div><p class="p crack" style="--a:0;--b:4086;--w:390;--A:150;--B:4112;--W:960"><span class="vein" aria-hidden="true"></span><span class="old o1">數百人</span><span class="old o2" aria-hidden="true">數百人</span><span class="new">約 2,000 至 3,000 人</span></p><p class="p cxl" style="--a:22;--b:4206;--w:300;--A:330;--B:4262;--W:600"><a href="corrections.html">更正紀錄</a>，到現在 <b><!-- FIXN -->3<!-- /FIXN --></b> 則 →</p></div></div>
+<section class="far" aria-label="四層"><div class="pin"><div class="whole"><img src="assets/berg-whole.webp" alt="" width="780" height="1388" loading="lazy"><i class="ov o0 c-fact" style="clip-path:polygon(0% 0.00%,100% 0.00%,100% 25.12%,74% 25.12%,55% 25.12%,37% 25.12%,18% 25.12%,0% 25.12%)"></i><i class="ov o1 c-view" style="clip-path:polygon(0% 25.12%,18% 25.12%,37% 25.12%,55% 25.12%,74% 25.12%,100% 25.12%,100% 51.22%,74% 49.11%,55% 50.56%,37% 50.94%,18% 49.93%,0% 50.74%)"></i><i class="ov o2 c-stance" style="clip-path:polygon(0% 50.74%,18% 49.93%,37% 50.94%,55% 50.56%,74% 49.11%,100% 51.22%,100% 74.38%,74% 75.25%,55% 75.85%,37% 73.89%,18% 73.95%,0% 75.41%)"></i><i class="ov o3 c-gain" style="clip-path:polygon(0% 75.41%,18% 73.95%,37% 73.89%,55% 75.85%,74% 75.25%,100% 74.38%,100% 100.00%,0% 100.00%)"></i><ul class="tags" aria-hidden="true"><li class="c-fact t0" style="top:12.6%">事實</li><li class="c-view t1" style="top:37.6%">觀點</li><li class="c-stance t2" style="top:62.6%">立場</li><li class="c-gain t3" style="top:87.5%">利益</li></ul></div><ol class="st"><li class="c-fact q0"><h3>事實</h3><p>發生過、可以查證的事。不管誰來說，內容都一樣，能爭的只有它重不重要。</p></li><li class="c-view q1"><h3>觀點</h3><p>對事實的解讀和判斷。同一個事實可以有好幾種觀點，觀點沒有對錯，只有理由站不站得住。</p></li><li class="c-stance q2"><h3>立場</h3><p>說話的人希望事情往哪個方向走。立場會決定他挑哪些事實來講、略過哪些不講。</p></li><li class="c-gain q3"><h3>利益</h3><p>事情往那個方向走，誰得到、誰失去。立場常常是從利益來的，但嘴上說的立場，不一定就是他真正的利益。</p></li></ol></div></section>
+<p class="fin">→ 我把這四層分開寫，你看完不只知道發生了什麼，也知道每個人為什麼這樣說。</p>
 </main></div>
 
 <script>
-(() => { const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, sea = document.getElementById('sea'), $ = s => [...sea.querySelectorAll(s)];
+(() => { const sea = document.getElementById('sea'), $ = s => [...sea.querySelectorAll(s)], one = s => sea.querySelector(s), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   sea.classList.add('js');
-  const dive = sea.querySelector('.dive'), sub = sea.querySelector('.sub'), far = sea.querySelector('.far'), str = sea.querySelector('.fl-strata');
-  /* 每個停靠點在自己那塊冰上開一片亮的；位置跟著版面量 */
-  const S = $('.stop').map(el => { const ice = el.closest('.dv').querySelector('.dv-ice'), gl = document.createElement('i'); gl.className = 'gl'; ice.append(gl); return {el, ice, gl}; });
-  const lay = () => { const d = dive.getBoundingClientRect(), wide = innerWidth >= 800; S.forEach(o => { const r = o.el.getBoundingClientRect(), b = o.ice.getBoundingClientRect(), set = (k, v) => o.gl.style.setProperty(k, v + 'px');
-      set('--t', r.top - b.top - 10); set('--u', r.bottom - b.top + 10); set('--l', r.left - b.left - 14); set('--r', r.right - b.left + 14);
-      const h = o.el.dataset.side, w = sub.offsetWidth, tx = h ? r.right - d.left - w - (wide ? 10 : 2) : r.left - d.left + (wide ? 8 : 0), ty = r.top - d.top + (h ? (o.el.querySelector('.toc') ? r.height - (wide ? 90 : 56) : -6) : (wide ? 118 : 84)); o.x = tx; o.y = ty; }); };
-  /* 畫面中間是哪一段，燈就照哪一段；離開根部就關燈 */
-  let cur = null; const lamp = () => { const m = innerHeight * .5; let best = null, bd = 1e9; S.forEach(o => { const r = o.el.getBoundingClientRect(), d = r.top > m ? r.top - m : r.bottom < m ? m - r.bottom : 0; if (d < bd) { bd = d; best = o; } });
-    if (bd > innerHeight * .3) best = null; if (best === cur) return; cur = best; S.forEach(o => { o.el.classList.toggle('lit', o === best); o.gl.classList.toggle('on', o === best); });
-    sub.classList.toggle('on', !!best); if (best) { sub.style.setProperty('--sx', best.x + 'px'); sub.style.setProperty('--sy', best.y + 'px'); sub.classList.toggle('fl', !!best.el.dataset.side); } };
-  /* 退遠：四層從下面進來時，冰山由近變遠 */
-  const back = () => { if (rm) return; const b = str.getBoundingClientRect(), vh = innerHeight, t = b.top / vh, p = Math.min(1, Math.max(0, (.98 - t) / .78)), e = p * p * (3 - 2 * p);
-    far.style.setProperty('--ty', ((vh * .5 - b.bottom) * (1 - e)).toFixed(1) + 'px');
-    far.style.setProperty('--z', (2.3 - 1.3 * e).toFixed(3)); far.style.setProperty('--o', Math.min(1, p * 2.2).toFixed(2)); far.style.setProperty('--q', Math.min(1, Math.max(0, (p - .7) / .28)).toFixed(2)); };
-  let q = 0; const run = () => { q = 0; lamp(); back(); }, ask = () => { if (!q) q = requestAnimationFrame(run); }, re = () => { lay(); cur = 0; run(); };
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', re); addEventListener('load', re); if (document.fonts) document.fonts.ready.then(re); re();
-  /* 更正：看得到整條時裂開、結凍，只做一次 */
-  const c = sea.querySelector('.crack'); if (rm || !('IntersectionObserver' in window)) c.classList.add('go'); else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { c.classList.add('go'); io.disconnect(); } }, {rootMargin: '0px 0px -30% 0px', threshold: .7}); io.observe(c); }
-  /* 四層：畫面中間那層亮起來；點或滑鼠移上去也會亮 */
-  const L = $('.fl-strata li'), lit = e => L.forEach(x => x.classList.toggle('on', x === e)); lit(L[0]);
-  if ('IntersectionObserver' in window) { const m = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && lit(e.target)), {rootMargin: '-50% 0px -50% 0px'}); L.forEach(e => m.observe(e)); }
-  L.forEach(e => { e.addEventListener('click', () => lit(e)); e.addEventListener('mouseenter', () => lit(e)); }); })();
+  const map = one('.ov2'), sub = one('.sub'), far = one('.far'), pin = one('.pin'), who = one('.whole'), lt = $('.lt'), ov = $('.ov'), tg = $('.tags li'), st = $('.st li'), C = [[[1520, 400, 34], [1580, 362, 30], [1680, 346, 24], [1930, 344, 24], [1985, 250, 26], [2030, 120, 26], [2080, 48, 24], [2320, 44, 24], [2380, 140, 26], [2430, 280, 26], [2480, 344, 24], [2730, 346, 24], [2785, 250, 26], [2830, 120, 26], [2880, 48, 24], [3130, 46, 24], [3185, 150, 26], [3235, 300, 26], [3300, 346, 24], [3800, 346, 22], [4260, 344, 20], [4340, 372, 26], [4380, 410, 30]], [[1600, 1200, 60], [1660, 1090, 52], [1730, 1010, 42], [1980, 1000, 42], [2035, 860, 46], [2075, 520, 46], [2125, 310, 42], [2360, 300, 42], [2415, 470, 46], [2455, 820, 46], [2505, 1000, 42], [2740, 1000, 42], [2795, 850, 46], [2835, 520, 46], [2885, 310, 42], [3120, 300, 42], [3175, 480, 46], [3220, 860, 46], [3290, 1010, 42], [3800, 1020, 38], [4240, 1010, 36], [4320, 1090, 46], [4370, 1200, 60]]];
+  const sp = $('.sp'), T = [[sp[0]], [sp[1]], [sp[2]], [sp[3]], [one('.lay'), $('.h').find(e => e.textContent === '文章架構')], [sp[4], one('.cxl'), one('.crack')]];
+  let on = -1, step = -1;
+  const run = () => { q = 0; const wide = innerWidth >= 1000, W = wide ? 1280 : 390, r = map.getBoundingClientRect(), u = r.width / W, vh = innerHeight, c = C[+wide];
+    /* 潛水艇沿著冰縫走：高度跟著畫面，左右照冰縫的彎 */
+    const y = (vh * .5 - r.top) / u, a = c[0][0], z = c[c.length - 1][0], v = Math.max(a, Math.min(z, y)); let k = 1; while (k < c.length - 1 && c[k][0] < v) k++;
+    const p = c[k - 1], n = c[k], x = p[1] + (n[1] - p[1]) * (v - p[0]) / (n[0] - p[0]), sw = sub.offsetWidth;
+    sub.style.transform = `translate(${x * u - sw / 2}px,${v * u - sw / 3}px)`; sub.classList.toggle('on', y > a + 40 && y < z); sub.classList.toggle('rt', x < W / 2);
+    /* 照到哪一段 */
+    let b = -1; lt.forEach((e, i) => { const t = e.offsetTop / u, h = e.offsetHeight / u; if (y > t + h * .06 && y < t + h * .96) b = i; }); 
+    if (b !== on) { on = b; lt.forEach((e, i) => e.classList.toggle('on', i === b)); T.forEach((g, i) => g.forEach(e => e.classList.toggle('lit', i === b))); }
+    /* 退遠：先看到根，再看到整座，然後一層一層亮 */
+    const f = far.getBoundingClientRect(), g = -f.top / vh, d = rm ? 1 : Math.max(0, Math.min(1, (g + .02) / 1.05)), m = d * d * (3 - 2 * d), wh = who.offsetHeight;
+    far.style.setProperty('--z', (4.2 - 3.2 * m).toFixed(3)); far.style.setProperty('--ty', ((1 - m) * (vh * .62 - (who.offsetTop + wh * (wide ? .5 : .42)))).toFixed(1) + 'px'); far.style.setProperty('--q', Math.max(0, Math.min(1, (d - .8) / .2)).toFixed(2));
+    who.style.opacity = rm ? 1 : Math.max(0, Math.min(1, (g + .08) / .25)); const s = d < .9 ? -1 : Math.max(0, Math.min(3, Math.floor((g - .85) / .6)));
+    if (s !== step) { step = s; [ov, tg, st].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === s))); } };
+  let q = 0; const ask = () => { if (!q) q = requestAnimationFrame(run); }; addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('load', ask); run();
+  $('.lt img').forEach(e => e.decode && e.decode().catch(() => 0));
+  const c = one('.crack'); if (rm || !('IntersectionObserver' in window)) c.classList.add('go'); else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { c.classList.add('go'); io.disconnect(); } }, {rootMargin: '0px 0px -28% 0px', threshold: .7}); io.observe(c); } })();
 </script>
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1903</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1912</div></body>
 </html>

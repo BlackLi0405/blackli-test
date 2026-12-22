@@ -16,7 +16,7 @@
 @container (max-width:640px){.anat li{grid-template-columns:minmax(0,1fr)}}
 .ab a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
 /* 12/21 冰山：整頁是海，水面上只露出冰山尖，標題在水面下；電腦版冰山兩側沿著內容外面往下，到「立場・利益」下面收成冰山底。這頁固定深色 */
-.sea{position:relative;isolation:isolate;--hh:clamp(520px,100svh - 110px,900px);--wy:calc(var(--hh)*.42);
+.sea{position:relative;isolation:isolate;overflow-x:clip;--hh:clamp(520px,100svh - 110px,900px);--wy:calc(var(--hh)*.42);
   --bg:#10262E;--paper:#16343A;--panel:#16343A;--panel2:#1C3F45;--line:rgba(200,230,230,.16);--ink:#F2F6F4;--ink2:#D3E1DF;--mute:#A3BAB8;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);--board:#13241C;--blue:#8DB6F0;
   color:var(--ink);color-scheme:dark;
   background:linear-gradient(180deg,#192A23 0,#22372E calc(var(--wy) - 1px),#2A5653 var(--wy),#1E4448 30%,#15333B 52%,#0E2430 74%,#081520 90%,#050D14 100%)}
@@ -179,6 +179,25 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 .fl .fl-d{font-size:17px!important;line-height:1.75;margin:4px 0 0;opacity:.9}
 .fl .fl-get{font-size:17px!important;font-weight:800;margin:0}
 @media (min-width:900px){.fl>div:has(.fl-big){max-width:1100px}}
+/* 碎冰：滑到這裡，十四塊往上漂散，只有「規模」從水面沉下去 */
+.sea #pk .pk-words li:not(.pk-k){transition:transform 1.8s cubic-bezier(.3,.7,.3,1) calc(.3s + var(--i)*.05s);transform:translateY(9px)}
+.sea #pk .go .pk-words li:not(.pk-k){transform:translateY(-3px) rotate(-1.5deg)}
+.sea #pk .go .pk-words li:nth-child(3n+1){transform:translateY(-8px) rotate(2deg)}
+.sea #pk .go .pk-words li:nth-child(4n+2):not(.pk-k){transform:translate(3px,-6px) rotate(-3deg)}
+.sea #pk .pk-words li.pk-k{transition:transform 1.5s cubic-bezier(.45,.05,.3,1) .9s}
+.sea #pk .pk3t:not(.go) .pk-words li.pk-k{transform:translate(min(60vw,330px),-36px) rotate(-6deg)}
+/* SIFT 的燈：滑到哪一步，燈就下到哪，照出那一塊冰 */
+.sea #fd{position:relative;isolation:isolate}
+.fd-lamp{--s:460px;position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);z-index:-1;pointer-events:none;overflow:hidden;border-radius:50%;opacity:0;transform:translate(var(--lx,0),var(--ly,0));-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);transition:transform .8s cubic-bezier(.3,.7,.3,1),opacity .6s}
+.fd-lamp::before{content:"";position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);--iw:1150px;--ih:1500px;margin-left:-380px;margin-top:-180px;background:url(assets/iceberg-whole.webp) 0 0/100% 100% no-repeat;transform:translate(calc(var(--lx,0px)*-1),calc(var(--ly,0px)*-1));transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.fd-lamp::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(244,211,94,.16),transparent 60%)}
+.sea #fd.lamp .fd-lamp{opacity:.42}
+.sea #fd.lamp .fd-big li.go:not(.lit) .fd-L{color:rgba(244,211,94,.38);transition-delay:0s}
+.sea #fd.lamp .fd-big li.lit .fd-L{transition-delay:0s}
+.sea #fd .fd-big li::after{transition:background .4s,box-shadow .4s,border-color .4s}
+.sea #fd .fd-big li.lit::after{background:#F4D35E;border-color:#F4D35E;box-shadow:0 0 0 5px rgba(244,211,94,.18),0 0 22px 6px rgba(244,211,94,.35)}
+@media (min-width:900px){.fd-lamp{--s:560px}.fd-lamp::before{--iw:1300px;--ih:1200px;margin-left:-160px;margin-top:-140px}}
+@media (prefers-reduced-motion:reduce){.sea #pk .pk-words li,.fd-lamp,.fd-lamp::before{transition:none!important}}
 /* 結尾：潛完一趟才看到整座冰山。事實是露出水面的尖，觀點、立場、利益在水下愈來愈深；滑到或點到哪一層，那層亮起來 */
 .fl-strata{--f:252px;--r:172px;--iw:min(100%,430px);--ix:50%;position:relative;margin:26px -16px 30px!important}
 .fl-strata li{position:relative;height:var(--r);padding:20px 36px 0 40px!important;opacity:0;transition:opacity .7s calc(var(--i)*.25s);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -269,7 +288,7 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 <script src="assets/site.js" defer></script>
 
 <!-- SITE-HEAD:END -->
-<noscript><style>.pk-ax .zone,.pk-ax .pt,.fd-tx,.wr-toc li,.fl-strata li{opacity:1!important;transform:none!important}.cx-new{clip-path:none!important}.cx-old,.cx-er{display:none!important}</style></noscript>
+<noscript><style>.pk-ax .zone,.pk-ax .pt,.fd-tx,.wr-toc li,.fl-strata li{opacity:1!important;transform:none!important}.pk-words li.pk-k{transform:none!important}.cx-new{clip-path:none!important}.cx-old,.cx-er{display:none!important}</style></noscript>
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
@@ -278,7 +297,7 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 <div class="sea" id="sea"><div class="ice" aria-hidden="true"><img class="ice-under" src="assets/iceberg-under.webp" alt="" width="840" height="977"><img class="ice-top" src="assets/iceberg-top.webp" alt="" width="497" height="210"></div><section class="lv" id="top-view" role="region" aria-label="跟我一起看事情"><div class="lv-w"><h1 class="lv-h">跟我一起看事情</h1></div></section>
 <main><div class="w sec ab">
 <section class="rw pk" id="pk"><div><h2 class="pk-h">新聞價值</h2><p class="pk-say">記者挑新聞，常看這十五件事：</p><figure class="pk-fig pk-io pk3t"><ul class="pk-words" aria-label="十五個新聞價值"><li class="" style="--i:0"><span class="w">獨家</span><i aria-hidden=true>・</i></li><li class="" style="--i:1"><span class="w">壞消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:2"><span class="w">衝突</span><i aria-hidden=true>・</i></li><li class="" style="--i:3"><span class="w">意外</span><i aria-hidden=true>・</i></li><li class="" style="--i:4"><span class="w">有畫面</span><i aria-hidden=true>・</i></li><li class="" style="--i:5"><span class="w">好分享</span><i aria-hidden=true>・</i></li><li class="" style="--i:6"><span class="w">娛樂</span><i aria-hidden=true>・</i></li><li class="" style="--i:7"><span class="w">戲劇性</span><i aria-hidden=true>・</i></li><li class="" style="--i:8"><span class="w">後續</span><i aria-hidden=true>・</i></li><li class="" style="--i:9"><span class="w">權貴</span><i aria-hidden=true>・</i></li><li class="" style="--i:10"><span class="w">親近</span><i aria-hidden=true>・</i></li><li class="pk-k" style="--i:11"><span class="w">規模</span><i aria-hidden=true>・</i></li><li class="" style="--i:12"><span class="w">名人</span><i aria-hidden=true>・</i></li><li class="" style="--i:13"><span class="w">好消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:14"><span class="w">媒體自己的立場</span></li></ul></figure><figure class="pk-ax pk-io" aria-label="熱門的八卦、爆紅影片、口水戰都在左下；颱風停班停課規模大但只有幾天，在左上；利率、基本工資調整在右上，是我會寫的。"><div class="plot"><div class="zone"><span>我寫這一區</span></div><ul class="pts"><li class="pt hot" style="--x:0.08;--y:0.1;--d:0"><span class="dot" aria-hidden="true"></span><span class="nm">名人八卦<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.3;--y:0.22;--d:1"><span class="dot" aria-hidden="true"></span><span class="nm">爆紅影片<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.14;--y:0.4;--d:2"><span class="dot" aria-hidden="true"></span><span class="nm">政治口水戰<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt" style="--x:0.04;--y:0.86;--d:3"><span class="dot" aria-hidden="true"></span><span class="nm">颱風停班停課</span></li><li class="pt mine" style="--x:0.66;--y:0.76;--d:4"><span class="dot" aria-hidden="true"></span><span class="nm">利率調整</span></li><li class="pt mine rt" style="--x:0.9;--y:0.58;--d:5"><span class="dot" aria-hidden="true"></span><span class="nm">基本工資調整</span></li></ul><span class="e y1">大</span><span class="e y0">小</span><span class="e x0">幾天</span><span class="e x1">好幾年</span></div><p class="yl">規模</p><p class="xl">會持續多久</p><p class="lg">🔥 點閱很高</p></figure><div class="pk-mine"><p class="pk-say">我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="pk-get">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p></div></div></section>
-<section class="rw fd" id="fd"><div><h2 class="fd-h" lang="en">SIFT</h2><ol class="fd-big"><li class="fd-io"><span class="fd-L" aria-hidden="true">S</span><div class="fd-tx"><h3 class="fd-t2">先停一下<small lang="en">Stop</small></h3><p class="fd-do">看到新聞，我先問自己：我真的看懂了嗎？這個消息是從哪裡來的？弄清楚了，才開始查。</p><p class="fd-get">→ 不會一看到就跟著起鬨。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">I</span><div class="fd-tx"><h3 class="fd-t2">查來源<small lang="en">Investigate the source</small></h3><p class="fd-do">引用媒體時，我會寫出它背後的國家、政黨或老闆。</p><p class="fd-get">→ 你知道說話的人站在哪裡。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">F</span><div class="fd-tx"><h3 class="fd-t2">找更多報導<small lang="en">Find better coverage</small></h3><p class="fd-do">每篇至少四個來源，包括不同國家、不同立場的媒體。</p><p class="fd-get">→ 你不用自己翻好幾家。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">T</span><div class="fd-tx"><h3 class="fd-t2">追回原文<small lang="en">Trace claims</small></h3><p class="fd-do">每個數字、每句引言，我都回頭對原文；找不到原文的，寫成「據某某說法」。</p><p class="fd-get">→ 你看到的數字，是對過的。</p></div></li></ol></div></section>
+<section class="rw fd" id="fd"><i class="fd-lamp" aria-hidden="true"></i><div><h2 class="fd-h" lang="en">SIFT</h2><ol class="fd-big"><li class="fd-io"><span class="fd-L" aria-hidden="true">S</span><div class="fd-tx"><h3 class="fd-t2">先停一下<small lang="en">Stop</small></h3><p class="fd-do">看到新聞，我先問自己：我真的看懂了嗎？這個消息是從哪裡來的？弄清楚了，才開始查。</p><p class="fd-get">→ 不會一看到就跟著起鬨。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">I</span><div class="fd-tx"><h3 class="fd-t2">查來源<small lang="en">Investigate the source</small></h3><p class="fd-do">引用媒體時，我會寫出它背後的國家、政黨或老闆。</p><p class="fd-get">→ 你知道說話的人站在哪裡。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">F</span><div class="fd-tx"><h3 class="fd-t2">找更多報導<small lang="en">Find better coverage</small></h3><p class="fd-do">每篇至少四個來源，包括不同國家、不同立場的媒體。</p><p class="fd-get">→ 你不用自己翻好幾家。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">T</span><div class="fd-tx"><h3 class="fd-t2">追回原文<small lang="en">Trace claims</small></h3><p class="fd-do">每個數字、每句引言，我都回頭對原文；找不到原文的，寫成「據某某說法」。</p><p class="fd-get">→ 你看到的數字，是對過的。</p></div></li></ol></div></section>
 <section class="rw wr" id="wr"><div><h2 class="wr-h">文章架構</h2><ol class="wr-toc"><li class="wr-io" style="--n:0"><div class="wr-row"><span class="wr-n">1</span><b>一句話看懂</b></div></li><li class="wr-io" style="--n:1"><div class="wr-row"><span class="wr-n">2</span><b><span style="color:#F2EFE6">事實</span>・<span style="color:#F4D35E">觀點</span>・<span style="color:#8FB7EA">立場</span>・<span style="color:#F3B6C3">利益</span></b></div></li><li class="wr-io" style="--n:2"><div class="wr-row"><span class="wr-n">3</span><b>各方怎麼報</b></div></li><li class="wr-io" style="--n:3"><div class="wr-row"><span class="wr-n">4</span><b>還不知道的事</b></div></li><li class="wr-io" style="--n:4"><div class="wr-row"><span class="wr-n">5</span><b>跟你有什麼關係</b></div></li><li class="wr-io" style="--n:5"><div class="wr-row"><span class="wr-n">6</span><b>資料來源</b></div></li></ol></div></section>
 <section class="rw cx" id="cx"><div><h2 class="cx-h">更正</h2><div class="cx-r"><p class="cx-say">每天寫新文章前，我先回頭查前一天的。寫錯，就在原文改掉。</p><figure class="cx-fix cx-io"><p class="cx-when">例如，以色列組閣那篇：</p><p class="cx-line">國會外集會的人數</p><p class="cx-swap"><span class="cx-old">數百人</span><span class="cx-er" aria-hidden="true"></span><span class="cx-new">約 2,000 至 3,000 人</span></p></figure><p class="cx-link"><a href="corrections.html">更正紀錄</a>，到現在 <b><!-- FIXN -->3<!-- /FIXN --></b> 則 →</p></div></div></section>
 
@@ -291,6 +310,21 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
     if (rm || !('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('go'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: t});
     els.forEach(e => io.observe(e)); });
+  /* SIFT 的燈：手機看畫面中間是哪一步；電腦四步並排，跟著往下滑從 S 走到 T */
+  const fd = document.getElementById('fd'), F = [...document.querySelectorAll('.fd-big>li')];
+  if (F.length) { let q = 0, cur = null;
+    const move = () => { q = 0; const b = fd.getBoundingClientRect(), h = innerHeight;
+      if (b.bottom < 0 || b.top > h) return;
+      const wide = matchMedia('(min-width:900px)').matches; let e;
+      if (wide) e = F[Math.max(0, Math.min(3, Math.floor((h * .62 - b.top) / (h * .62) * 4)))];
+      else e = F.reduce((a, x) => { const d = y => { const r = y.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - h * .5); }; return d(x) < d(a) ? x : a; });
+      fd.classList.toggle('lamp', b.top < h * .7);
+      const r = e.getBoundingClientRect();
+      fd.style.setProperty('--lx', (r.left - b.left + (wide ? r.width * .45 : 110)) + 'px');
+      fd.style.setProperty('--ly', (r.top - b.top + (wide ? 130 : 80)) + 'px');
+      if (e !== cur) { cur = e; F.forEach(x => x.classList.toggle('lit', x === e)); } };
+    const ask = () => { if (!q) q = requestAnimationFrame(move); };
+    addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); move(); }
   /* 四層：畫面中間那層亮起來；點或滑鼠移上去也會亮 */
   const L = [...document.querySelectorAll('.fl-strata li')], lit = e => L.forEach(x => x.classList.toggle('on', x === e)); if (L.length) { lit(L[0]);
     if ('IntersectionObserver' in window) { const m = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && lit(e.target)), {rootMargin: '-50% 0px -50% 0px'}); L.forEach(e => m.observe(e)); }
@@ -299,5 +333,5 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1800</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1809</div></body>
 </html>

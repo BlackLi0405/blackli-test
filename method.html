@@ -23,7 +23,6 @@
 /* 海裡的顏色：天空沿用黑板綠，水面下換成冷的藍綠，愈深愈接近黑藍；暖色（黃）只留在靠近水面的段落，深處改冰藍 */
 .sea .wr-n{color:#9CC9E8}
 .sea .cx-new{color:#BFE3F0}
-.sea .fl-strata li{background:color-mix(in srgb,#03080C calc(var(--i)*24%),#24474F)}
 html:has(#sea){background:#050D14}
 html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel2:#2A4335;--line:#36513F;--ink:#F2EFE6;--ink2:#D5DCD3;--mute:#A9B6AC;--gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl-ink:#F4D35E;--glass:rgba(26,44,35,.94);color-scheme:dark}
 .sea~.sf{background:#050D14!important;border-top-color:rgba(200,230,230,.10)!important}
@@ -180,22 +179,31 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 .fl .fl-d{font-size:17px!important;line-height:1.75;margin:4px 0 0;opacity:.9}
 .fl .fl-get{font-size:17px!important;font-weight:800;margin:0}
 @media (min-width:900px){.fl>div:has(.fl-big){max-width:1100px}}
-.fl-strata{margin-top:34px}
-.fl-strata li{position:relative;padding:18px 22px 30px;background:color-mix(in srgb,#08120E calc(var(--i)*24%),#34493E);opacity:0;transform:translateY(-8px);transition:opacity .7s calc(var(--i)*.25s),transform .7s calc(var(--i)*.25s)}
-.fl-strata li::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:inherit;-webkit-mask:var(--w) top/100% 100% no-repeat;mask:var(--w) top/100% 100% no-repeat}
-.fl-strata li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px);background-size:13px 11px,17px 15px;background-position:0 0,6px 5px}
-.fl-strata li:nth-child(1){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}
-.fl-strata li:nth-child(2){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C8 C50%2C16 90%2C14 140%2C7 S230%2C3 280%2C11 S360%2C16 400%2C6 V20 H0 Z'/%3E%3C/svg%3E")}
-.fl-strata li:nth-child(3){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C10 C30%2C4 70%2C6 110%2C12 S190%2C16 240%2C8 S330%2C4 400%2C12 V20 H0 Z'/%3E%3C/svg%3E")}
-.fl-strata li:nth-child(4){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}
+/* 結尾：潛完一趟才看到整座冰山。事實是露出水面的尖，觀點、立場、利益在水下愈來愈深；滑到或點到哪一層，那層亮起來 */
+.fl-strata{--f:252px;--r:172px;--iw:min(100%,430px);--ix:50%;position:relative;margin:26px -16px 30px!important}
+.fl-strata li{position:relative;height:var(--r);padding:20px 36px 0 40px!important;opacity:0;transition:opacity .7s calc(var(--i)*.25s);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-strata li.go{opacity:1}
+.fl-strata li.c-fact{height:var(--f);padding-top:0!important}
 .fl-strata li>*{position:relative;z-index:1}
-.fl-strata li.go{opacity:1;transform:none}
 .fl-strata .fl-w{font-size:24px;margin-bottom:2px}
-.fl-strata li:last-child{padding-bottom:34px}
-@media (max-width:699px){.fl-strata{margin-left:-20px;margin-right:-20px}}
-@media (min-width:700px){.fl-strata li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:22px;align-items:baseline;padding:22px 28px 34px}
-.fl-strata .fl-w{font-size:30px}
-.fl-strata .fl-d{margin:0}}
+/* 水面線 */
+.fl-strata::before{content:"";position:absolute;left:0;right:0;top:calc(var(--f) - 1px);height:calc(var(--r)*2);border-top:2px solid rgba(225,243,240,.45);background:linear-gradient(rgba(60,122,128,.34),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* 每一層是同一張冰山的一段 */
+.fl-strata li:not(.c-fact)::before,.fl-strata li:not(.c-fact)::after{content:"";position:absolute;left:var(--ix);translate:-50% 0;width:var(--iw);--k:calc(var(--i) - 1);top:calc(var(--k)*var(--r)*-1);height:calc(var(--r)*3);--a:calc(var(--k)*var(--r));--b:calc(var(--a) + var(--r));clip-path:polygon(0% calc(var(--a) + 0px),17% calc(var(--a) + -7px),31% calc(var(--a) + 3px),52% calc(var(--a) + -5px),69% calc(var(--a) + 6px),86% calc(var(--a) + -3px),100% calc(var(--a) + 2px),100% calc(var(--b) + 2px),86% calc(var(--b) + -3px),69% calc(var(--b) + 6px),52% calc(var(--b) + -5px),31% calc(var(--b) + 3px),17% calc(var(--b) + -7px),0% calc(var(--b) + 0px));transition:opacity .45s}
+.fl-strata li:not(.c-fact)::before{background:url(assets/iceberg-whole.webp) center/100% 100% no-repeat;opacity:.3}
+.fl-strata li:not(.c-fact)::after{background:var(--c);opacity:0;-webkit-mask:url(assets/iceberg-whole.webp) center/100% 100% no-repeat;mask:url(assets/iceberg-whole.webp) center/100% 100% no-repeat}
+.fl-strata li.on::before{opacity:.45}
+.fl-strata li.on:not(.c-fact)::after{opacity:.09}
+.fl-strata li.c-fact::before{content:"";position:absolute;left:var(--ix);translate:-50% 0;bottom:0;width:calc(var(--iw)*.5);aspect-ratio:497/210;background:url(assets/iceberg-top.webp) center/100% 100% no-repeat;opacity:.5;transition:opacity .45s}
+.fl-strata li.c-fact.on::before{opacity:1}
+/* 手機的字直接壓在冰上，亮起來也不能太亮，內文對比要 4.5 以上 */
+@media (max-width:699px){.fl-strata li:not(.c-fact)::before{opacity:.2}.fl-strata li.on:not(.c-fact)::before{opacity:.36}.fl-strata li.on:not(.c-fact)::after{opacity:.06}}
+@media (min-width:700px){.fl-strata{--f:210px;--r:160px;--iw:440px;--ix:220px;margin:34px 0 34px!important}
+.fl-strata li{display:grid;grid-template-columns:440px minmax(0,1fr);gap:28px;align-items:center;padding:0!important}
+.fl-strata li.c-fact{align-items:end}
+.fl-strata li.c-fact .fl-w{margin-bottom:104px}.fl-strata li.c-fact .fl-d{margin-bottom:34px}
+.fl-strata .fl-w{font-size:30px;text-align:center}.fl-strata .fl-d{margin:0}}
+@media (min-width:700px) and (max-width:899px){.fl-strata{--iw:320px;--ix:160px}.fl-strata li{grid-template-columns:320px minmax(0,1fr)}.fl-strata li.c-fact .fl-w{margin-bottom:82px}}
 @media (prefers-reduced-motion:reduce){.fl li,.fl .fl-w{transition:none!important;opacity:1!important;transform:none!important}}
 .ab .pk-h,.ab .fd-h,.ab .wr-h,.ab .cx-h,.ab .fl-h{font-size:clamp(28px,6vw,44px)!important}.ab .fl-h{font-size:clamp(24px,6vw,44px)!important}
 
@@ -282,10 +290,14 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
     const els = document.querySelectorAll(s); if (!els.length) return;
     if (rm || !('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('go'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: t});
-    els.forEach(e => io.observe(e)); }); })();
+    els.forEach(e => io.observe(e)); });
+  /* 四層：畫面中間那層亮起來；點或滑鼠移上去也會亮 */
+  const L = [...document.querySelectorAll('.fl-strata li')], lit = e => L.forEach(x => x.classList.toggle('on', x === e)); if (L.length) { lit(L[0]);
+    if ('IntersectionObserver' in window) { const m = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && lit(e.target)), {rootMargin: '-50% 0px -50% 0px'}); L.forEach(e => m.observe(e)); }
+    L.forEach(e => { e.addEventListener('click', () => lit(e)); e.addEventListener('mouseenter', () => lit(e)); }); } })();
 </script>
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1757</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1222-1800</div></body>
 </html>

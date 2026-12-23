@@ -184,7 +184,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   $('.v6-hit').forEach(e => e.addEventListener('click', () => { sel = [3, 0, 1, 2][+e.dataset.i]; nk = 3; ne = 1; lastP = -1; ask(); }));
   /* 全部跟手指：[種類, 滑的距離(畫面), 起, 迄] g 往前走、h 停著讀 */
   const PLAN = [[["g",5.7,0,5.7],["g",0.3,5.7,6.45],["g",0.3,6.45,7.2],["g",0.3,7.2,7.85],["g",0.1,7.85,8.0],["g",0.5,8.0,8.9],["g",0.25,8.9,9.25],["h",0.15,9.25,9.25],["g",0.02,9.25,11.6],["g",0.4,11.6,12.5],["g",0.5,12.5,13.3],["g",0.35,13.3,13.6],["h",0.15,13.6,13.6],["g",1.1,13.6,15.4],["h",0.35,15.4,15.4],["g",1.2,15.4,17.42],["h",0.9,17.42,17.42]],[['g',19.9,0,19.9]]], plan = PLAN[rm ? 1 : 0];
-  let BV = '丙', TG = true, lt = 0, LV = null, LL = 0;
+  const BV = '丙', TG = true; let lt = 0, LV = null, LL = 0;
   /* 整頁同一種滑法：滑一次走一幕，輕重都一樣。[位置, 走過去的時間] */
   const CK = 8.05, NW = 11.68, REST = [[1.35, 1600], [2.6, 2000], [4.05, 2500], [5.7, 1800], [6, 950], [6.3, 950], [6.6, 1300], [7.5, 1900], [CK, 2400], [10.3, 1600], [NW, 1600]];
   let cabT = 0, pend = 0, mv = null, lw = 0, ld = 0, blk = false, ty0 = null, tx0 = 0, hit = false, tid = 0, below = false, rz = -1e4, rzw = innerWidth;
@@ -214,8 +214,6 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   addEventListener('scroll', () => { if (rzw !== innerWidth) { rzw = innerWidth; rz = performance.now(); below = false; } if (!mv && !off2() && performance.now() - rz > 900 && pos() > NW + .06) below = true; settle(); }, {passive: true});
   addEventListener('resize', () => { if (rzw !== innerWidth) { rzw = innerWidth; rz = performance.now(); below = false; } });
   pn.addEventListener('scroll', () => { if (pn.scrollTop) pn.scrollTop = 0; }, {passive: true});
-  const cmp = document.createElement('div'); cmp.style.cssText = 'position:fixed;left:0;right:0;bottom:18px;z-index:99;display:flex;gap:10px;justify-content:center;background:none;pointer-events:none'; let ct_ = 0;
-  '甲乙丙'.split('').forEach(k => { const b = document.createElement('button'); b.textContent = k; b.style.cssText = 'width:64px;height:48px;border:2px solid #F4D35E;border-radius:12px;font-size:20px;font-weight:900;font-family:inherit;pointer-events:auto;background:#0B2B38;color:#F4D35E'; b.onclick = () => { BV = k; [...cmp.children].forEach(x => { const on_ = x === b; x.style.background = on_ ? '#F4D35E' : '#0B2B38'; x.style.color = on_ ? '#0B2B38' : '#F4D35E'; }); mv = null; auto = null; clearTimeout(ct_); lastP = -1; scrollTo({top: scrollY + op.getBoundingClientRect().top + 2.6 * unit(), behavior: 'instant'}); ct_ = setTimeout(() => glide(4.05, 2500), 650); }; cmp.append(b); }); const tb = document.createElement('button'); tb.style.cssText = 'height:48px;padding:0 14px;border:2px solid #F7F5EC;border-radius:12px;font-size:16px;font-weight:900;font-family:inherit;pointer-events:auto;background:#0B2B38;color:#F7F5EC'; const lab = () => tb.textContent = TG ? '字一起' : '字最後'; lab(); tb.onclick = () => { TG = !TG; lab(); [...cmp.children].find(x => x.textContent === BV).click(); }; cmp.append(tb); document.body.append(cmp); cmp.children[2].style.background = '#F4D35E'; cmp.children[2].style.color = '#0B2B38';
   const at_ = (P, c) => { for (const q of P) { if (c < q[1]) return q[0] === 'g' ? mix(q[2], q[3], Math.max(0, c) / q[1]) : q[3]; c -= q[1]; } return P[P.length - 1][3]; };
   const inv = (P, v) => { let c = 0; for (const q of P) { if (v <= q[3] + .001) return c + (q[0] === 'g' ? q[1] * cl((v - q[2]) / (q[3] - q[2])) : q[1] * .5); c += q[1]; } return c; };
   /* SIFT 的燈：S 停下來亮起來、I 縮成一小圈、F 三盞燈照同一塊、T 沿著裂縫照到最深。每個字母一組目標，燈自己滑過去 */
@@ -304,5 +302,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1939</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1944</div></body>
 </html>

@@ -63,7 +63,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 
 
 .ct_5{position:relative;width:calc(var(--u)*390);margin:0 auto;padding:calc(var(--u)*1130) calc(var(--u)*24) 40px}
-.sea:not(.js) .pn5{height:auto}.sea:not(.js) .ct_5 section{margin-bottom:56px}.sea:not(.js) .ct_5 li{margin-top:22px}
+.sea:not(.js) .pn5{height:auto}.sea:not(.js) .ar5 li{font-size:18px}.sea:not(.js) .ct_5 p{text-wrap:pretty}.sea:not(.js) .ct_5 section{margin-bottom:56px}.sea:not(.js) .ct_5 li{margin-top:22px}
 .ct_5 section{border:0;padding:0;margin:0;background:none}.ct_5 p{font-size:calc(var(--u)*17);line-height:1.72;color:inherit}.ct_5 .g,.ct_5 b{font-weight:900;color:inherit}.ct_5 a{color:inherit;font-weight:900;text-underline-offset:4px;text-decoration-color:currentColor}.ex b{display:block}
 .sf_5 .L{display:block;font-size:calc(var(--u)*132);font-weight:900;line-height:.8;margin-left:calc(var(--u)*-6)}
 .sf_5 h3{font-size:calc(var(--u)*24);font-weight:900;line-height:1.3;color:inherit;margin-top:calc(var(--u)*16)!important}.sf_5 h3 small{font-size:calc(var(--u)*13.5);font-weight:700;margin-left:.6em;white-space:nowrap}
@@ -150,7 +150,9 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 
 <script>
 (() => { const sea = document.getElementById('sea'), $ = s => [...sea.querySelectorAll(s)], one = s => sea.querySelector(s), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  sea.classList.add('js');
+  /* 手機橫放太矮，不跑動畫，用一般的上下排版；轉回來回到原本那一段 */
+  const low = matchMedia('(orientation:landscape) and (max-height:500px) and (max-width:999px)'), raw = [...sea.querySelectorAll('*')].map(e => [e, e.getAttribute('style')]), SEC = [['.open', 0], ['.sf_5', 5.6], ['.ar5', 11.2], ['.cr_5', 13.8], ['.f4_5', 19.8]];
+  let fw = 0, fk = SEC[0], flat = low.matches; if (!flat) sea.classList.add('js');
   
 /* 開頭五格 */
   const op = one('.open'), pn = one('.pn5'), bw = one('.bw'), s1 = one('.s1'), ti = one('.ti'), big = one('.bigf'), fo = $('.fo'), dim = one('.dim'), sb = one('.sb5'), glow = one('.glow'), dm2 = one('.dm2'), ship = one('.v5-ship'), dk = $('.v5-dk'), tx = $('.v5-t'), ck = one('.v7'), ka = one('.v7-a'), kb = one('.v7-b'), kr = one('.v7-r'), kg = one('.v7-g'), kk = one('.v7-k'), wr = one('.v6-wr'), sky = one('.v6-sky'), pp = one('.v6-pp'), hl = $('.v6-hl'), nt = $('.v6-tg'), beam = one('.sb5 .beam'), pics = $('.v5 img'), sfh = one('.sf_5 .h'), sl = $('.sf_5 li'), arh = one('.ar5 .h'), cr = one('.cr_5'), f4 = $('.f4_5 ol li'), tg = $('.tags li'), bt = $('.bt'), bms = one('.bms'), K = $('.t5');
@@ -161,9 +163,9 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
     e.style.setProperty('--s', (1 - .86 * m).toFixed(3)); e.style.setProperty('--o', cl((1 - m) * 4).toFixed(2)); e.style.setProperty('--ro2', (Math.sin(Math.PI * m) * .75).toFixed(2)); e.style.setProperty('--rs', (.5 + m * .9).toFixed(2)); e.style.visibility = m >= 1 ? 'hidden' : ''; };
   let lastP = -1, lastW = 0, lastT = 0, cur = null, q = 0; const ctb = one('.ct_5'), wa = one('.wa'), wl5 = one('.wl5'), dimB = one('.dimb'), css = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; e.style[k] = v; } };
   /* 駕駛艙：數字先改好，才按復歸，燈才會綠。讀者自己按，就從紅燈重跑一遍 */
-  let rep = 0, done = false; const cock = (a, d, g) => { ka.style.opacity = 1 - a; kb.style.opacity = a; ck.classList.toggle('dn', d); kr.style.opacity = g ? 0 : 1; kg.style.opacity = g ? 1 : 0; };
+  let Lk = 0, Lg = 0, rep = 0, done = false; const cock = (a, d, g) => { ka.style.opacity = 1 - a; kb.style.opacity = a; ck.classList.toggle('dn', d); kr.style.opacity = g ? 0 : 1; kg.style.opacity = g ? 1 : 0; };
   kk.addEventListener('click', () => { clearTimeout(rep); const go = (n) => { cock(n > 0 ? 1 : 0, n === 2, n > 1); rep = n < 3 ? setTimeout(go, [900, 800, 260][n], n + 1) : 0; if (!rep) done = true; }; go(0); });
-  const intro = () => { const H = ctb.clientHeight, wide = innerWidth >= 1000, u = s1.offsetWidth / (wide ? 1280 : 390), r = op.getBoundingClientRect(); const k0 = H * (wide ? .45 : 1), end = (op.offsetHeight - pn.clientHeight) / k0, goal = -r.top / k0, rest = c => c < 0 ? -c * k0 : c > end ? (end - c) * k0 : 0; let t = Math.max(0, Math.min(19.9, goal)), off = rest(goal);
+  const intro = () => { const H = ctb.clientHeight, wide = innerWidth >= 1000, u = s1.offsetWidth / (wide ? 1280 : 390), r = op.getBoundingClientRect(); const k0 = H * (wide ? .45 : 1), end = (op.offsetHeight - pn.clientHeight) / k0, goal = -(k0 !== Lk && Lk && Lg > 0 && Lg <= end ? (scrollTo({top: scrollY + r.top + Lg * k0, behavior: 'instant'}), cur = Lg, op.getBoundingClientRect().top) : r.top) / k0, rest = c => c < 0 ? -c * k0 : c > end ? (end - c) * k0 : 0; Lk = k0; Lg = goal; let t = Math.max(0, Math.min(19.9, goal)), off = rest(goal);
     if (rm) t = [[19, 19.8], [18.45, 18.75], [17.9, 18.2], [17.2, 17.7], [16.2, 17.05], [14.4, 15.4], [12, 13.9], [8.6, 11.4], [7.6, 8], [6.85, 7.3], [6.1, 6.5], [4.4, 5.8], [2.9, 4.05], [1.7, 2.43], [.5, 1.35], [0, 0]].find(k => t >= k[0])[1];
     else { const now = performance.now(), dt = Math.min(50, now - lastT || 16); lastT = now; if (cur === null || Math.abs(goal - cur) > 2) cur = goal; else cur += (goal - cur) * (1 - Math.exp(-dt / 80)); if (Math.abs(goal - cur) < .0015) cur = goal; else ask(); t = Math.max(0, Math.min(19.9, cur)); off = rest(cur); }
     pn.style.transform = `translate3d(0,${off}px,0)`; pn.style.visibility = r.bottom < -200 ? 'hidden' : '';
@@ -214,7 +216,11 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
     const ord = [3, 0, 1, 2], at4 = i => ph(t, 17.35 + ord[i] * .55, 17.62 + ord[i] * .55), st = t < 17.35 ? -1 : Math.min(3, Math.floor((t - 17.35) / .55)); hl.forEach(e => e.setAttribute('width', e.dataset.w * at4(+e.dataset.i))); nt.forEach(e => { e.style.opacity = cl(at4(+e.dataset.i) * 2 - 1); });
     const cx = wide ? 90 + pw + 78 : 50, c0 = wide ? 86 : hz + 14, sp = wide ? (hz * .9 - c0) / 4 : 0, tz = Math.min(32, sp * .26), dz = Math.min(18.5, sp * .185); [1, 2, 3, 0].forEach((k, i) => { const o = cl(at4(k) * 2 - 1) * (wide || i === st ? 1 : 0), y = c0 + i * sp;
       vis(tg[i], o); tg[i].style.left = cx * u + 'px'; tg[i].style.top = y * u + 'px'; vis(f4[i], o); f4[i].style.top = (y + (wide ? tz * 1.28 : 32)) * u + 'px'; f4[i].style.left = (wide ? cx - 32 : 26) * u + 'px'; tg[i].style.fontSize = wide ? tz * u + 'px' : ''; f4[i].children[1].style.fontSize = wide ? dz * u + 'px' : ''; f4[i].style.width = wide ? Math.min(480, 1250 - cx) * u + 'px' : ''; }); };
-  function run() { q = 0; intro(); }
+  function run() { q = 0; if (!flat) intro(); else if (innerWidth === fw || !fw) { fw = innerWidth; fk = SEC.filter(a => a[1] === 0 || one(a[0]).getBoundingClientRect().top < innerHeight * .6).pop(); } }
+  const flip = () => { if (low.matches === flat) return; flat = low.matches; clearTimeout(rep); rep = 0;
+    if (flat) { fw = 0; const k = Lg > 14.3 ? SEC[4] : Lg > 11.8 ? SEC[3] : Lg > 8.3 ? SEC[2] : Lg > 5 ? SEC[1] : SEC[0]; sea.classList.remove('js'); raw.forEach(([e, v]) => { v === null ? e.removeAttribute('style') : e.setAttribute('style', v); Object.keys(e).forEach(n => { if (n[0] === '_') delete e[n]; }); }); if (Lg > 0) scrollTo({top: k[1] ? one(k[0]).getBoundingClientRect().top + scrollY - 84 : 0, behavior: 'instant'}); }
+    else { const k = fk, y = scrollY; sea.classList.add('js'); cur = null; lastP = -1; Lk = 0; if (k[1] || y < 10) { const wide = innerWidth >= 1000; scrollTo({top: op.getBoundingClientRect().top + scrollY + k[1] * ctb.clientHeight * (wide ? .45 : 1), behavior: 'instant'}); } ask(); } };
+  low.addEventListener('change', flip);
   function ask() { if (!q) q = requestAnimationFrame(run); }
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('load', ask); run();
 })();
@@ -222,5 +228,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1259</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1301</div></body>
 </html>

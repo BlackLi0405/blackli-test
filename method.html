@@ -188,12 +188,12 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   let lt = 0;
   /* 從 S 到更正：滑一次走一格，輕重都一樣。[位置, 走過去的時間] */
   const STN = [[5.7, 420], [6, 420], [6.3, 420], [6.6, 420], [7.5, 1900], [8.05, 2600]], LAST = 8.05;
-  let cabT = 0, mv = null, lastS = 0, lw = 0, ld = 0, blk = false, ty0 = null, hit = false;
+  let cabT = 0, pend = 0, mv = null, lastS = 0, lw = 0, ld = 0, blk = false, ty0 = null, hit = false;
   const unit = () => ctb.clientHeight * (innerWidth >= 1000 ? .45 : 1), pos = () => -op.getBoundingClientRect().top / unit(), off2 = () => rm || flat || auto;
   const glide = (v, ms) => { document.documentElement.classList.remove('sn'); const a = pos(), s = performance.now(); mv = 1; lastS = s; blk = true; const f = n => { const k = cl((n - s) / ms); scrollTo({top: scrollY + op.getBoundingClientRect().top + mix(a, v, k * k * (3 - 2 * k)) * unit(), behavior: 'instant'}); if (k < 1) requestAnimationFrame(f); else mv = null; }; requestAnimationFrame(f); };
   const next = d => { const c = pos(), i = d > 0 ? STN.findIndex(q => q[0] > c + .02) : STN.findLastIndex(q => q[0] < c - .02); return i < 0 ? null : [STN[i][0], d > 0 ? STN[i][1] : STN[i + 1] ? STN[i + 1][1] : 420]; };
   const inz = d => { const c = pos(); return d > 0 ? c > 5.68 && c < LAST - .02 : c > 5.72 && c < LAST + .06; };
-  const step = d => { if (d > 0 && Math.abs(pos() - 7.5) < .1 && (cab < 1 || performance.now() - cabT < 900)) return; const n = next(d); if (n) glide(n[0], n[1]); };
+  const step = d => { if (d > 0 && Math.abs(pos() - 7.5) < .1 && (cab < 1 || performance.now() - cabT < 600)) { if (!pend) pend = setTimeout(() => { pend = 0; if (!mv && !off2() && Math.abs(pos() - 7.5) < .1) step(1); }, 100); return; } if (pend) { clearTimeout(pend); pend = 0; } const n = next(d); if (n) glide(n[0], n[1]); };
   addEventListener('wheel', e => { if (off2() || e.ctrlKey || !e.deltaY) return; const d = Math.sign(e.deltaY), n = performance.now(), m = Math.abs(e.deltaY), gap = n - lw, c = pos(), into = d > 0 && c < 5.68 && c + e.deltaY / unit() > 5.7;
     const fresh = gap > 170 || m > ld * 1.4 + 6 || m >= ld && m >= 50; lw = n; ld = m;
     if (blk && !mv && fresh) blk = false;
@@ -277,5 +277,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1729</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1730</div></body>
 </html>

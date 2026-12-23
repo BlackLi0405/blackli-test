@@ -85,7 +85,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 .sea .map .t5.v5-wd{left:0;right:auto;width:calc(var(--u)*390);margin-top:calc(var(--u)*-22)}.v5-wd img{display:block;width:100%!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0}
 @media (min-width:1000px){
 .sea .map .t5.v5-wd{left:calc(var(--u)*341);width:calc(var(--u)*598);margin-top:calc(var(--u)*-34)}
-.sea.js .map .t5.k3{left:0;width:calc(var(--u)*1280)}.js .k3 span{position:absolute;top:0;white-space:nowrap;right:calc(var(--u)*820)}.js .k3 span:last-child{right:auto;left:calc(var(--u)*820)}
+.sea.js .map .t5.k3{left:0;width:calc(var(--u)*1280)}.js .k3 span{position:absolute;top:0;white-space:nowrap;left:calc(var(--u)*130)}.js .k3 span:last-child{left:calc(var(--u)*820)}
 .js .open{height:980vh;height:calc(880svh + 100lvh)}
 .sea{--u:calc(min(100vw,1420px)/1280)}
 .map{width:calc(var(--u)*1280);margin-left:calc(var(--u)*-640)}
@@ -184,7 +184,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
     /* 規模：小冰先縮小；持續多久：一塊一塊融光 */
     fo.forEach((e, i) => { const n = i * 5 % 14; melt(e, i, .42 * ph(p, .05 + n * .004, .16 + n * .004) + .58 * ph(p, .31 + n * .008, .38 + n * .008)); }); melt(big, fo.length, ph(p, .07, .18));
     const show = (e, o, y) => { e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden'; e.style.transform = `translate3d(0,${y * u + (1 - o) * 14}px,0)`; }, ty = w + (wide ? 190 : 200);
-    show(K[0], ph(p, .13, .18) * (1 - ph(p, .28, .32)), ty); show(K[1], ph(p, .34, .39) * (1 - ph(p, .49, .53)), ty); show(K[2], ph(p, .69, .73) * (1 - ph(p, .77, .8)), wide ? cw - 150 : cw + 92 * cz); K[2].style.fontSize = wide ? '' : 34 * cz * u + 'px';
+    show(K[0], ph(p, .13, .18) * (1 - ph(p, .28, .32)), ty); show(K[1], ph(p, .34, .39) * (1 - ph(p, .49, .53)), ty); show(K[2], ph(p, .69, .73) * (1 - ph(p, .77, .8)), wide ? cw - 150 : cw + 92 * cz); K[2].lastElementChild.style.top = wide ? (150 + 325 * cz) * u + 'px' : ''; K[2].style.fontSize = wide ? '' : 34 * cz * u + 'px';
     const bi = ph(p, .6, .68); if (p > .55 && p < .95) bt.forEach((g, i) => g.setAttribute('transform', `translate(${+g.dataset.d * (1 - bi) * (wide ? 760 : 260)} ${Math.sin(p * 90 + i * 2) * 1.2})`)); bms.style.opacity = ph(p, .67, .71) * (1 - ph(p, .77, .81)); one('.bts').style.opacity = bi > 0 && t < 8 ? 1 : 0;
     /* 潛水艇從水面潛下來；燈照到哪，那塊冰就亮（把壓暗的那層挖一個橢圓，露出原本的冰） */
     const d5 = ph(p, .85, .945), w5 = sb.offsetWidth, ss = wide ? Math.min(1.05, (h - 262) / 640) : 1, X0 = wide ? 570 - 530 * ss : 0, Y0 = wide ? h - 176 - 640 * ss : h - 560, row = ph(t, 10.2, 10.4) * 80 + ph(t, 10.6, 10.8) * 75,
@@ -217,5 +217,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1127</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1129</div></body>
 </html>

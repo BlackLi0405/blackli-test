@@ -187,13 +187,13 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   const PLAN = [[["g",5.7,0,5.7],["g",0.3,5.7,6.45],["g",0.3,6.45,7.2],["g",0.3,7.2,7.85],["g",0.1,7.85,8.0],["g",0.5,8.0,8.9],["g",0.25,8.9,9.25],["h",0.15,9.25,9.25],["g",0.02,9.25,11.6],["g",0.4,11.6,12.5],["g",0.5,12.5,13.3],["g",0.35,13.3,13.6],["h",0.15,13.6,13.6],["g",1.1,13.6,15.4],["h",0.35,15.4,15.4],["g",1.2,15.4,17.42],["h",0.9,17.42,17.42]],[['g',19.9,0,19.9]]], plan = PLAN[rm ? 1 : 0];
   let lt = 0;
   /* 從 S 到更正：滑一次走一格，輕重都一樣。[位置, 走過去的時間] */
-  const STN = [[5.7, 420], [6, 420], [6.3, 420], [6.6, 420], [7.5, 1500], [8.05, 1200]], LAST = 8.05;
-  let mv = null, lastS = 0, lw = 0, ld = 0, blk = false, ty0 = null, hit = false;
+  const STN = [[5.7, 420], [6, 420], [6.3, 420], [6.6, 420], [7.5, 1900], [8.05, 2600]], LAST = 8.05;
+  let cabT = 0, mv = null, lastS = 0, lw = 0, ld = 0, blk = false, ty0 = null, hit = false;
   const unit = () => ctb.clientHeight * (innerWidth >= 1000 ? .45 : 1), pos = () => -op.getBoundingClientRect().top / unit(), off2 = () => rm || flat || auto;
   const glide = (v, ms) => { document.documentElement.classList.remove('sn'); const a = pos(), s = performance.now(); mv = 1; lastS = s; blk = true; const f = n => { const k = cl((n - s) / ms); scrollTo({top: scrollY + op.getBoundingClientRect().top + mix(a, v, k * k * (3 - 2 * k)) * unit(), behavior: 'instant'}); if (k < 1) requestAnimationFrame(f); else mv = null; }; requestAnimationFrame(f); };
   const next = d => { const c = pos(), i = d > 0 ? STN.findIndex(q => q[0] > c + .02) : STN.findLastIndex(q => q[0] < c - .02); return i < 0 ? null : [STN[i][0], d > 0 ? STN[i][1] : STN[i + 1] ? STN[i + 1][1] : 420]; };
   const inz = d => { const c = pos(); return d > 0 ? c > 5.68 && c < LAST - .02 : c > 5.72 && c < LAST + .06; };
-  const step = d => { const n = next(d); if (n) glide(n[0], n[1]); };
+  const step = d => { if (d > 0 && Math.abs(pos() - 7.5) < .1 && (cab < 1 || performance.now() - cabT < 900)) return; const n = next(d); if (n) glide(n[0], n[1]); };
   addEventListener('wheel', e => { if (off2() || e.ctrlKey || !e.deltaY) return; const d = Math.sign(e.deltaY), n = performance.now(), m = Math.abs(e.deltaY), gap = n - lw, c = pos(), into = d > 0 && c < 5.68 && c + e.deltaY / unit() > 5.7;
     const fresh = gap > 170 || m > ld * 1.4 + 6 || m >= ld && m >= 50; lw = n; ld = m;
     if (blk && !mv && fresh) blk = false;
@@ -208,7 +208,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
     if (rm) t = [[19, 19.8], [18.45, 18.75], [17.9, 18.2], [17.2, 17.7], [16.2, 17.05], [14.4, 15.4], [12, 13.9], [8.6, 11.4], [7.6, 8], [6.85, 7.3], [6.1, 6.5], [4.4, 5.8], [2.9, 4.05], [1.7, 2.43], [.5, 1.35], [0, 0]].find(k => t >= k[0])[1];
     else { const now = performance.now(), dt = Math.min(50, now - lastT || 16); lastT = now; if (cur === null || Math.abs(goal - cur) > 2) cur = goal; else cur += (goal - cur) * (1 - Math.exp(-dt / 80)); if (Math.abs(goal - cur) < .0015) cur = goal; else ask(); t = at_(PL, cur); off = rest(cur); } if (auto) { let e = performance.now() - auto.s, a = auto.a, q; for (q of LEG) { if (e < q[0]) { a = mix(a, q[1], e / q[0]); break; } e -= q[0]; a = q[1]; } t = a; cur = inv(PL, t); off = 0; scrollTo({top: scrollY + op.getBoundingClientRect().top + cur * k0, behavior: 'instant'}); if (t >= 17.42) auto = null; ask(); }
     lt = t; const n2_ = performance.now(), d2 = Math.min(50, n2_ - l2 || 16); l2 = n2_;
-    cab = rm || t > 11.55 ? 1 : t < 8.6 ? 0 : t > 8.95 ? Math.min(1, cab + d2 / 1500) : cab; if (cab > 0 && cab < 1 && t > 8.95) ask();
+    cab = rm || t > 11.55 ? 1 : t < 8.6 ? 0 : t > 8.95 ? Math.min(1, cab + d2 / 1500) : cab; if (cab < 1) cabT = n2_; if (cab > 0 && cab < 1 && t > 8.95) ask();
     if (t < 17.2) { nk = ne = 0; sel = null; } else if (!rm && (nk < 3 || ne < .5)) { ne += d2 / 1000; if (nk < 3 && ne > (wide ? [1.1, 1.1, 1.1] : [5.2, 4.8, 5.6])[nk]) { nk++; ne = 0; } ask(); }
     const tn = rm || t < 17.2 ? t : 17.35 + .55 * nk + .3 * Math.min(1, ne / .45), sk = t + '|' + cab + '|' + tn + '|' + sel;
     if (!rm) { const de = document.documentElement.classList; if (goal < 4.6) de.add('sn'); else if (goal > 5.69) de.remove('sn'); }
@@ -277,5 +277,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1719</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1729</div></body>
 </html>

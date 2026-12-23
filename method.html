@@ -89,6 +89,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 /* 只剩紅燈亮著；按了復歸才全亮 */
 .v7 .v7-rd{transition:opacity .55s}.gr .v7-rd{opacity:0}.v5 .v7-gw{left:calc(var(--u)*76);top:calc(var(--u)*392);width:calc(var(--u)*320);height:calc(var(--u)*320);border-radius:50%;background:radial-gradient(circle,rgba(255,90,60,.55),rgba(255,70,45,.2) 32%,transparent 68%);mix-blend-mode:screen;pointer-events:none;transition:opacity .4s;animation:gw 2.4s ease-in-out infinite}.gr .v7-gw{opacity:0;animation:none}@keyframes gw{0%,100%{opacity:1}50%{opacity:.35}}
 .v7::before{content:'';position:absolute;left:calc(var(--u)*170);top:calc(var(--u)*82);width:calc(var(--u)*390);height:calc(var(--u)*248);background:rgba(4,13,21,.55);transition:opacity .55s}.v7.gr::before{opacity:0}.v7:not(.gr)~.v7-ft{background:linear-gradient(transparent,#060B12 88%)}
+.js .cr_5 :is(.h,p,a,b){transition:color .55s,text-decoration-color .55s}.js .cr_5.red :is(.h,p,a,b){color:#C08379}.js .cr_5.red :is(.lk_5,.lk_5 a,.lk_5 b){color:#D8948A}.js .cr_5.red a{text-decoration-color:#D8948A;border-color:#D8948A}
 .v7-n .v7-a{color:#FF9A84;text-shadow:0 0 calc(var(--u)*16) rgba(255,90,60,.85)}.v7:not(.gr) .v7-n small{color:#D3B0AA}.v7:not(.gr) .v7-k{background:linear-gradient(100deg,#F2A24B,#F0C653 45%,#DDB84E)}
 .v5 .v7-ft{top:auto;bottom:0;left:calc(50% - 50vw);width:100vw;height:calc(var(--u)*120);background:linear-gradient(transparent,#0B2B38 88%);opacity:0;pointer-events:none}
 @media (min-width:1000px){
@@ -176,7 +177,7 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
   let lastP = -1, lastW = 0, lastT = 0, cur = null, q = 0; const ctb = one('.ct_5'), wa = one('.wa'), wl5 = one('.wl5'), dimB = one('.dimb'), day = one('.day'), sun = one('.sun'), rul = one('.rul'), bub = one('.bub'), lz = one('.lz'), lb = $('.lb'), lr = one('.lr'), sf5 = one('.sf_5'), ft = one('.v7-ft'), css = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; e.style[k] = v; } };
   /* 駕駛艙：停在紅燈等讀者按復歸；按了數字才改、燈才綠，接著自己下潛看沉船、上浮到報紙。播的時候再滑一次就直接到下一幕 */
   let Lk = 0, Lg = 0, rep = [], done = false, auto = null, want = false, cab = 0, nk = 0, ne = 0, sel = null, l2 = 0;
-  const cock = (n, g, d) => { ck.classList.toggle('nu', n); ck.classList.toggle('gr', g); ck.classList.toggle('dn', d); }, off_ = () => { rep.forEach(clearTimeout); rep = []; };
+  const cock = (n, g, d) => { ck.classList.toggle('nu', n); ck.classList.toggle('gr', g); cr.classList.toggle('red', !g); ck.classList.toggle('dn', d); }, off_ = () => { rep.forEach(clearTimeout); rep = []; };
   const LEG = [[250, 13.9], [2600, 15.4], [1700, 15.4], [3200, 17.42]];
   kk.addEventListener('click', () => { off_(); auto = null; want = !rm; done = true; ck.classList.add('now'); cock(false, false, true);
     rep = [setTimeout(() => { ck.classList.remove('now'); cock(true, false, false); }, 280), setTimeout(() => cock(true, true, false), 1000), setTimeout(() => { rep = []; if (want && !flat && lt > 12 && lt < 14) { auto = {s: performance.now(), a: lt}; ask(); } }, 2300)]; });
@@ -293,5 +294,5 @@ html:has(#sea) .sb,.sea~.sf{--bg:#1A2C23;--paper:#22382D;--panel:#22382D;--panel
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="./">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
 <!-- SITE-FOOT:END -->
-<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1807</div></body>
+<div aria-hidden="true" style="position:fixed;left:6px;bottom:6px;z-index:2147483647;pointer-events:none;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#c62828;color:#fff;opacity:.85">測試版 1223-1809</div></body>
 </html>
